@@ -1,0 +1,6 @@
+{
+"1":{"nom":"cris","duree":15,"voix":[{"at":0.2,"say":"Encore cinq minutes !"},{"at":2.75,"say":"Et ça finit en cris."},{"at":5.2,"say":"Et si vous aviez les mots ?"},{"at":8.7,"say":"Un guide simple, à lire en une soirée."},{"at":11.8,"say":"Reprenez la main. Sans cris, ni guerre."}]},
+"2":{"nom":"phrases","duree":15,"voix":[{"at":0.2,"say":"Ne dites plus : tu es insupportable."},{"at":3.1,"say":"Dites plutôt : tu as le droit d'être en colère."},{"at":6.2,"say":"Je ne change pas la règle, mais je reste avec toi."},{"at":9.4,"say":"Des phrases prêtes à dire."},{"at":11.8,"say":"Reprenez la main. Sans cris, ni guerre."}]},
+"3":{"nom":"dix-cinq-un","duree":15,"voix":[{"at":0.2,"say":"Avant d'éteindre l'écran, prévenez."},{"at":2.9,"say":"Dix minutes."},{"at":4.2,"say":"Puis cinq."},{"at":5.4,"say":"Puis une."},{"at":7.0,"say":"C'est le premier des cinq temps de la méthode."},{"at":11.8,"say":"Reprenez la main. Sans cris, ni guerre."}]},
+"4":{"nom":"14-jours","duree":15,"voix":[{"at":0.2,"say":"Changer les règles en un soir ? Non."},{"at":3.5,"say":"En quatorze jours, un pas par jour."},{"at":7.6,"say":"Avec trente idées sans écran, et des affiches."},{"at":11.8,"say":"Reprenez la main. Sans cris, ni guerre."}]}
+}
