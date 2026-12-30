@@ -145,7 +145,7 @@
         "b1": {
           "type": "point",
           "settings": {
-            "icone": "regle",
+            "icone": "aucune",
             "titre": "Des tailles pour toute l’équipe",
             "texte": "Répartition par agent, réassort et compléments au fil des embauches."
           }
@@ -153,7 +153,7 @@
         "b2": {
           "type": "point",
           "settings": {
-            "icone": "broderie",
+            "icone": "aucune",
             "titre": "Un marquage identique partout",
             "texte": "Votre fichier logo est conservé pour les commandes suivantes."
           }
@@ -161,7 +161,7 @@
         "b3": {
           "type": "point",
           "settings": {
-            "icone": "devis",
+            "icone": "aucune",
             "titre": "Un tarif lié à vos volumes",
             "texte": "Compte professionnel avec prix dédiés, sur étude de votre demande."
           }

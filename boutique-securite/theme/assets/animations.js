@@ -21,32 +21,28 @@
     const k = cfg.anim.intensite; const mobile = matchMedia('(max-width: 899px)').matches;
     const parallaxe = cfg.anim.parallaxe && (!mobile || cfg.anim.parallaxeMobile);
 
-    // Hero : la photo se déplace et le texte s'efface au départ du défilement (jamais masqué au chargement)
+    // Hero : la photo glisse au défilement. L'entrée (la lampe sur le marquage) est en CSS
     const hero = racine.querySelector('.hero') || (racine.matches?.('.hero') ? racine : null);
     if (hero) {
-      if (parallaxe) g.to(hero.querySelector('[data-anim=hero-media]'), { yPercent: 9 * k, ease: 'none', scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true } });
-      if (cfg.anim.titres && scrollY < 40) {
-        g.from(enMots(hero.querySelector('[data-anim=hero-titre]')), { y: 26 * k, opacity: .25, duration: .9, stagger: .05, ease: sortie, clearProps: 'all' });
-        g.from(hero.querySelector('[data-anim=hero-suite]').children, { y: 18 * k, opacity: .35, duration: .9, delay: .25, stagger: .1, ease: sortie, clearProps: 'all' });
-      }
+      if (parallaxe && !mobile) g.to(hero.querySelector('[data-anim=hero-media]'), { yPercent: 7 * k, ease: 'none', scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true } });
     }
 
-    // Titres : les mots montent l'un après l'autre
+    // Titres : un seul mouvement court, d'un bloc
     if (cfg.anim.titres) $$('[data-anim=titre]', racine).forEach((t) => {
       if (!sousEcran(t)) return;
-      g.from(enMots(t), { y: 34 * k, opacity: 0, duration: .85, stagger: .045, ease: sortie, clearProps: 'all', scrollTrigger: { trigger: t, start: 'top 90%', once: true } });
+      g.from(t, { y: 18 * k, opacity: 0, duration: .6, ease: sortie, clearProps: 'all', scrollTrigger: { trigger: t, start: 'top 90%', once: true } });
     });
 
     // Listes de cartes
     $$('[data-anim=serie]', racine).forEach((l) => {
       const items = $$('[data-anim-item]', l).filter(sousEcran); if (!items.length) return;
-      g.set(items, { y: 44 * k, opacity: 0 });
-      ST.batch(items, { start: 'top 94%', once: true, onEnter: (b) => g.to(b, { y: 0, opacity: 1, duration: .8, stagger: .08, ease: sortie, clearProps: 'transform,opacity' }) });
+      g.set(items, { y: 24 * k, opacity: 0 });
+      ST.batch(items, { start: 'top 94%', once: true, onEnter: (b) => g.to(b, { y: 0, opacity: 1, duration: .6, stagger: .06, ease: sortie, clearProps: 'transform,opacity' }) });
     });
 
     // Photos : un volet s'ouvre, puis l'image glisse légèrement
     $$('[data-anim=image]', racine).forEach((p) => {
-      if (sousEcran(p)) g.from(p, { clipPath: 'inset(0% 0% 100% 0%)', duration: 1.15, ease: 'power3.inOut', clearProps: 'clipPath', scrollTrigger: { trigger: p.parentElement, start: 'top 82%', once: true } });
+      if (sousEcran(p)) g.from(p, { clipPath: 'inset(0% 0% 100% 0%)', duration: .9, ease: 'power3.out', clearProps: 'clipPath', scrollTrigger: { trigger: p.parentElement, start: 'top 82%', once: true } });
       const cadre = p.querySelector('[data-parallaxe]');
       if (cadre && parallaxe) g.fromTo(cadre, { yPercent: -4 * k }, { yPercent: 4 * k, ease: 'none', scrollTrigger: { trigger: p, start: 'top bottom', end: 'bottom top', scrub: true } });
     });
@@ -54,7 +50,7 @@
     // Texte qui s'éclaire à la lecture (reste lisible : opacité minimale .28)
     $$('[data-anim=texte-scroll]', racine).forEach((t) => {
       if (!sousEcran(t)) return;
-      g.fromTo(enMots(t), { opacity: .28 }, { opacity: 1, stagger: .05, ease: 'none', scrollTrigger: { trigger: t, start: 'top 82%', end: 'bottom 55%', scrub: .4 } });
+      g.fromTo(enMots(t), { opacity: .62 }, { opacity: 1, stagger: .05, ease: 'none', scrollTrigger: { trigger: t, start: 'top 82%', end: 'bottom 55%', scrub: .4 } });
     });
 
     // Étapes : la ligne avance avec le défilement

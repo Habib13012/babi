@@ -193,10 +193,12 @@
   const suivreAchat = (r = document) => {
     const barre = $('[data-achat-fixe]', r); const cible = $('[data-maj=achat]', r);
     if (!barre || !cible) return;
-    new IntersectionObserver(([e]) => {
-      const vue = !e.isIntersecting && e.boundingClientRect.top < 0;
-      barre.classList.toggle('est-visible', vue); barre.inert = !vue;
-    }).observe(cible);
+    const pied = $('.pied'); let passe = false; let finPage = false;
+    const io = new IntersectionObserver((es) => {
+      es.forEach((e) => { if (e.target === pied) finPage = e.isIntersecting; else passe = !e.isIntersecting && e.boundingClientRect.top < 0; });
+      const vue = passe && !finPage; barre.classList.toggle('est-visible', vue); barre.inert = !vue;
+    });
+    io.observe(cible); if (pied) io.observe(pied);
   };
 
   /* ---------- Recherche instantanée ---------- */

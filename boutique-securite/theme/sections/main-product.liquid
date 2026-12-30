@@ -145,10 +145,9 @@
                   {%- if v.quantity_price_breaks_configured? -%}
                     <table class="paliers">
                       <caption>{{ 'produit.paliers' | t }}</caption>
-                      <thead><tr><th scope="col">{{ 'produit.quantite' | t }}</th><th scope="col">{{ 'produit.prix_unite' | t }}</th></tr></thead>
                       <tbody>
-                        <tr><td>{{ v.quantity_rule.min }}+</td><td>{{ v.price | money }}</td></tr>
-                        {%- for palier in v.quantity_price_breaks -%}<tr><td>{{ palier.minimum_quantity }}+</td><td>{{ palier.price | money }}</td></tr>{%- endfor -%}
+                        <tr><th scope="row">{{ 'produit.quantite' | t }}</th><td>{{ v.quantity_rule.min }}+</td>{%- for palier in v.quantity_price_breaks -%}<td>{{ palier.minimum_quantity }}+</td>{%- endfor -%}</tr>
+                        <tr><th scope="row">{{ 'produit.prix_unite' | t }}</th><td>{{ v.price | money }}</td>{%- for palier in v.quantity_price_breaks -%}<td>{{ palier.price | money }}</td>{%- endfor -%}</tr>
                       </tbody>
                     </table>
                   {%- endif -%}

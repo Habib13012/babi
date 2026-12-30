@@ -23,7 +23,7 @@ Le noir et le jaune sont choisis pour rester lisibles ensemble. Si vous changez 
 
 Cliquez sur une section pour changer textes, photos, couleur de fond, espacements et animation. **Ajouter une section** propose notamment : hero, présentation, catégories, sélection de produits, aperçu du marquage, texte et image, commandes en gros, avantages, produit phare, avis, newsletter, articles, FAQ, tableau des tailles, animation Lottie.
 
-- **Photo d'accueil** : 2400 × 1350 px, sujet à droite, zone sombre à gauche pour le titre. Une seconde photo verticale peut servir au mobile.
+- **Photo d'accueil** : 2400 × 1500 px, sujet à droite, zone sombre à gauche pour le titre. Le reflet qui passe sur le marquage à l'arrivée est propre à la photo fournie : il disparaît avec la vôtre.
 - **Avis clients** : la section reste vide tant que vous n'avez rien saisi. N'y mettez que des avis réels, avec l'accord de leurs auteurs.
 - **Produit phare** : sans choix de votre part, le premier produit en vente libre s'affiche.
 - **Animation Lottie** : collez l'adresse d'un fichier `.json` envoyé dans Contenu → Fichiers.

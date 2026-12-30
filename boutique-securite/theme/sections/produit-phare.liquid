@@ -28,14 +28,19 @@
           {%- unless produit.metafields.securite.vente_restreinte.value -%}{% render 'prix', produit: produit, taille: 'grand' %}{%- endunless -%}
           <p class="phare__resume">{{ produit.description | strip_html | truncatewords: 40 }}</p>
         {%- endif -%}
-        <ul class="points" data-anim="serie">
+        {%- if produit != blank and produit.has_only_default_variant == false -%}
+          <dl class="phare__options">
+            {%- for option in produit.options_with_values -%}<div><dt>{{ option.name | escape }}</dt><dd>{{ option.values | join: ', ' | escape }}</dd></div>{%- endfor -%}
+          </dl>
+        {%- endif -%}
+        {%- if section.blocks.size > 0 -%}<ul class="points" data-anim="serie">
           {%- for block in section.blocks -%}
             <li data-anim-item {{ block.shopify_attributes }}>
-              {% render 'icone', nom: block.settings.icone %}
+              {%- if block.settings.icone != 'aucune' -%}{% render 'icone', nom: block.settings.icone %}{%- endif -%}
               <div><h3>{{ block.settings.titre | escape }}</h3>{%- if block.settings.texte != blank -%}<p>{{ block.settings.texte | escape }}</p>{%- endif -%}</div>
             </li>
           {%- endfor -%}
-        </ul>
+        </ul>{%- endif -%}
         {%- if produit != blank -%}<a class="bouton bouton--plein bouton--large" href="{{ produit.url }}">{{ 'produit.voir' | t }}</a>{%- endif -%}
       </div>
     </div>
@@ -55,7 +60,7 @@
   ],
   "blocks": [
     {"type": "point", "name": "Point fort", "settings": [
-      {"type": "select", "id": "icone", "label": "Icône", "default": "bouclier", "options": [{"value": "bouclier", "label": "Bouclier"}, {"value": "camion", "label": "Camion"}, {"value": "retour", "label": "Retour"}, {"value": "cadenas", "label": "Cadenas"}, {"value": "broderie", "label": "Broderie"}, {"value": "devis", "label": "Devis"}, {"value": "contact", "label": "Contact"}, {"value": "regle", "label": "Mesure"}, {"value": "check", "label": "Validation"}, {"value": "alerte", "label": "Attention"}]},
+      {"type": "select", "id": "icone", "label": "Icône", "default": "bouclier", "options": [{"value": "aucune", "label": "Aucune"}, {"value": "bouclier", "label": "Bouclier"}, {"value": "camion", "label": "Camion"}, {"value": "retour", "label": "Retour"}, {"value": "cadenas", "label": "Cadenas"}, {"value": "broderie", "label": "Broderie"}, {"value": "devis", "label": "Devis"}, {"value": "contact", "label": "Contact"}, {"value": "regle", "label": "Mesure"}, {"value": "check", "label": "Validation"}, {"value": "alerte", "label": "Attention"}]},
       {"type": "text", "id": "titre", "label": "Titre", "default": "Point fort du produit"},
       {"type": "textarea", "id": "texte", "label": "Texte"}
     ]}

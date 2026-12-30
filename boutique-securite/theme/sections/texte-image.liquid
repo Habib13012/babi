@@ -12,7 +12,7 @@
         <ul class="points" data-anim="serie">
           {%- for block in section.blocks -%}
             <li data-anim-item {{ block.shopify_attributes }}>
-              {% render 'icone', nom: block.settings.icone %}
+              {%- if block.settings.icone != 'aucune' -%}{% render 'icone', nom: block.settings.icone %}{%- endif -%}
               <div>
                 <h3>{{ block.settings.titre | escape }}</h3>
                 {%- if block.settings.texte != blank -%}<p>{{ block.settings.texte | escape }}</p>{%- endif -%}
@@ -50,7 +50,7 @@
   ],
   "blocks": [
     {"type": "point", "name": "Point", "settings": [
-      {"type": "select", "id": "icone", "label": "Icône", "default": "bouclier", "options": [{"value": "bouclier", "label": "Bouclier"}, {"value": "camion", "label": "Camion"}, {"value": "retour", "label": "Retour"}, {"value": "cadenas", "label": "Cadenas"}, {"value": "broderie", "label": "Broderie"}, {"value": "devis", "label": "Devis"}, {"value": "contact", "label": "Contact"}, {"value": "regle", "label": "Mesure"}, {"value": "check", "label": "Validation"}, {"value": "alerte", "label": "Attention"}]},
+      {"type": "select", "id": "icone", "label": "Icône", "default": "bouclier", "options": [{"value": "aucune", "label": "Aucune"}, {"value": "bouclier", "label": "Bouclier"}, {"value": "camion", "label": "Camion"}, {"value": "retour", "label": "Retour"}, {"value": "cadenas", "label": "Cadenas"}, {"value": "broderie", "label": "Broderie"}, {"value": "devis", "label": "Devis"}, {"value": "contact", "label": "Contact"}, {"value": "regle", "label": "Mesure"}, {"value": "check", "label": "Validation"}, {"value": "alerte", "label": "Attention"}]},
       {"type": "text", "id": "titre", "label": "Titre", "default": "Point fort"},
       {"type": "textarea", "id": "texte", "label": "Texte"}
     ]}

@@ -21,6 +21,8 @@
 - aucun débordement horizontal sur 21 pages en 320, 390, 820 et 1100 px ;
 - accessibilité : axe-core sur 25 pages, aucune anomalie imputable au thème.
 
+**Après la refonte visuelle** : Theme Check, les parcours ci-dessus, les débordements et axe-core (accueil, fiche, collection) relancés en local ; contrastes mesurés sur 145 textes de l'accueil, tous conformes au seuil de 4,5:1 ; en-tête contrôlé de 320 à 1440 px.
+
 ## Non réalisés
 
 - Paiement réel, e-mails, calcul des taxes et de la livraison.

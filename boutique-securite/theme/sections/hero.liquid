@@ -1,10 +1,20 @@
-<section class="hero" data-section-type="hero" style="--voile: {{ section.settings.voile | divided_by: 100.0 }}; --hauteur: {{ section.settings.hauteur }}svh;">
+{%- comment -%} La photo occupe la droite, le texte la gauche. Sur mobile, la photo passe au-dessus. {%- endcomment -%}
+<section class="hero{% if section.settings.image != blank %} hero--photo{% endif %}" data-section-type="hero" style="--voile: {{ section.settings.voile | divided_by: 100.0 }}; --hauteur: {{ section.settings.hauteur }}svh;">
   <div class="hero__media" data-anim="hero-media">
-    {% render 'visuel', image: section.settings.image, secours: 'hero-nuit', alt: section.settings.alt, sizes: '100vw', prioritaire: true, classe: 'hero__img' %}
+    {%- if section.settings.image != blank -%}
+      {% render 'visuel', image: section.settings.image, alt: section.settings.alt, sizes: '100vw', prioritaire: true, classe: 'hero__img' %}
+    {%- else -%}
+      <picture>
+        <source media="(max-width: 989px)" srcset="{{ 'visuel-hero-marquage-mobile.webp' | asset_url }}" width="900" height="900">
+        <img src="{{ 'visuel-hero-marquage.webp' | asset_url }}" srcset="{{ 'visuel-hero-marquage-petit.webp' | asset_url }} 900w, {{ 'visuel-hero-marquage.webp' | asset_url }} 1800w" sizes="100vw" width="1800" height="1125" alt="{{ section.settings.alt | escape }}" class="hero__img" loading="eager" fetchpriority="high">
+      </picture>
+      <img src="{{ 'visuel-hero-eclat.webp' | asset_url }}" width="1800" height="1125" alt="" class="hero__img hero__eclat" loading="eager" fetchpriority="low" decoding="async">
+      {%- if request.design_mode -%}<span class="provisoire">{{ 'general.visuel_provisoire' | t }}</span>{%- endif -%}
+    {%- endif -%}
   </div>
   <div class="conteneur hero__contenu">
-    <h1 class="hero__titre" data-anim="hero-titre">{{ section.settings.titre | escape }}</h1>
-    <div class="hero__suite" data-anim="hero-suite">
+    <h1 class="hero__titre">{{ section.settings.titre | escape }}</h1>
+    <div class="hero__suite">
       {%- if section.settings.texte != blank -%}<div class="hero__texte riche">{{ section.settings.texte }}</div>{%- endif -%}
       <div class="boutons">
         {%- if section.settings.bouton_1 != blank -%}
@@ -22,8 +32,8 @@
 {
   "name": "Hero",
   "settings": [
-    {"type": "image_picker", "id": "image", "label": "Photographie", "info": "2400 × 1600 px conseillés. Sujet à droite, zone calme en bas à gauche."},
-    {"type": "text", "id": "alt", "label": "Texte alternatif du visuel provisoire", "default": "Agent de sécurité en ronde de nuit, lampe torche allumée"},
+    {"type": "image_picker", "id": "image", "label": "Photographie", "info": "2400 × 1500 px conseillés. Sujet dans la moitié droite, zone sombre et calme à gauche."},
+    {"type": "text", "id": "alt", "label": "Texte alternatif du visuel provisoire", "default": "Agent de sécurité de dos, tee-shirt noir marqué « SÉCURITÉ PRIVÉE »"},
     {"type": "textarea", "id": "titre", "label": "Titre (H1)", "default": "Équipement et tenues pour agents de sécurité"},
     {"type": "richtext", "id": "texte", "label": "Texte", "default": "<p>Polos, pantalons, parkas, chaussures et accessoires pour la sécurité privée, à l’unité ou pour toute une équipe.</p>"},
     {"type": "text", "id": "bouton_1", "label": "Bouton principal", "default": "Voir la boutique"},
@@ -31,7 +41,7 @@
     {"type": "text", "id": "bouton_2", "label": "Second bouton", "default": "Demander un devis"},
     {"type": "url", "id": "lien_2", "label": "Lien du second bouton"},
     {"type": "range", "id": "hauteur", "label": "Hauteur", "min": 50, "max": 100, "step": 5, "unit": "%", "default": 85},
-    {"type": "range", "id": "voile", "label": "Assombrissement", "min": 0, "max": 80, "step": 5, "unit": "%", "default": 20}
+    {"type": "range", "id": "voile", "label": "Assombrissement", "min": 0, "max": 80, "step": 5, "unit": "%", "default": 0}
   ],
   "presets": [{"name": "Hero"}],
   "disabled_on": {"groups": ["header", "footer"]}
