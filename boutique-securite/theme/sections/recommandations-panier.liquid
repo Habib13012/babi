@@ -1,6 +1,6 @@
 {%- if recommendations.performed and recommendations.products_count > 0 -%}
   <div class="suggestions">
-    <h3 class="suggestions__titre">{{ 'panier.suggestions' | t }}</h3>
+    <p class="suggestions__titre">{{ 'panier.suggestions' | t }}</p>
     <ul>
       {%- for produit in recommendations.products -%}
         {%- unless produit.metafields.securite.vente_restreinte.value -%}

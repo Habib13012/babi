@@ -9,13 +9,14 @@
     assign avant = produit.compare_at_price_min
     assign varie = produit.price_varies
   endif
+  assign prix_affiche = p | money
 -%}
-<div class="prix{% if avant > p %} prix--promo{% endif %}{% if taille %} prix--{{ taille }}{% endif %}">
+<div class="prix{% if avant > p and varie == false %} prix--promo{% endif %}{% if taille %} prix--{{ taille }}{% endif %}">
   {%- if avant > p and varie == false -%}
     <span class="masque-visuel">{{ 'produit.prix_promo' | t }}</span>
   {%- endif -%}
   <span class="prix__actuel">
-    {%- if varie -%}{{ 'produit.a_partir_de' | t: prix: p | money }}{%- else -%}{{ p | money }}{%- endif -%}
+    {%- if varie -%}{{ 'produit.a_partir_de' | t: prix: prix_affiche }}{%- else -%}{{ p | money }}{%- endif -%}
   </span>
   <span class="prix__taxe">{% if cart.taxes_included %}{{ 'produit.ttc' | t }}{% else %}{{ 'produit.ht' | t }}{% endif %}</span>
   {%- if avant > p and varie == false -%}

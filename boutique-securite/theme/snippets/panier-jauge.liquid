@@ -5,7 +5,8 @@
     assign pct = cart.total_price | times: 100 | divided_by: seuil | at_most: 100
   -%}
   <div class="jauge">
-    <p>{% if reste > 0 %}{{ 'panier.reste_livraison' | t: montant: reste | money }}{% else %}{{ 'panier.livraison_offerte' | t }}{% endif %}</p>
+    {%- assign reste_affiche = reste | money -%}
+    <p>{% if reste > 0 %}{{ 'panier.reste_livraison' | t: montant: reste_affiche }}{% else %}{{ 'panier.livraison_offerte' | t }}{% endif %}</p>
     <div class="jauge__piste"><span style="width: {{ pct }}%"></span></div>
   </div>
 {%- endif -%}

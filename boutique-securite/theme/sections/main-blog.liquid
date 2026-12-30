@@ -10,7 +10,7 @@
         </ul>
       {%- endif -%}
       <div class="grille-articles">
-        {%- for article in blog.articles -%}{% render 'carte-article', article: article %}{%- else -%}<p>{{ 'blog.vide' | t }}</p>{%- endfor -%}
+        {%- for article in blog.articles -%}{% render 'carte-article', article: article, niveau: 'h2' %}{%- else -%}<p>{{ 'blog.vide' | t }}</p>{%- endfor -%}
       </div>
       {% render 'pagination', paginate: paginate %}
     </div>

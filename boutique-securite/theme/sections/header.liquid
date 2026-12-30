@@ -95,7 +95,7 @@
     {%- endfor -%}
   </nav>
   <div class="tiroir__pied">
-    <a class="bouton bouton--plein" href="{{ page_devis.url | default: '/pages/devis' }}">{{ 'general.demander_devis' | t }}</a>
+    <a class="bouton bouton--accent" href="{{ page_devis.url | default: '/pages/devis' }}">{{ 'general.demander_devis' | t }}</a>
     {%- if settings.ent_telephone != blank -%}
       <a class="bouton bouton--contour" href="tel:{{ settings.ent_telephone | remove: ' ' }}">{{ settings.ent_telephone | escape }}</a>
     {%- endif -%}

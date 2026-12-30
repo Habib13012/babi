@@ -1,7 +1,12 @@
 {%- liquid
   assign produit = section.settings.produit
   if produit == blank
-    assign produit = collections.all.products.first
+    for p in collections.all.products limit: 12
+      unless p.metafields.securite.vente_restreinte.value
+        assign produit = p
+        break
+      endunless
+    endfor
   endif
 -%}
 {%- if produit != blank or request.design_mode -%}

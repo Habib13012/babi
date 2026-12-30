@@ -218,7 +218,7 @@
     const zone = $('[data-resultats]'); if (!zone) { location.href = url; return; }
     const partie = $('[data-zone]', zone); partie.classList.add('en-attente');
     try {
-      const u = new URL(url, location.origin); if (pousser) history.pushState({ filtres: true }, '', u);
+      const u = new URL(url, location.origin); if (pousser) { history.pushState({ filtres: true }, '', u); adresse = u.pathname + u.search; }
       u.searchParams.set('section_id', zone.dataset.section);
       const r = await fetch(u); if (!r.ok) throw new Error();
       const doc = enHtml(await r.text());
@@ -237,7 +237,8 @@
     const p = new URLSearchParams(); new FormData(form).forEach((v, k) => { if (v !== '') p.append(k, v); });
     filtrer(`${form.getAttribute('action')}?${p}`);
   }, 250);
-  addEventListener('popstate', (e) => { if ($('[data-resultats]') && (e.state?.filtres || location.search)) filtrer(location.href, false); });
+  let adresse = location.pathname + location.search;
+  addEventListener('popstate', () => { const a = location.pathname + location.search; if (a !== adresse && $('[data-resultats]')) { adresse = a; filtrer(location.href, false); } });
 
   /* ---------- Marquage ---------- */
   const majMarquage = (form) => {

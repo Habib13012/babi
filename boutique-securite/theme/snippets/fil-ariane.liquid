@@ -5,8 +5,16 @@
   case request.page_type
     when 'product'
       assign courant = product.title
-      assign parent = collection | default: product.collections.first
-      if parent and parent.title != blank
+      assign parent = collection
+      if parent == blank
+        for c in product.collections
+          unless c.handle == 'frontpage' or c.handle == 'all'
+            assign parent = c
+            break
+          endunless
+        endfor
+      endif
+      if parent.title != blank
         assign parent_titre = parent.title
         assign parent_url = parent.url
       endif
