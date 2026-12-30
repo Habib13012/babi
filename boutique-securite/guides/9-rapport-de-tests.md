@@ -1,0 +1,35 @@
+# 9. Rapport de tests
+
+## Réalisés
+
+**Sur Shopify**, dans une boutique de prévisualisation vide créée pour l'occasion :
+- import du ZIP accepté, toutes les pages, sections et fichiers présents ;
+- affichage contrôlé par capture : accueil, collections, fiche produit, article à vente restreinte (ordinateur) ; accueil, fiche, collection, mentions légales (mobile) ; espace professionnel et liste des collections ;
+- prix, promotions, variantes, filtres et champs méta lus depuis de vraies données Shopify ;
+- scripts `champs-meta.graphql` et `pages.graphql` exécutés ; `collections.graphql` exécuté pour 7 des 13 collections, sur le même modèle.
+
+**Analyse du code** : Theme Check de Shopify, aucune erreur ni alerte.
+
+**Dans Chromium**, sur un rendu local imitant Shopify avec des données fictives :
+- menu, recherche instantanée, onglets, aperçu du marquage ;
+- changement de variante, rupture, zoom, barre d'achat ;
+- panier : ajout, quantité, erreur de stock, retrait, page panier ;
+- filtres, retour du navigateur, ajout rapide ;
+- devis prérempli depuis un produit et depuis le panier, rétractation en deux étapes ;
+- nettoyage des animations au rechargement d'une section ;
+- contenu visible sans GSAP et avec mouvement réduit, page d'accueil affichée sans JavaScript ;
+- aucun débordement horizontal sur 21 pages en 320, 390, 820 et 1100 px ;
+- accessibilité : axe-core sur 25 pages, aucune anomalie imputable au thème.
+
+## Non réalisés
+
+- Paiement réel, e-mails, calcul des taxes et de la livraison.
+- Panier, recherche et formulaires **sur Shopify même** : testés en rendu local seulement.
+- Éditeur de thème manipulé à la main ; bannière de cookies ; comptes clients ; prix professionnels.
+- Safari, Firefox et téléphones physiques.
+- Score PageSpeed et Core Web Vitals réels.
+- Import du CSV d'exemple.
+- Validation par Google (résultats enrichis, Merchant Center).
+- Relecture juridique.
+
+Commencez par ces points avant l'ouverture.

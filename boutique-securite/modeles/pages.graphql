@@ -1,0 +1,17 @@
+# La page Contact existe déjà dans une boutique neuve : donnez-lui le modèle « contact ».
+mutation {
+  p1: pageCreate(page: {title: "À propos", handle: "a-propos", templateSuffix: "a-propos", isPublished: true}) { page { handle } userErrors { message } }
+  p2: pageCreate(page: {title: "Questions fréquentes", handle: "faq", templateSuffix: "faq", isPublished: true}) { page { handle } userErrors { message } }
+  p3: pageCreate(page: {title: "Demande de devis", handle: "devis", templateSuffix: "devis", isPublished: true}) { page { handle } userErrors { message } }
+  p4: pageCreate(page: {title: "Espace professionnel", handle: "espace-professionnel", templateSuffix: "espace-professionnel", isPublished: true}) { page { handle } userErrors { message } }
+  p5: pageCreate(page: {title: "Personnalisation", handle: "personnalisation", templateSuffix: "personnalisation", isPublished: true}) { page { handle } userErrors { message } }
+  p6: pageCreate(page: {title: "Guide des tailles", handle: "guide-des-tailles", templateSuffix: "guide-tailles", isPublished: true}) { page { handle } userErrors { message } }
+  p7: pageCreate(page: {title: "Livraison", handle: "livraison", templateSuffix: "livraison", isPublished: true}) { page { handle } userErrors { message } }
+  p8: pageCreate(page: {title: "Retours et remboursements", handle: "retours", templateSuffix: "retours", isPublished: true}) { page { handle } userErrors { message } }
+  p9: pageCreate(page: {title: "Garanties légales", handle: "garanties", templateSuffix: "garanties", isPublished: true}) { page { handle } userErrors { message } }
+  p10: pageCreate(page: {title: "Mentions légales", handle: "mentions-legales", templateSuffix: "mentions-legales", isPublished: true}) { page { handle } userErrors { message } }
+  p11: pageCreate(page: {title: "Conditions générales de vente", handle: "cgv", templateSuffix: "cgv", isPublished: true}) { page { handle } userErrors { message } }
+  p12: pageCreate(page: {title: "Politique de confidentialité", handle: "confidentialite", templateSuffix: "confidentialite", isPublished: true}) { page { handle } userErrors { message } }
+  p13: pageCreate(page: {title: "Politique de cookies", handle: "cookies", templateSuffix: "cookies", isPublished: true}) { page { handle } userErrors { message } }
+  p14: pageCreate(page: {title: "Se rétracter d'un achat", handle: "retractation", templateSuffix: "retractation", isPublished: true}) { page { handle } userErrors { message } }
+}

@@ -1,0 +1,19 @@
+# À exécuter une fois dans Shopify GraphiQL App.
+# « Unexpected system error » sur une ligne : relancez seulement cette ligne.
+mutation {
+  resume: metafieldDefinitionCreate(definition: {name: "Résumé court", namespace: "securite", key: "resume", type: "multi_line_text_field", ownerType: PRODUCT, pin: true, access: {storefront: PUBLIC_READ}}) { userErrors { message } }
+  matiere: metafieldDefinitionCreate(definition: {name: "Matière", namespace: "securite", key: "matiere", type: "multi_line_text_field", ownerType: PRODUCT, pin: true, access: {storefront: PUBLIC_READ}}) { userErrors { message } }
+  entretien: metafieldDefinitionCreate(definition: {name: "Entretien", namespace: "securite", key: "entretien", type: "multi_line_text_field", ownerType: PRODUCT, pin: true, access: {storefront: PUBLIC_READ}}) { userErrors { message } }
+  caracteristiques: metafieldDefinitionCreate(definition: {name: "Caractéristiques", namespace: "securite", key: "caracteristiques", type: "list.single_line_text_field", ownerType: PRODUCT, pin: true, access: {storefront: PUBLIC_READ}}) { userErrors { message } }
+  normes: metafieldDefinitionCreate(definition: {name: "Normes et certifications", namespace: "securite", key: "normes", type: "list.single_line_text_field", ownerType: PRODUCT, pin: true, access: {storefront: PUBLIC_READ}}) { userErrors { message } }
+  guide_tailles: metafieldDefinitionCreate(definition: {name: "Guide des tailles", namespace: "securite", key: "guide_tailles", type: "page_reference", ownerType: PRODUCT, pin: true, access: {storefront: PUBLIC_READ}}) { userErrors { message } }
+  fabricant: metafieldDefinitionCreate(definition: {name: "Fabricant (nom et adresse)", namespace: "securite", key: "fabricant", type: "multi_line_text_field", ownerType: PRODUCT, pin: true, access: {storefront: PUBLIC_READ}}) { userErrors { message } }
+  personne_responsable: metafieldDefinitionCreate(definition: {name: "Personne responsable dans l'UE", namespace: "securite", key: "personne_responsable", type: "multi_line_text_field", ownerType: PRODUCT, pin: true, access: {storefront: PUBLIC_READ}}) { userErrors { message } }
+  avertissements: metafieldDefinitionCreate(definition: {name: "Avertissements de sécurité", namespace: "securite", key: "avertissements", type: "multi_line_text_field", ownerType: PRODUCT, pin: true, access: {storefront: PUBLIC_READ}}) { userErrors { message } }
+  personnalisable: metafieldDefinitionCreate(definition: {name: "Personnalisable", namespace: "securite", key: "personnalisable", type: "boolean", ownerType: PRODUCT, pin: true, access: {storefront: PUBLIC_READ}}) { userErrors { message } }
+  vente_restreinte: metafieldDefinitionCreate(definition: {name: "Vente restreinte", namespace: "securite", key: "vente_restreinte", type: "boolean", ownerType: PRODUCT, pin: true, access: {storefront: PUBLIC_READ}}) { userErrors { message } }
+  motif_restriction: metafieldDefinitionCreate(definition: {name: "Motif de restriction", namespace: "securite", key: "motif_restriction", type: "multi_line_text_field", ownerType: PRODUCT, pin: true, access: {storefront: PUBLIC_READ}}) { userErrors { message } }
+  delai: metafieldDefinitionCreate(definition: {name: "Délai annoncé", namespace: "securite", key: "delai", type: "single_line_text_field", ownerType: PRODUCT, pin: true, access: {storefront: PUBLIC_READ}}) { userErrors { message } }
+  reference_fournisseur: metafieldDefinitionCreate(definition: {name: "Référence fournisseur (interne)", namespace: "securite", key: "reference_fournisseur", type: "single_line_text_field", ownerType: PRODUCT, pin: true, access: {storefront: NONE}}) { userErrors { message } }
+  texte_seo: metafieldDefinitionCreate(definition: {name: "Texte de bas de collection", namespace: "securite", key: "texte_seo", type: "rich_text_field", ownerType: COLLECTION, pin: true, access: {storefront: PUBLIC_READ}}) { userErrors { message } }
+}
