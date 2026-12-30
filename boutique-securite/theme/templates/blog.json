@@ -1,0 +1,20 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-blog",
+      "settings": {}
+    },
+    "newsletter": {
+      "type": "newsletter",
+      "settings": {
+        "fond": "marine",
+        "espace_haut": 72,
+        "espace_bas": 72
+      }
+    }
+  },
+  "order": [
+    "main",
+    "newsletter"
+  ]
+}

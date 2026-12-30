@@ -1,0 +1,63 @@
+<section class="section fond--{{ section.settings.fond }} collection-tete" style="--eh: 20px; --eb: 28px;">
+  <div class="conteneur">
+    {% render 'fil-ariane' %}
+    <div class="collection-tete__grille{% if section.settings.image and collection.image %} collection-tete__grille--photo{% endif %}">
+      <div>
+        <h1>{{ collection.title | escape }}</h1>
+        {%- if collection.description != blank -%}<div class="riche">{{ collection.description }}</div>{%- endif -%}
+      </div>
+      {%- if section.settings.image and collection.image -%}
+        <div class="collection-tete__photo">{{ collection.image | image_url: width: 1400 | image_tag: loading: 'eager', sizes: '(min-width: 900px) 45vw, 100vw', widths: '480, 720, 1000, 1400', alt: collection.image.alt | default: collection.title }}</div>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+{%- paginate collection.products by section.settings.par_page -%}
+  <section class="section fond--blanc" style="--eh: 24px; --eb: 72px;">
+    <div class="conteneur collection{% unless section.settings.filtres %} collection--sans-filtres{% endunless %}" data-resultats data-section="{{ section.id }}">
+      {%- if section.settings.filtres -%}
+        <dialog class="filtres" id="filtres" aria-label="{{ 'collection.filtrer' | t }}" data-lenis-prevent>
+          <div class="tiroir__tete filtres__tete"><h2 class="tiroir__titre">{{ 'collection.filtrer' | t }}</h2><button type="button" class="bouton-icone" data-fermer aria-label="{{ 'accessibilite.fermer' | t }}">{% render 'icone', nom: 'fermer' %}</button></div>
+          {%- assign tri = collection.sort_by | default: collection.default_sort_by -%}
+          {% render 'filtres', filtres: collection.filters, tri: tri, tri_options: collection.sort_options, action: collection.url %}
+          <div class="filtres__pied"><button type="button" class="bouton bouton--plein" data-fermer>{{ 'collection.voir_resultats' | t: count: collection.products_count }}</button></div>
+        </dialog>
+      {%- endif -%}
+      <div class="collection__zone" data-zone>
+        {% render 'grille-resultats', filtres: collection.filters, total: collection.products_count, url_vide: collection.url %}
+        {%- if collection.products.size > 0 -%}
+          <div class="grille-produits">
+            {%- for produit in collection.products -%}
+              {%- assign prio = false -%}{%- if forloop.index <= 4 -%}{%- assign prio = true -%}{%- endif -%}
+              {% render 'carte-produit', produit: produit, niveau: 2, prioritaire: prio, sizes: '(min-width: 1200px) 25vw, (min-width: 700px) 33vw, 50vw' %}
+            {%- endfor -%}
+          </div>
+          {% render 'pagination', paginate: paginate %}
+        {%- else -%}
+          <div class="vide">
+            <h2>{{ 'collection.vide' | t }}</h2>
+            <p>{{ 'collection.vide_aide' | t }}</p>
+            <a class="bouton bouton--plein" href="{{ routes.collections_url }}">{{ 'general.toutes_collections' | t }}</a>
+          </div>
+        {%- endif -%}
+      </div>
+    </div>
+  </section>
+{%- endpaginate -%}
+{%- if collection.metafields.securite.texte_seo.value != blank and current_page == 1 -%}
+  <section class="section fond--gris" style="--eh: 56px; --eb: 56px;">
+    <div class="conteneur conteneur--texte riche">{{ collection.metafields.securite.texte_seo | metafield_tag }}</div>
+  </section>
+{%- endif -%}
+{% schema %}
+{
+  "name": "Collection",
+  "settings": [
+    {"type": "range", "id": "par_page", "label": "Produits par page", "min": 8, "max": 48, "step": 4, "default": 24},
+    {"type": "checkbox", "id": "filtres", "label": "Afficher les filtres", "default": true, "info": "Filtres à choisir dans l’application Search & Discovery."},
+    {"type": "checkbox", "id": "image", "label": "Afficher l’image de la collection", "default": true},
+    {"type": "select", "id": "fond", "label": "Fond de l’en-tête", "default": "gris", "options": [{"value": "blanc", "label": "Blanc"}, {"value": "gris", "label": "Gris clair"}, {"value": "marine", "label": "Bleu marine"}, {"value": "noir", "label": "Noir"}]}
+  ],
+  "enabled_on": {"templates": ["collection"]}
+}
+{% endschema %}

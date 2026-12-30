@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="{{ settings.c_noir }}">
+    <link rel="canonical" href="{{ canonical_url }}">
+    {%- if settings.favicon != blank -%}
+      <link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 96, height: 96 }}">
+    {%- endif -%}
+    {% render 'meta-seo' %}
+    {% render 'variables-css' %}
+    {{ 'theme.css' | asset_url | stylesheet_tag: preload: true }}
+    <script src="{{ 'theme.js' | asset_url }}" defer></script>
+    {{ content_for_header }}
+  </head>
+  <body class="page-{{ template.name | handleize }}{% if settings.anim_survol %} survol-zoom{% endif %}">
+    <a class="lien-evitement" href="#contenu">{{ 'accessibilite.aller_contenu' | t }}</a>
+    <span id="sentinelle" aria-hidden="true"></span>
+
+    {% sections 'header-group' %}
+
+    <main id="contenu" tabindex="-1">
+      {{ content_for_layout }}
+    </main>
+
+    {% sections 'footer-group' %}
+    {% section 'panier-lateral' %}
+
+    <div id="annonce-vocale" class="masque-visuel" role="status" aria-live="polite"></div>
+    {% render 'config-js' %}
+  </body>
+</html>

@@ -1,0 +1,40 @@
+<section {% render 'attributs-section', s: section.settings, classe: 'tailles' %}>
+  <div class="conteneur conteneur--texte">
+    {%- for block in section.blocks -%}
+      {%- assign lignes = block.settings.lignes | newline_to_br | split: '<br />' -%}
+      <div class="tailles__bloc" {{ block.shopify_attributes }}>
+        <h2>{{ block.settings.titre | escape }}</h2>
+        {%- if block.settings.aide != blank -%}<div class="riche">{{ block.settings.aide }}</div>{%- endif -%}
+        <div class="tableau-defilant" tabindex="0" role="region" aria-label="{{ block.settings.titre | escape }}">
+          <table>
+            {%- for ligne in lignes -%}
+              {%- assign cellules = ligne | strip | split: '|' -%}
+              {%- if forloop.first -%}
+                <thead><tr>{%- for c in cellules -%}<th scope="col">{{ c | strip | escape }}</th>{%- endfor -%}</tr></thead><tbody>
+              {%- elsif cellules.size > 0 -%}
+                <tr>{%- for c in cellules -%}{%- if forloop.first -%}<th scope="row">{{ c | strip | escape }}</th>{%- else -%}<td>{{ c | strip | escape }}</td>{%- endif -%}{%- endfor -%}</tr>
+              {%- endif -%}
+              {%- if forloop.last -%}</tbody>{%- endif -%}
+            {%- endfor -%}
+          </table>
+        </div>
+      </div>
+    {%- endfor -%}
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Tableau des tailles",
+  "max_blocks": 8,
+  "settings": [{"type": "header", "content": "Mise en page"},
+    {"type": "select", "id": "fond", "label": "Fond", "default": "blanc", "options": [{"value": "blanc", "label": "Blanc"}, {"value": "gris", "label": "Gris clair"}, {"value": "marine", "label": "Bleu marine"}, {"value": "anthracite", "label": "Anthracite"}, {"value": "noir", "label": "Noir"}]},
+    {"type": "range", "id": "espace_haut", "label": "Espace en haut", "min": 0, "max": 160, "step": 8, "unit": "px", "default": 88},
+    {"type": "range", "id": "espace_bas", "label": "Espace en bas", "min": 0, "max": 160, "step": 8, "unit": "px", "default": 88}],
+  "blocks": [{"type": "tableau", "name": "Tableau", "settings": [
+    {"type": "text", "id": "titre", "label": "Titre", "default": "Hauts"},
+    {"type": "richtext", "id": "aide", "label": "Comment mesurer"},
+    {"type": "textarea", "id": "lignes", "label": "Lignes", "info": "Une ligne par taille, colonnes séparées par |. La première ligne sert d’en-tête.", "default": "Taille | Tour de poitrine (cm)\nM | À compléter"}
+  ]}],
+  "presets": [{"name": "Tableau des tailles", "blocks": [{"type": "tableau"}]}]
+}
+{% endschema %}

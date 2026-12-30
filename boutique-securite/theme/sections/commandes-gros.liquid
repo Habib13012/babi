@@ -1,0 +1,42 @@
+<section {% render 'attributs-section', s: section.settings, classe: 'etapes' %} data-section-type="etapes">
+  <div class="conteneur">
+    <div class="etapes__tete">
+      <h2 data-anim="titre">{{ section.settings.titre | escape }}</h2>
+      <div class="riche">{{ section.settings.texte }}</div>
+    </div>
+    <ol class="etapes__liste" data-anim="etapes">
+      {%- for block in section.blocks -%}
+        <li {{ block.shopify_attributes }}>
+          <h3>{{ block.settings.titre | escape }}</h3>
+          <p>{{ block.settings.texte | escape }}</p>
+        </li>
+      {%- endfor -%}
+    </ol>
+    {%- if section.settings.bouton != blank -%}
+      <a class="bouton bouton--accent bouton--large" href="{{ section.settings.lien | default: '/pages/devis' }}">{{ section.settings.bouton | escape }}</a>
+    {%- endif -%}
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Commandes en gros",
+  "max_blocks": 6,
+  "settings": [
+    {"type": "text", "id": "titre", "label": "Titre", "default": "Équiper une équipe entière, sans aller-retour inutile"},
+    {"type": "richtext", "id": "texte", "label": "Texte", "default": "<p>Le tarif dépend des quantités, des tailles et du marquage. Voici comment se déroule une commande groupée.</p>"},
+    {"type": "text", "id": "bouton", "label": "Bouton", "default": "Demander un devis"},
+    {"type": "url", "id": "lien", "label": "Lien"},
+    {"type": "header", "content": "Mise en page"},
+    {"type": "select", "id": "fond", "label": "Fond", "default": "blanc", "options": [{"value": "blanc", "label": "Blanc"}, {"value": "gris", "label": "Gris clair"}, {"value": "marine", "label": "Bleu marine"}, {"value": "anthracite", "label": "Anthracite"}, {"value": "noir", "label": "Noir"}]},
+    {"type": "range", "id": "espace_haut", "label": "Espace en haut", "min": 0, "max": 160, "step": 8, "unit": "px", "default": 88},
+    {"type": "range", "id": "espace_bas", "label": "Espace en bas", "min": 0, "max": 160, "step": 8, "unit": "px", "default": 88}
+  ],
+  "blocks": [
+    {"type": "etape", "name": "Étape", "settings": [
+      {"type": "text", "id": "titre", "label": "Titre", "default": "Étape"},
+      {"type": "textarea", "id": "texte", "label": "Texte"}
+    ]}
+  ],
+  "presets": [{"name": "Commandes en gros", "blocks": [{"type": "etape"}, {"type": "etape"}, {"type": "etape"}]}]
+}
+{% endschema %}

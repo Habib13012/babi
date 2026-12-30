@@ -1,0 +1,11 @@
+{%- assign noms = 'LinkedIn,Facebook,Instagram,TikTok,YouTube' | split: ',' -%}
+{%- capture urls -%}{{ settings.social_linkedin }}|{{ settings.social_facebook }}|{{ settings.social_instagram }}|{{ settings.social_tiktok }}|{{ settings.social_youtube }}{%- endcapture -%}
+{%- assign urls = urls | split: '|' -%}
+{%- if urls.size > 0 -%}
+  <ul class="reseaux">
+    {%- for nom in noms -%}
+      {%- assign u = urls[forloop.index0] -%}
+      {%- if u != blank -%}<li><a href="{{ u }}" rel="noopener" target="_blank">{{ nom }}</a></li>{%- endif -%}
+    {%- endfor -%}
+  </ul>
+{%- endif -%}

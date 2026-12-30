@@ -1,0 +1,19 @@
+{%- if paginate.pages > 1 -%}
+  <nav class="pagination" aria-label="{{ 'accessibilite.pagination' | t }}">
+    {%- if paginate.previous -%}
+      <a class="pagination__lien" href="{{ paginate.previous.url }}" rel="prev">{{ 'general.precedent' | t }}</a>
+    {%- endif -%}
+    {%- for part in paginate.parts -%}
+      {%- if part.is_link -%}
+        <a class="pagination__lien" href="{{ part.url }}" aria-label="{{ 'general.page' | t: numero: part.title }}">{{ part.title }}</a>
+      {%- elsif part.title == paginate.current_page -%}
+        <span class="pagination__lien" aria-current="page">{{ part.title }}</span>
+      {%- else -%}
+        <span class="pagination__points">{{ part.title }}</span>
+      {%- endif -%}
+    {%- endfor -%}
+    {%- if paginate.next -%}
+      <a class="pagination__lien" href="{{ paginate.next.url }}" rel="next">{{ 'general.suivant' | t }}</a>
+    {%- endif -%}
+  </nav>
+{%- endif -%}

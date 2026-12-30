@@ -1,0 +1,32 @@
+<section class="section fond--blanc" style="--eh: 20px; --eb: 80px;">
+  <div class="conteneur">
+    {% render 'fil-ariane' %}
+    <h1 class="titre-page">{{ 'general.toutes_collections' | t }}</h1>
+    {%- assign noms = 'vestes,polos,pantalons,chaussures,accessoires,surveillance,cynophile,gardiennage,radio,broderie' | split: ',' -%}
+    <ul class="mosaique mosaique--liste">
+      {%- for c in collections -%}
+        {%- if c.handle != 'frontpage' -%}
+          {%- liquid
+            assign secours = 'radio'
+            for n in noms
+              if c.handle contains n
+                assign secours = n
+              endif
+            endfor
+            if c.handle contains 'packs'
+              assign secours = 'gardiennage'
+            endif
+          -%}
+          <li class="tuile"><a href="{{ c.url }}">
+            <span class="tuile__photo">{% render 'visuel', image: c.featured_image, secours: secours, alt: '', sizes: '(min-width: 900px) 33vw, 100vw', classe: 'tuile__img' %}</span>
+            <span class="tuile__texte"><span class="tuile__titre">{{ c.title | escape }}</span><span class="tuile__detail">{{ 'collection.nombre' | t: count: c.products_count }}</span></span>
+            {% render 'icone', nom: 'fleche' %}
+          </a></li>
+        {%- endif -%}
+      {%- endfor -%}
+    </ul>
+  </div>
+</section>
+{% schema %}
+{"name": "Liste des collections", "settings": []}
+{% endschema %}

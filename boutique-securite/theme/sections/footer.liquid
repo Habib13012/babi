@@ -1,0 +1,102 @@
+<div class="bande" aria-hidden="true" data-bande></div>
+<footer class="pied">
+  <div class="conteneur pied__grille">
+    {%- for block in section.blocks -%}
+      <div class="pied__colonne" {{ block.shopify_attributes }}>
+        {%- if block.settings.titre != blank -%}<h2 class="pied__titre">{{ block.settings.titre | escape }}</h2>{%- endif -%}
+        {%- case block.type -%}
+          {%- when 'menu' -%}
+            <ul>
+              {%- for lien in block.settings.menu.links -%}
+                <li><a href="{{ lien.url }}">{{ lien.title | escape }}</a></li>
+              {%- endfor -%}
+            </ul>
+          {%- when 'professionnels' -%}
+            {%- assign liste = 'espace-professionnel,devis,personnalisation,guide-des-tailles' | split: ',' -%}
+            <ul>
+              {%- for h in liste -%}
+                {%- assign p = pages[h] -%}
+                {%- if p.url != blank -%}<li><a href="{{ p.url }}">{{ p.title | escape }}</a></li>{%- endif -%}
+              {%- endfor -%}
+            </ul>
+          {%- when 'contact' -%}
+            <address>
+              {%- if settings.ent_telephone != blank -%}<a class="pied__tel" href="tel:{{ settings.ent_telephone | remove: ' ' }}">{{ settings.ent_telephone | escape }}</a>{%- endif -%}
+              {%- if settings.ent_email != blank -%}<a href="mailto:{{ settings.ent_email }}">{{ settings.ent_email | escape }}</a>{%- endif -%}
+              {%- if settings.ent_horaires != blank -%}<p>{{ settings.ent_horaires | escape }}</p>{%- endif -%}
+              {%- if pages['contact'].url != blank -%}<a href="{{ pages['contact'].url }}">{{ 'general.nous_ecrire' | t }}</a>{%- endif -%}
+            </address>
+            {% render 'reseaux' %}
+          {%- when 'texte' -%}
+            <div class="riche">{{ block.settings.texte }}</div>
+        {%- endcase -%}
+      </div>
+    {%- endfor -%}
+  </div>
+
+  <div class="conteneur pied__legal">
+    {%- assign legales = 'mentions-legales,cgv,confidentialite,cookies,livraison,retours,garanties' | split: ',' -%}
+    <ul>
+      {%- for h in legales -%}
+        {%- assign p = pages[h] -%}
+        {%- if p.url != blank -%}<li><a href="{{ p.url }}">{{ p.title | escape }}</a></li>{%- endif -%}
+      {%- endfor -%}
+      {%- if pages['retractation'].url != blank -%}
+        <li><a class="pied__retractation" href="{{ pages['retractation'].url }}">{{ 'general.renoncer' | t }}</a></li>
+      {%- endif -%}
+      <li><button type="button" data-cookies data-repli="{{ pages['cookies'].url }}">{{ 'general.gerer_cookies' | t }}</button></li>
+    </ul>
+  </div>
+
+  <div class="conteneur pied__bas">
+    <p>© {{ 'now' | date: '%Y' }} {{ settings.ent_nom | default: shop.name | escape }}</p>
+    {%- form 'localization', id: 'form-localisation', class: 'pied__localisation' -%}
+      {%- if localization.available_countries.size > 1 -%}
+        <label class="masque-visuel" for="choix-pays">{{ 'general.pays' | t }}</label>
+        <select id="choix-pays" name="country_code" data-soumettre>
+          {%- for pays in localization.available_countries -%}
+            <option value="{{ pays.iso_code }}"{% if pays.iso_code == localization.country.iso_code %} selected{% endif %}>{{ pays.name }} ({{ pays.currency.iso_code }})</option>
+          {%- endfor -%}
+        </select>
+      {%- endif -%}
+      {%- if localization.available_languages.size > 1 -%}
+        <label class="masque-visuel" for="choix-langue">{{ 'general.langue' | t }}</label>
+        <select id="choix-langue" name="locale_code" data-soumettre>
+          {%- for langue in localization.available_languages -%}
+            <option value="{{ langue.iso_code }}"{% if langue.iso_code == localization.language.iso_code %} selected{% endif %}>{{ langue.endonym_name | capitalize }}</option>
+          {%- endfor -%}
+        </select>
+      {%- endif -%}
+      <noscript><button type="submit">OK</button></noscript>
+    {%- endform -%}
+    <ul class="pied__paiements" aria-label="{{ 'general.moyens_paiement' | t }}">
+      {%- for type in shop.enabled_payment_types -%}<li>{{ type | payment_type_svg_tag }}</li>{%- endfor -%}
+    </ul>
+  </div>
+</footer>
+{% schema %}
+{
+  "name": "Pied de page",
+  "max_blocks": 5,
+  "settings": [
+    {"type": "paragraph", "content": "Les liens légaux et professionnels s’affichent d’eux-mêmes dès que les pages correspondantes existent (voir le guide d’installation)."}
+  ],
+  "blocks": [
+    {"type": "menu", "name": "Menu", "settings": [
+      {"type": "text", "id": "titre", "label": "Titre", "default": "Boutique"},
+      {"type": "link_list", "id": "menu", "label": "Menu", "default": "footer"}
+    ]},
+    {"type": "professionnels", "name": "Liens professionnels", "limit": 1, "settings": [
+      {"type": "text", "id": "titre", "label": "Titre", "default": "Professionnels"}
+    ]},
+    {"type": "contact", "name": "Coordonnées", "limit": 1, "settings": [
+      {"type": "text", "id": "titre", "label": "Titre", "default": "Nous joindre"}
+    ]},
+    {"type": "texte", "name": "Texte", "settings": [
+      {"type": "text", "id": "titre", "label": "Titre"},
+      {"type": "richtext", "id": "texte", "label": "Texte"}
+    ]}
+  ],
+  "enabled_on": {"groups": ["footer"]}
+}
+{% endschema %}

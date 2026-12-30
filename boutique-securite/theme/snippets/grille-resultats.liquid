@@ -1,0 +1,20 @@
+{%- comment -%} Zone produits commune aux collections et à la recherche. {%- endcomment -%}
+<div class="outils">
+  <p class="outils__nombre" role="status">{{ 'collection.nombre' | t: count: total }}</p>
+  <button type="button" class="bouton bouton--contour outils__filtrer" data-ouvrir="#filtres" aria-haspopup="dialog">{% render 'icone', nom: 'filtre' %}{{ 'collection.filtrer' | t }}</button>
+</div>
+{%- assign actifs = false -%}
+{%- for f in filtres -%}{%- if f.active_values.size > 0 or f.min_value.value or f.max_value.value -%}{%- assign actifs = true -%}{%- endif -%}{%- endfor -%}
+{%- if actifs -%}
+  <ul class="actifs" aria-label="{{ 'collection.filtres_actifs' | t }}">
+    {%- for f in filtres -%}
+      {%- for val in f.active_values -%}
+        <li><a href="{{ val.url_to_remove }}" data-filtre-lien>{{ val.label | escape }}{% render 'icone', nom: 'fermer' %}<span class="masque-visuel">{{ 'collection.retirer_filtre' | t }}</span></a></li>
+      {%- endfor -%}
+      {%- if f.type == 'price_range' and f.min_value.value or f.max_value.value -%}
+        <li><a href="{{ f.url_to_remove }}" data-filtre-lien>{{ f.min_value.value | default: 0 | money }} – {{ f.max_value.value | default: f.range_max | money }}{% render 'icone', nom: 'fermer' %}<span class="masque-visuel">{{ 'collection.retirer_filtre' | t }}</span></a></li>
+      {%- endif -%}
+    {%- endfor -%}
+    <li><a class="actifs__tout" href="{{ url_vide }}" data-filtre-lien>{{ 'collection.tout_effacer' | t }}</a></li>
+  </ul>
+{%- endif -%}

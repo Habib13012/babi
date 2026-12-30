@@ -1,0 +1,67 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "settings": {
+        "titre": "Livraison"
+      }
+    },
+    "texte": {
+      "type": "page-legale",
+      "blocks": {
+        "b1": {
+          "type": "texte",
+          "settings": {
+            "titre": "Zones, tarifs et délais",
+            "texte": "<ul><li>France métropolitaine : [À compléter : transporteur, tarif, délai]</li><li>Corse et outre-mer : [À compléter : conditions]</li><li>Europe : [À compléter : pays, tarifs, délais]</li></ul>"
+          }
+        },
+        "b2": {
+          "type": "texte",
+          "settings": {
+            "titre": "Préparation",
+            "texte": "<p>Délai de préparation : [À compléter : nombre de jours ouvrés]. Les articles marqués à votre nom demandent un délai supplémentaire, indiqué sur le devis.</p>"
+          }
+        },
+        "b3": {
+          "type": "texte",
+          "settings": {
+            "titre": "Articles sur commande",
+            "texte": "<p>Un article importé sur commande est signalé sur sa fiche, avec son délai. [À compléter : délai habituel]</p>"
+          }
+        },
+        "b4": {
+          "type": "texte",
+          "settings": {
+            "titre": "Suivi",
+            "texte": "<p>Un e-mail avec le lien de suivi est envoyé au départ du colis.</p>"
+          }
+        },
+        "b5": {
+          "type": "texte",
+          "settings": {
+            "titre": "Colis abîmé ou perdu",
+            "texte": "<p>Notez vos réserves auprès du transporteur, prenez des photos et prévenez-nous rapidement. Le vendeur reste responsable du colis jusqu’à sa remise au consommateur.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5"
+      ],
+      "settings": {
+        "fond": "blanc",
+        "espace_haut": 56,
+        "espace_bas": 96,
+        "date": "[À compléter : date de mise à jour]"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "texte"
+  ]
+}

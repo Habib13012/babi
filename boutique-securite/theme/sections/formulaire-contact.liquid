@@ -1,0 +1,34 @@
+<section {% render 'attributs-section', s: section.settings, classe: 'contact' %} data-section-type="contact">
+  <div class="conteneur contact__grille">
+    <div class="contact__infos">
+      <h2>{{ 'contact.coordonnees' | t }}</h2>
+      <dl class="specs">
+        <div><dt>{{ 'contact.societe' | t }}</dt><dd>{% render 'info-entreprise', valeur: settings.ent_nom, nom: 'dénomination sociale' %}</dd></div>
+        <div><dt>{{ 'contact.adresse' | t }}</dt><dd>{% render 'info-entreprise', valeur: settings.ent_adresse, nom: 'adresse' %}</dd></div>
+        <div><dt>{{ 'contact.telephone' | t }}</dt><dd>{% render 'info-entreprise', valeur: settings.ent_telephone, nom: 'téléphone' %}</dd></div>
+        <div><dt>{{ 'contact.email' | t }}</dt><dd>{% render 'info-entreprise', valeur: settings.ent_email, nom: 'e-mail' %}</dd></div>
+        <div><dt>{{ 'contact.horaires' | t }}</dt><dd>{% render 'info-entreprise', valeur: settings.ent_horaires, nom: 'horaires' %}</dd></div>
+      </dl>
+    </div>
+    {%- form 'contact', id: 'formulaire-contact', class: 'formulaire', data-prerempli: '' -%}
+      {% render 'form-etat', form: form %}
+      <input type="hidden" name="contact[Origine]" value="Contact">
+      <div class="champ"><label for="c-nom">{{ 'contact.nom' | t }} *</label><input id="c-nom" type="text" name="contact[name]" autocomplete="name" required value="{{ form.name | default: customer.name | escape }}"></div>
+      <div class="champ"><label for="c-email">{{ 'contact.email' | t }} *</label><input id="c-email" type="email" name="contact[email]" autocomplete="email" required value="{{ form.email | default: customer.email | escape }}"></div>
+      <div class="champ"><label for="c-tel">{{ 'contact.telephone' | t }}</label><input id="c-tel" type="tel" name="contact[phone]" autocomplete="tel" value="{{ form.phone | escape }}"></div>
+      <div class="champ"><label for="c-sujet">{{ 'contact.sujet' | t }}</label>
+        <select id="c-sujet" name="contact[Sujet]">
+          <option>{{ 'contact.sujet_produit' | t }}</option><option>{{ 'contact.sujet_commande' | t }}</option><option>{{ 'contact.sujet_retour' | t }}</option><option>{{ 'contact.sujet_pro' | t }}</option><option>{{ 'contact.sujet_autre' | t }}</option>
+        </select></div>
+      <div class="champ champ--large"><label for="c-message">{{ 'contact.message' | t }} *</label><textarea id="c-message" name="contact[body]" rows="6" required data-message>{{ form.body | escape }}</textarea></div>
+      <p class="champ__aide champ--large">{{ 'contact.rgpd' | t }}{%- if pages['confidentialite'].url != blank %} <a href="{{ pages['confidentialite'].url }}">{{ pages['confidentialite'].title }}</a>{%- endif -%}</p>
+      <button class="bouton bouton--accent bouton--large" type="submit">{{ 'contact.envoyer' | t }}</button>
+    {%- endform -%}
+  </div>
+</section>
+{% schema %}
+{"name": "Formulaire de contact", "settings": [{"type": "header", "content": "Mise en page"},
+    {"type": "select", "id": "fond", "label": "Fond", "default": "blanc", "options": [{"value": "blanc", "label": "Blanc"}, {"value": "gris", "label": "Gris clair"}, {"value": "marine", "label": "Bleu marine"}, {"value": "anthracite", "label": "Anthracite"}, {"value": "noir", "label": "Noir"}]},
+    {"type": "range", "id": "espace_haut", "label": "Espace en haut", "min": 0, "max": 160, "step": 8, "unit": "px", "default": 88},
+    {"type": "range", "id": "espace_bas", "label": "Espace en bas", "min": 0, "max": 160, "step": 8, "unit": "px", "default": 88}], "presets": [{"name": "Formulaire de contact"}]}
+{% endschema %}

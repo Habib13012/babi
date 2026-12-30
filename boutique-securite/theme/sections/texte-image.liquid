@@ -1,0 +1,60 @@
+<section {% render 'attributs-section', s: section.settings, classe: 'duo' %} data-section-type="duo">
+  <div class="conteneur duo__grille{% if section.settings.inverser %} duo__grille--inverse{% endif %}">
+    <div class="duo__photo" data-anim="image">
+      <div class="duo__cadre" data-parallaxe>
+        {% render 'visuel', image: section.settings.image, secours: section.settings.secours, alt: section.settings.alt, sizes: '(min-width: 900px) 55vw, 100vw' %}
+      </div>
+    </div>
+    <div class="duo__texte">
+      <h2 data-anim="titre">{{ section.settings.titre | escape }}</h2>
+      <div class="riche">{{ section.settings.texte }}</div>
+      {%- if section.blocks.size > 0 -%}
+        <ul class="points" data-anim="serie">
+          {%- for block in section.blocks -%}
+            <li data-anim-item {{ block.shopify_attributes }}>
+              {% render 'icone', nom: block.settings.icone %}
+              <div>
+                <h3>{{ block.settings.titre | escape }}</h3>
+                {%- if block.settings.texte != blank -%}<p>{{ block.settings.texte | escape }}</p>{%- endif -%}
+              </div>
+            </li>
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+      {%- if section.settings.bouton != blank -%}
+        <a class="bouton bouton--{{ section.settings.style_bouton }}" href="{{ section.settings.lien | default: '/pages/devis' }}">{{ section.settings.bouton | escape }}</a>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Texte et image",
+  "max_blocks": 6,
+  "settings": [
+    {"type": "image_picker", "id": "image", "label": "Photo"},
+    {"type": "select", "id": "secours", "label": "Visuel provisoire", "default": "gardiennage", "options": [
+      {"value": "gardiennage", "label": "Gardiennage"}, {"value": "radio", "label": "Radio"}, {"value": "surveillance", "label": "Surveillance"}, {"value": "broderie", "label": "Broderie"}, {"value": "cynophile", "label": "Cynophile"}, {"value": "chaussures", "label": "Chaussures"}
+    ]},
+    {"type": "text", "id": "alt", "label": "Texte alternatif du visuel provisoire"},
+    {"type": "checkbox", "id": "inverser", "label": "Image à droite", "default": false},
+    {"type": "text", "id": "titre", "label": "Titre", "default": "Titre de la section"},
+    {"type": "richtext", "id": "texte", "label": "Texte", "default": "<p>Présentez ici votre offre.</p>"},
+    {"type": "text", "id": "bouton", "label": "Bouton"},
+    {"type": "url", "id": "lien", "label": "Lien du bouton"},
+    {"type": "select", "id": "style_bouton", "label": "Style du bouton", "default": "plein", "options": [{"value": "plein", "label": "Plein"}, {"value": "accent", "label": "Accent"}, {"value": "contour", "label": "Contour"}]},
+    {"type": "header", "content": "Mise en page"},
+    {"type": "select", "id": "fond", "label": "Fond", "default": "blanc", "options": [{"value": "blanc", "label": "Blanc"}, {"value": "gris", "label": "Gris clair"}, {"value": "marine", "label": "Bleu marine"}, {"value": "anthracite", "label": "Anthracite"}, {"value": "noir", "label": "Noir"}]},
+    {"type": "range", "id": "espace_haut", "label": "Espace en haut", "min": 0, "max": 160, "step": 8, "unit": "px", "default": 88},
+    {"type": "range", "id": "espace_bas", "label": "Espace en bas", "min": 0, "max": 160, "step": 8, "unit": "px", "default": 88}
+  ],
+  "blocks": [
+    {"type": "point", "name": "Point", "settings": [
+      {"type": "select", "id": "icone", "label": "Icône", "default": "bouclier", "options": [{"value": "bouclier", "label": "Bouclier"}, {"value": "camion", "label": "Camion"}, {"value": "retour", "label": "Retour"}, {"value": "cadenas", "label": "Cadenas"}, {"value": "broderie", "label": "Broderie"}, {"value": "devis", "label": "Devis"}, {"value": "contact", "label": "Contact"}, {"value": "regle", "label": "Mesure"}, {"value": "check", "label": "Validation"}, {"value": "alerte", "label": "Attention"}]},
+      {"type": "text", "id": "titre", "label": "Titre", "default": "Point fort"},
+      {"type": "textarea", "id": "texte", "label": "Texte"}
+    ]}
+  ],
+  "presets": [{"name": "Texte et image"}]
+}
+{% endschema %}

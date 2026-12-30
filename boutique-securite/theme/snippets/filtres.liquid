@@ -1,0 +1,36 @@
+{%- comment -%} Filtres natifs (Search & Discovery). Paramètres : filtres, tri, tri_options, action, terme {%- endcomment -%}
+<form class="filtres__form" action="{{ action }}" method="get" data-filtres-form>
+  {%- if terme != blank -%}<input type="hidden" name="q" value="{{ terme | escape }}"><input type="hidden" name="options[prefix]" value="last">{%- endif -%}
+  <div class="champ champ--tri">
+    <label for="tri">{{ 'collection.trier' | t }}</label>
+    <select id="tri" name="sort_by">
+      {%- for o in tri_options -%}<option value="{{ o.value | escape }}"{% if o.value == tri %} selected{% endif %}>{{ o.name | escape }}</option>{%- endfor -%}
+    </select>
+  </div>
+  {%- for filtre in filtres -%}
+    <details class="filtre" id="filtre-{{ forloop.index }}"{% if forloop.index <= 4 or filtre.active_values.size > 0 %} open{% endif %}>
+      <summary>{{ filtre.label | escape }}{% render 'icone', nom: 'chevron' %}</summary>
+      {%- case filtre.type -%}
+        {%- when 'price_range' -%}
+          <div class="filtre__prix">
+            <div class="champ"><label for="prix-min">{{ 'collection.prix_min' | t }}</label><input id="prix-min" type="number" min="0" inputmode="numeric" name="{{ filtre.min_value.param_name }}" value="{% if filtre.min_value.value %}{{ filtre.min_value.value | divided_by: 100 }}{% endif %}" placeholder="0"></div>
+            <div class="champ"><label for="prix-max">{{ 'collection.prix_max' | t }}</label><input id="prix-max" type="number" min="0" inputmode="numeric" name="{{ filtre.max_value.param_name }}" value="{% if filtre.max_value.value %}{{ filtre.max_value.value | divided_by: 100 }}{% endif %}" placeholder="{{ filtre.range_max | divided_by: 100.0 | ceil }}"></div>
+          </div>
+        {%- else -%}
+          <ul class="filtre__liste">
+            {%- for val in filtre.values -%}
+              {%- assign fid = 'f-' | append: forloop.parentloop.index | append: '-' | append: forloop.index -%}
+              <li>
+                <input type="checkbox" id="{{ fid }}" name="{{ val.param_name }}" value="{{ val.value | escape }}"{% if val.active %} checked{% endif %}{% if val.count == 0 and val.active == false %} disabled{% endif %}>
+                <label for="{{ fid }}">
+                  {%- if val.swatch.color -%}<span class="nuance" style="background-color: {{ val.swatch.color }}"></span>{%- endif -%}
+                  {{ val.label | escape }} <span class="filtre__nb">{{ val.count }}</span>
+                </label>
+              </li>
+            {%- endfor -%}
+          </ul>
+      {%- endcase -%}
+    </details>
+  {%- endfor -%}
+  <noscript><button class="bouton bouton--plein" type="submit">{{ 'collection.appliquer' | t }}</button></noscript>
+</form>

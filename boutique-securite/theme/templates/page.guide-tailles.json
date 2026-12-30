@@ -1,0 +1,54 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "settings": {
+        "titre": "Guide des tailles",
+        "intro": "<p>Mesurez-vous en sous-vêtements, mètre ruban à plat, sans serrer.</p>"
+      }
+    },
+    "tableaux": {
+      "type": "tableau-tailles",
+      "blocks": {
+        "b1": {
+          "type": "tableau",
+          "settings": {
+            "titre": "Polos, tee-shirts et vestes",
+            "aide": "<p>Tour de poitrine : sous les bras, au point le plus fort.</p>",
+            "lignes": "Taille | Tour de poitrine (cm) | Longueur (cm)\nS | À compléter | À compléter\nM | À compléter | À compléter\nL | À compléter | À compléter\nXL | À compléter | À compléter\nXXL | À compléter | À compléter\n3XL | À compléter | À compléter"
+          }
+        },
+        "b2": {
+          "type": "tableau",
+          "settings": {
+            "titre": "Pantalons",
+            "aide": "<p>Tour de taille : au niveau de la ceinture. Entrejambe : de l’entrejambe au sol.</p>",
+            "lignes": "Taille | Tour de taille (cm) | Entrejambe (cm)\n38 | À compléter | À compléter\n40 | À compléter | À compléter\n42 | À compléter | À compléter\n44 | À compléter | À compléter\n46 | À compléter | À compléter\n48 | À compléter | À compléter\n50 | À compléter | À compléter"
+          }
+        },
+        "b3": {
+          "type": "tableau",
+          "settings": {
+            "titre": "Chaussures et rangers",
+            "aide": "<p>Longueur du pied : debout, talon contre un mur, en fin de journée, avec vos chaussettes de travail.</p>",
+            "lignes": "Pointure (UE) | Longueur du pied (cm)\n39 | À compléter\n40 | À compléter\n41 | À compléter\n42 | À compléter\n43 | À compléter\n44 | À compléter\n45 | À compléter\n46 | À compléter\n47 | À compléter"
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3"
+      ],
+      "settings": {
+        "fond": "blanc",
+        "espace_haut": 48,
+        "espace_bas": 96
+      }
+    }
+  },
+  "order": [
+    "main",
+    "tableaux"
+  ]
+}

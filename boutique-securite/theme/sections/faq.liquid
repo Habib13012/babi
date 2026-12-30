@@ -1,0 +1,47 @@
+<section {% render 'attributs-section', s: section.settings, classe: 'faq' %} data-section-type="faq">
+  <div class="conteneur faq__grille">
+    <div class="faq__tete">
+      <h2>{{ section.settings.titre | escape }}</h2>
+      {%- if section.settings.texte != blank -%}<div class="riche">{{ section.settings.texte }}</div>{%- endif -%}
+    </div>
+    <div class="accordeons">
+      {%- for block in section.blocks -%}
+        <details {{ block.shopify_attributes }}>
+          <summary><h3>{{ block.settings.question | escape }}</h3>{% render 'icone', nom: 'chevron' %}</summary>
+          <div class="riche">{{ block.settings.reponse }}</div>
+        </details>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+{%- if section.settings.donnees and section.blocks.size > 0 -%}
+  <script type="application/ld+json">
+    {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+      {%- for block in section.blocks -%}
+        {"@type": "Question", "name": {{ block.settings.question | json }}, "acceptedAnswer": {"@type": "Answer", "text": {{ block.settings.reponse | json }}}}{%- unless forloop.last -%},{%- endunless -%}
+      {%- endfor -%}
+    ]}
+  </script>
+{%- endif -%}
+{% schema %}
+{
+  "name": "FAQ",
+  "max_blocks": 30,
+  "settings": [
+    {"type": "text", "id": "titre", "label": "Titre", "default": "Questions fréquentes"},
+    {"type": "richtext", "id": "texte", "label": "Texte"},
+    {"type": "checkbox", "id": "donnees", "label": "Données structurées FAQ", "default": false, "info": "À activer sur une seule section FAQ par page."},
+    {"type": "header", "content": "Mise en page"},
+    {"type": "select", "id": "fond", "label": "Fond", "default": "blanc", "options": [{"value": "blanc", "label": "Blanc"}, {"value": "gris", "label": "Gris clair"}, {"value": "marine", "label": "Bleu marine"}, {"value": "anthracite", "label": "Anthracite"}, {"value": "noir", "label": "Noir"}]},
+    {"type": "range", "id": "espace_haut", "label": "Espace en haut", "min": 0, "max": 160, "step": 8, "unit": "px", "default": 88},
+    {"type": "range", "id": "espace_bas", "label": "Espace en bas", "min": 0, "max": 160, "step": 8, "unit": "px", "default": 88}
+  ],
+  "blocks": [
+    {"type": "question", "name": "Question", "settings": [
+      {"type": "text", "id": "question", "label": "Question", "default": "Votre question ?"},
+      {"type": "richtext", "id": "reponse", "label": "Réponse", "default": "<p>Votre réponse.</p>"}
+    ]}
+  ],
+  "presets": [{"name": "FAQ", "blocks": [{"type": "question"}, {"type": "question"}]}]
+}
+{% endschema %}

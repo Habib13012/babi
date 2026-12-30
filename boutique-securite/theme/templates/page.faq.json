@@ -1,0 +1,98 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "settings": {
+        "titre": "Questions fréquentes"
+      }
+    },
+    "commandes": {
+      "type": "faq",
+      "blocks": {
+        "b1": {
+          "type": "question",
+          "settings": {
+            "question": "Faut-il être professionnel pour commander ?",
+            "reponse": "<p>Non. Les particuliers et les professionnels peuvent commander. Certains articles sont toutefois réservés ou soumis à vérification.</p>"
+          }
+        },
+        "b2": {
+          "type": "question",
+          "settings": {
+            "question": "Quels moyens de paiement acceptez-vous ?",
+            "reponse": "<p>Les moyens de paiement disponibles sont affichés en bas de page et à l’étape de paiement.</p>"
+          }
+        },
+        "b3": {
+          "type": "question",
+          "settings": {
+            "question": "Quels sont les délais de livraison ?",
+            "reponse": "<p>Les délais et tarifs par pays figurent sur la page Livraison. Un article sur commande est signalé sur sa fiche.</p>"
+          }
+        },
+        "b4": {
+          "type": "question",
+          "settings": {
+            "question": "Comment choisir ma taille ?",
+            "reponse": "<p>Mesurez-vous puis reportez-vous au guide des tailles. Entre deux tailles, prenez la plus grande si vous portez un gilet dessous.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3",
+        "b4"
+      ],
+      "settings": {
+        "fond": "blanc",
+        "espace_haut": 56,
+        "espace_bas": 40,
+        "titre": "Commandes et paiement",
+        "donnees": true
+      }
+    },
+    "retours": {
+      "type": "faq",
+      "blocks": {
+        "b1": {
+          "type": "question",
+          "settings": {
+            "question": "Puis-je retourner un article ?",
+            "reponse": "<p>Un particulier dispose de 14 jours après réception pour se rétracter, sans motif. La démarche se fait en ligne depuis « Renoncer au contrat ici ».</p>"
+          }
+        },
+        "b2": {
+          "type": "question",
+          "settings": {
+            "question": "Puis-je retourner un article brodé ?",
+            "reponse": "<p>Non, un article personnalisé à votre demande n’ouvre pas droit à rétractation. Les garanties légales s’appliquent en cas de défaut.</p>"
+          }
+        },
+        "b3": {
+          "type": "question",
+          "settings": {
+            "question": "Pourquoi certains produits ne sont-ils pas en vente directe ?",
+            "reponse": "<p>La loi encadre la vente ou l’usage de certains équipements. Nous vérifions alors votre situation avant toute commande.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3"
+      ],
+      "settings": {
+        "fond": "blanc",
+        "espace_haut": 40,
+        "espace_bas": 96,
+        "titre": "Retours et tenues marquées"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "commandes",
+    "retours"
+  ]
+}

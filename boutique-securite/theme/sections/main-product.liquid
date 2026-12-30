@@ -1,0 +1,289 @@
+{%- liquid
+  assign v = product.selected_or_first_available_variant
+  assign restreint = product.metafields.securite.vente_restreinte.value | default: false
+  assign form_id = 'form-produit-' | append: section.id
+  assign m = product.metafields.securite
+-%}
+<section class="section fond--blanc produit" style="--eh: 20px; --eb: 64px;" data-produit data-url="{{ product.url }}" data-section="{{ section.id }}">
+  <div class="conteneur">
+    {% render 'fil-ariane' %}
+    <div class="produit__grille">
+      <div class="galerie" data-galerie>
+        {%- if product.media.size > 0 -%}
+          <ul class="galerie__piste" tabindex="0" data-variante="{{ v.featured_media.id }}" aria-label="{{ 'produit.photos' | t }}">
+            {%- for media in product.media -%}
+              <li class="galerie__vue" id="media-{{ media.id }}" data-media="{{ media.id }}">
+                {%- case media.media_type -%}
+                  {%- when 'image' -%}
+                    {%- liquid
+                      assign ch = 'lazy'
+                      assign pr = 'auto'
+                      if forloop.first
+                        assign ch = 'eager'
+                        assign pr = 'high'
+                      endif
+                    -%}
+                    <button type="button" class="galerie__zoom" data-zoom="{{ media | image_url: width: 2400 }}" aria-label="{{ 'produit.agrandir' | t }}">
+                      {{ media | image_url: width: 1600 | image_tag: loading: ch, fetchpriority: pr, sizes: '(min-width: 1000px) 55vw, 100vw', widths: '360, 540, 720, 900, 1200, 1600', alt: media.alt | default: product.title }}
+                      {% render 'icone', nom: 'loupe' %}
+                    </button>
+                  {%- when 'external_video' -%}
+                    {{ media | external_video_tag: loading: 'lazy' }}
+                  {%- when 'video' -%}
+                    {{ media | video_tag: controls: true, preload: 'none', image_size: '1200x' }}
+                  {%- when 'model' -%}
+                    {{ media | model_viewer_tag: reveal: 'interaction' }}
+                {%- endcase -%}
+              </li>
+            {%- endfor -%}
+          </ul>
+          {%- if product.media.size > 1 -%}
+            <ul class="galerie__vignettes">
+              {%- for media in product.media -%}
+                <li>
+                  <button type="button" data-vignette="{{ media.id }}" aria-label="{{ 'produit.voir_photo' | t: numero: forloop.index }}"{% if forloop.first %} aria-current="true"{% endif %}>
+                    {{ media.preview_image | image_url: width: 200 | image_tag: loading: 'lazy', width: 84, alt: '' }}
+                  </button>
+                </li>
+              {%- endfor -%}
+            </ul>
+          {%- endif -%}
+        {%- else -%}
+          <div class="galerie__vue">{{ 'product-1' | placeholder_svg_tag: 'visuel-vide' }}</div>
+        {%- endif -%}
+      </div>
+
+      <div class="fiche">
+        {%- for block in section.blocks -%}
+          {%- case block.type -%}
+            {%- when '@app' -%}{% render block %}
+
+            {%- when 'titre' -%}
+              <div class="fiche__titre" {{ block.shopify_attributes }}>
+                {%- if block.settings.marque and product.vendor != blank and product.vendor != shop.name -%}<p class="fiche__marque">{{ product.vendor | escape }}</p>{%- endif -%}
+                <h1>{{ product.title | escape }}</h1>
+                {%- if product.metafields.reviews.rating.value != blank -%}
+                  {% render 'note-avis', note: product.metafields.reviews.rating.value, total: product.metafields.reviews.rating_count %}
+                {%- endif -%}
+              </div>
+
+            {%- when 'prix' -%}
+              <div data-maj="prix" {{ block.shopify_attributes }}>
+                {%- if restreint -%}
+                  <p class="fiche__restreint">{{ 'produit.restreint_prix' | t }}</p>
+                {%- else -%}
+                  {% render 'prix', produit: product, variante: v, taille: 'grand' %}
+                  <div class="fiche__echeances">{%- form 'product', product, id: 'echeances' -%}<input type="hidden" name="id" value="{{ v.id }}">{{ form | payment_terms }}{%- endform -%}</div>
+                {%- endif -%}
+              </div>
+              <div class="fiche__etat" data-maj="etat">
+                {%- if v.sku != blank -%}<span>{{ 'produit.reference' | t }} <b>{{ v.sku | escape }}</b></span>{%- endif -%}
+                {%- unless restreint -%}
+                  {%- if v.available -%}
+                    {%- if v.inventory_management == 'shopify' and v.inventory_quantity <= 0 and v.inventory_policy == 'continue' -%}
+                      <span class="etat etat--moyen">{{ 'produit.sur_commande' | t }}</span>
+                    {%- elsif v.inventory_management == 'shopify' and v.inventory_quantity <= block.settings.seuil_stock and v.inventory_quantity > 0 -%}
+                      <span class="etat etat--moyen">{{ 'produit.stock_faible' | t: count: v.inventory_quantity }}</span>
+                    {%- else -%}
+                      <span class="etat etat--ok">{{ 'produit.en_stock' | t }}</span>
+                    {%- endif -%}
+                  {%- else -%}
+                    <span class="etat">{{ 'produit.epuise' | t }}</span>
+                  {%- endif -%}
+                {%- endunless -%}
+              </div>
+
+            {%- when 'resume' -%}
+              {%- if m.resume.value != blank -%}<p class="fiche__resume" {{ block.shopify_attributes }}>{{ m.resume.value | escape }}</p>{%- endif -%}
+
+            {%- when 'options' -%}
+              <div data-maj="options" {{ block.shopify_attributes }}>
+                {%- unless product.has_only_default_variant -%}
+                  {%- for option in product.options_with_values -%}
+                    {%- assign est_taille = false -%}
+                    {%- assign nom_bas = option.name | downcase -%}
+                    {%- if nom_bas == 'taille' or nom_bas == 'pointure' or nom_bas == 'size' -%}{%- assign est_taille = true -%}{%- endif -%}
+                    <fieldset class="option">
+                      <legend>{{ option.name | escape }} : <b>{{ option.selected_value | escape }}</b></legend>
+                      {%- if est_taille and m.guide_tailles.value != blank -%}
+                        <button type="button" class="lien option__guide" data-ouvrir="#guide-{{ section.id }}">{% render 'icone', nom: 'regle' %}{{ 'produit.guide_tailles' | t }}</button>
+                      {%- elsif est_taille and pages['guide-des-tailles'].url != blank -%}
+                        <a class="lien option__guide" href="{{ pages['guide-des-tailles'].url }}">{% render 'icone', nom: 'regle' %}{{ 'produit.guide_tailles' | t }}</a>
+                      {%- endif -%}
+                      <div class="option__valeurs">
+                        {%- for valeur in option.values -%}
+                          {%- assign id_val = 'opt-' | append: section.id | append: '-' | append: option.position | append: '-' | append: forloop.index0 -%}
+                          <input type="radio" id="{{ id_val }}" name="option-{{ option.position }}" value="{{ valeur | escape }}" data-valeur="{{ valeur.id }}" data-url="{{ valeur.product_url }}" form="{{ form_id }}"{% if valeur.selected %} checked{% endif %}>
+                          <label for="{{ id_val }}" class="{% if valeur.swatch %}option__nuance{% endif %}{% unless valeur.available %} est-indisponible{% endunless %}">
+                            {%- if valeur.swatch.image -%}
+                              <span class="nuance" style="background-image: url({{ valeur.swatch.image | image_url: width: 80 }})"></span>
+                            {%- elsif valeur.swatch.color -%}
+                              <span class="nuance" style="background-color: {{ valeur.swatch.color }}"></span>
+                            {%- endif -%}
+                            <span>{{ valeur | escape }}</span>
+                            {%- unless valeur.available -%}<span class="masque-visuel"> – {{ 'produit.epuise' | t }}</span>{%- endunless -%}
+                          </label>
+                        {%- endfor -%}
+                      </div>
+                    </fieldset>
+                  {%- endfor -%}
+                {%- endunless -%}
+              </div>
+
+            {%- when 'achat' -%}
+              <div data-maj="achat" {{ block.shopify_attributes }}>
+                {%- if restreint -%}
+                  <div class="restriction">
+                    {% render 'icone', nom: 'alerte' %}
+                    <div>
+                      <h2>{{ 'produit.restreint_titre' | t }}</h2>
+                      <p>{{ m.motif_restriction.value | default: block.settings.texte_restreint | escape }}</p>
+                      <a class="bouton bouton--plein" href="{{ pages['contact'].url | default: '/pages/contact' }}?produit={{ product.title | url_encode }}">{{ 'produit.restreint_contact' | t }}</a>
+                    </div>
+                  </div>
+                {%- else -%}
+                  {%- if v.quantity_price_breaks_configured? -%}
+                    <table class="paliers">
+                      <caption>{{ 'produit.paliers' | t }}</caption>
+                      <thead><tr><th scope="col">{{ 'produit.quantite' | t }}</th><th scope="col">{{ 'produit.prix_unite' | t }}</th></tr></thead>
+                      <tbody>
+                        <tr><td>{{ v.quantity_rule.min }}+</td><td>{{ v.price | money }}</td></tr>
+                        {%- for palier in v.quantity_price_breaks -%}<tr><td>{{ palier.minimum_quantity }}+</td><td>{{ palier.price | money }}</td></tr>{%- endfor -%}
+                      </tbody>
+                    </table>
+                  {%- endif -%}
+                  {%- form 'product', product, id: form_id, class: 'achat', data-ajout-panier: '' -%}
+                    <input type="hidden" name="id" value="{{ v.id }}">
+                    {%- if m.personnalisable.value and block.settings.champs_perso -%}
+                      <details class="perso">
+                        <summary>{% render 'icone', nom: 'broderie' %}{{ 'produit.perso_titre' | t }}{% render 'icone', nom: 'chevron' %}</summary>
+                        <div class="champ"><label for="perso-texte-{{ section.id }}">{{ 'produit.perso_texte' | t }}</label><input id="perso-texte-{{ section.id }}" type="text" maxlength="40" name="properties[{{ 'produit.perso_cle_texte' | t }}]"></div>
+                        <div class="champ"><label for="perso-place-{{ section.id }}">{{ 'produit.perso_place' | t }}</label>
+                          <select id="perso-place-{{ section.id }}" name="properties[{{ 'produit.perso_cle_place' | t }}]">
+                            <option value="">{{ 'produit.perso_sans' | t }}</option>
+                            <option>{{ 'produit.perso_poitrine' | t }}</option><option>{{ 'produit.perso_dos' | t }}</option><option>{{ 'produit.perso_manche' | t }}</option>
+                          </select></div>
+                        <p class="champ__aide">{{ 'produit.perso_aide' | t }}</p>
+                      </details>
+                    {%- endif -%}
+                    <div class="achat__ligne">
+                      {%- assign etiquette = 'produit.quantite' | t -%}
+                      {% render 'quantite', valeur: v.quantity_rule.min, regle: v.quantity_rule, nom: 'quantity', etiquette: etiquette %}
+                      <button type="submit" name="add" class="bouton bouton--accent bouton--large achat__bouton"{% unless v.available %} disabled{% endunless %}>
+                        <span data-libelle>{% if v.available %}{{ 'produit.ajouter' | t }}{% elsif v %}{{ 'produit.epuise' | t }}{% else %}{{ 'produit.indisponible' | t }}{% endif %}</span>
+                      </button>
+                    </div>
+                    <p class="message message--erreur" data-erreur role="alert" hidden></p>
+                    {%- if block.settings.paiement_rapide and v.available -%}{{ form | payment_button }}{%- endif -%}
+                  {%- endform -%}
+                  {%- if block.settings.lien_devis -%}
+                    <a class="lien achat__devis" href="{{ pages['devis'].url | default: '/pages/devis' }}?produit={{ product.title | url_encode }}&amp;ref={{ v.sku | url_encode }}">{% render 'icone', nom: 'devis' %}{{ 'produit.devis_quantite' | t }}</a>
+                  {%- endif -%}
+                {%- endif -%}
+              </div>
+
+            {%- when 'reassurance' -%}
+              <ul class="reassurance" {{ block.shopify_attributes }}>
+                {%- if m.delai.value != blank -%}<li>{% render 'icone', nom: 'camion' %}<span>{{ m.delai.value | escape }}</span></li>
+                {%- elsif block.settings.livraison != blank -%}<li>{% render 'icone', nom: 'camion' %}<span>{{ block.settings.livraison | escape }}{%- if pages['livraison'].url != blank %} <a href="{{ pages['livraison'].url }}">{{ 'produit.detail_livraison' | t }}</a>{%- endif -%}</span></li>{%- endif -%}
+                {%- if block.settings.retours != blank -%}<li>{% render 'icone', nom: 'retour' %}<span>{{ block.settings.retours | escape }}{%- if pages['retours'].url != blank %} <a href="{{ pages['retours'].url }}">{{ 'produit.detail_retours' | t }}</a>{%- endif -%}</span></li>{%- endif -%}
+                {%- if block.settings.paiement != blank -%}<li>{% render 'icone', nom: 'cadenas' %}<span>{{ block.settings.paiement | escape }}</span></li>{%- endif -%}
+              </ul>
+
+            {%- when 'details' -%}
+              <div class="accordeons" {{ block.shopify_attributes }}>
+                {%- if product.description != blank -%}
+                  <details open><summary><h2>{{ 'produit.description' | t }}</h2>{% render 'icone', nom: 'chevron' %}</summary><div class="riche">{{ product.description }}</div></details>
+                {%- endif -%}
+                {%- if m.caracteristiques.value != blank or m.normes.value != blank or v.weight > 0 -%}
+                  <details open><summary><h2>{{ 'produit.caracteristiques' | t }}</h2>{% render 'icone', nom: 'chevron' %}</summary>
+                    <dl class="specs">
+                      {%- for ligne in m.caracteristiques.value -%}
+                        {%- assign paire = ligne | split: ':' -%}
+                        {%- if paire.size > 1 -%}<div><dt>{{ paire[0] | strip | escape }}</dt><dd>{{ ligne | remove_first: paire[0] | remove_first: ':' | strip | escape }}</dd></div>{%- endif -%}
+                      {%- endfor -%}
+                      {%- if m.normes.value != blank -%}<div><dt>{{ 'produit.normes' | t }}</dt><dd>{{ m.normes.value | join: ', ' | escape }}</dd></div>{%- endif -%}
+                      {%- if v.weight > 0 -%}<div><dt>{{ 'produit.poids' | t }}</dt><dd>{{ v.weight | weight_with_unit }}</dd></div>{%- endif -%}
+                    </dl>
+                  </details>
+                {%- endif -%}
+                {%- if m.matiere.value != blank or m.entretien.value != blank -%}
+                  <details><summary><h2>{{ 'produit.matiere_entretien' | t }}</h2>{% render 'icone', nom: 'chevron' %}</summary>
+                    <div class="riche">
+                      {%- if m.matiere.value != blank -%}<p><strong>{{ 'produit.composition' | t }}</strong> {{ m.matiere.value | escape }}</p>{%- endif -%}
+                      {%- if m.entretien.value != blank -%}<p><strong>{{ 'produit.entretien' | t }}</strong> {{ m.entretien.value | escape }}</p>{%- endif -%}
+                    </div>
+                  </details>
+                {%- endif -%}
+                {%- if m.fabricant.value != blank or m.personne_responsable.value != blank or m.avertissements.value != blank -%}
+                  <details><summary><h2>{{ 'produit.securite_produit' | t }}</h2>{% render 'icone', nom: 'chevron' %}</summary>
+                    <dl class="specs">
+                      {%- if m.fabricant.value != blank -%}<div><dt>{{ 'produit.fabricant' | t }}</dt><dd>{{ m.fabricant.value | escape | newline_to_br }}</dd></div>{%- endif -%}
+                      {%- if m.personne_responsable.value != blank -%}<div><dt>{{ 'produit.responsable' | t }}</dt><dd>{{ m.personne_responsable.value | escape | newline_to_br }}</dd></div>{%- endif -%}
+                      {%- if m.avertissements.value != blank -%}<div><dt>{{ 'produit.avertissements' | t }}</dt><dd>{{ m.avertissements.value | escape | newline_to_br }}</dd></div>{%- endif -%}
+                    </dl>
+                  </details>
+                {%- endif -%}
+              </div>
+
+            {%- when 'complementaires' -%}
+              <div data-recommandations data-produit="{{ product.id }}" data-section="recommandations-panier" data-limite="3" data-intention="complementary" {{ block.shopify_attributes }}></div>
+
+            {%- when 'texte' -%}
+              <div class="riche" {{ block.shopify_attributes }}>{{ block.settings.texte }}</div>
+          {%- endcase -%}
+        {%- endfor -%}
+      </div>
+    </div>
+  </div>
+
+  {%- unless restreint -%}
+    <div class="achat-fixe" data-achat-fixe data-maj="fixe" inert>
+      <div class="conteneur achat-fixe__rangee">
+        <p>{{ product.title | escape }}{% unless product.has_only_default_variant %} <span>{{ v.title | escape }}</span>{% endunless %}</p>
+        {% render 'prix', produit: product, variante: v %}
+        <button type="submit" form="{{ form_id }}" class="bouton bouton--accent"{% unless v.available %} disabled{% endunless %}>{% if v.available %}{{ 'produit.ajouter' | t }}{% else %}{{ 'produit.epuise' | t }}{% endif %}</button>
+      </div>
+    </div>
+  {%- endunless -%}
+
+  <dialog class="zoom" id="zoom" aria-label="{{ 'produit.agrandir' | t }}" data-lenis-prevent>
+    <button type="button" class="bouton-icone zoom__fermer" data-fermer aria-label="{{ 'accessibilite.fermer' | t }}">{% render 'icone', nom: 'fermer' %}</button>
+    <div class="zoom__cadre" data-zoom-cadre><img alt="" width="1600" height="1600" hidden></div>
+  </dialog>
+  {%- if m.guide_tailles.value != blank -%}
+    <dialog class="modale" id="guide-{{ section.id }}" aria-label="{{ 'produit.guide_tailles' | t }}" data-lenis-prevent>
+      <div class="tiroir__tete"><h2 class="tiroir__titre">{{ m.guide_tailles.value.title | escape }}</h2><button type="button" class="bouton-icone" data-fermer aria-label="{{ 'accessibilite.fermer' | t }}">{% render 'icone', nom: 'fermer' %}</button></div>
+      <div class="riche">{{ m.guide_tailles.value.content }}</div>
+    </dialog>
+  {%- endif -%}
+</section>
+{% render 'donnees-produit', product: product, restreint: restreint %}
+{% schema %}
+{
+  "name": "Fiche produit",
+  "settings": [],
+  "blocks": [
+    {"type": "@app"},
+    {"type": "titre", "name": "Titre", "limit": 1, "settings": [{"type": "checkbox", "id": "marque", "label": "Afficher la marque", "default": true}]},
+    {"type": "prix", "name": "Prix et disponibilité", "limit": 1, "settings": [{"type": "range", "id": "seuil_stock", "label": "Afficher le stock restant sous", "min": 0, "max": 20, "step": 1, "default": 5, "info": "Le stock affiché est le stock réel de Shopify."}]},
+    {"type": "resume", "name": "Résumé (metafield)", "limit": 1, "settings": []},
+    {"type": "options", "name": "Tailles et couleurs", "limit": 1, "settings": []},
+    {"type": "achat", "name": "Achat", "limit": 1, "settings": [
+      {"type": "checkbox", "id": "paiement_rapide", "label": "Boutons de paiement express", "default": true},
+      {"type": "checkbox", "id": "champs_perso", "label": "Champs de personnalisation", "default": true, "info": "Affichés si le metafield « personnalisable » est coché."},
+      {"type": "checkbox", "id": "lien_devis", "label": "Lien « devis en quantité »", "default": true},
+      {"type": "textarea", "id": "texte_restreint", "label": "Texte des produits à vente restreinte", "default": "La vente ou l’usage de cet article peut être soumis à des conditions en France. Contactez-nous : nous vérifions votre situation avant toute commande."}
+    ]},
+    {"type": "reassurance", "name": "Livraison et retours", "limit": 1, "settings": [
+      {"type": "text", "id": "livraison", "label": "Livraison"},
+      {"type": "text", "id": "retours", "label": "Retours"},
+      {"type": "text", "id": "paiement", "label": "Paiement"}
+    ]},
+    {"type": "details", "name": "Description et détails", "limit": 1, "settings": []},
+    {"type": "complementaires", "name": "Produits complémentaires", "limit": 1, "settings": [{"type": "paragraph", "content": "À choisir dans l’application gratuite Shopify Search & Discovery."}]},
+    {"type": "texte", "name": "Texte libre", "settings": [{"type": "richtext", "id": "texte", "label": "Texte"}]}
+  ],
+  "enabled_on": {"templates": ["product"]}
+}
+{% endschema %}

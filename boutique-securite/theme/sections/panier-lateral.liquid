@@ -1,0 +1,33 @@
+<dialog class="tiroir tiroir--droite" id="panier-lateral" aria-labelledby="titre-panier-lateral" data-section-panier="{{ section.id }}" data-lenis-prevent>
+  <div class="tiroir__contenu" data-panier-contenu data-nombre="{{ cart.item_count }}">
+    <div class="tiroir__tete">
+      <h2 id="titre-panier-lateral" class="tiroir__titre">{{ 'panier.titre' | t }} <span>({{ cart.item_count }})</span></h2>
+      <button type="button" class="bouton-icone" data-fermer aria-label="{{ 'accessibilite.fermer' | t }}">{% render 'icone', nom: 'fermer' %}</button>
+    </div>
+    {%- if cart.item_count == 0 -%}
+      <div class="panier-vide">
+        <p class="panier-vide__titre">{{ 'panier.vide' | t }}</p>
+        <a class="bouton bouton--plein" href="{{ routes.all_products_collection_url }}">{{ 'panier.voir_boutique' | t }}</a>
+      </div>
+    {%- else -%}
+      {% render 'panier-jauge' %}
+      <div class="tiroir__corps">
+        {% render 'panier-lignes' %}
+        {%- if settings.panier_suggestions -%}
+          <div data-recommandations data-produit="{{ cart.items.first.product_id }}" data-section="recommandations-panier" data-limite="3" data-intention="complementary"></div>
+        {%- endif -%}
+      </div>
+      <div class="tiroir__pied">
+        <div class="total"><span>{{ 'panier.sous_total' | t }}</span><strong>{{ cart.total_price | money }}</strong></div>
+        <p class="total__aide">{% if cart.taxes_included %}{{ 'panier.taxes_incluses' | t }}{% else %}{{ 'panier.taxes_exclues' | t }}{% endif %}</p>
+        <form action="{{ routes.cart_url }}" method="post">
+          <button type="submit" name="checkout" class="bouton bouton--accent bouton--large">{% render 'icone', nom: 'cadenas' %}{{ 'panier.commander' | t }}</button>
+        </form>
+        <a class="lien" href="{{ routes.cart_url }}">{{ 'panier.voir_panier' | t }}</a>
+      </div>
+    {%- endif -%}
+  </div>
+</dialog>
+{% schema %}
+{"name": "Panier latéral", "settings": []}
+{% endschema %}

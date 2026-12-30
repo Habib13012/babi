@@ -1,0 +1,47 @@
+<section class="section fond--gris" style="--eh: 20px; --eb: 36px;">
+  <div class="conteneur">
+    {% render 'fil-ariane' %}
+    <h1>{% if search.performed %}{{ 'recherche.resultats_pour' | t: terme: search.terms | escape }}{% else %}{{ 'recherche.titre' | t }}{% endif %}</h1>
+    <form action="{{ routes.search_url }}" method="get" role="search" class="recherche-page">
+      <label class="masque-visuel" for="recherche-page">{{ 'recherche.etiquette' | t }}</label>
+      <input id="recherche-page" type="search" name="q" value="{{ search.terms | escape }}" placeholder="{{ 'recherche.exemple' | t }}">
+      <input type="hidden" name="options[prefix]" value="last">
+      <button class="bouton bouton--plein" type="submit">{{ 'recherche.rechercher' | t }}</button>
+    </form>
+  </div>
+</section>
+{%- if search.performed -%}
+  {%- paginate search.results by 24 -%}
+    <section class="section fond--blanc" style="--eh: 24px; --eb: 72px;">
+      <div class="conteneur collection" data-resultats data-section="{{ section.id }}">
+        <dialog class="filtres" id="filtres" aria-label="{{ 'collection.filtrer' | t }}" data-lenis-prevent>
+          <div class="tiroir__tete filtres__tete"><h2 class="tiroir__titre">{{ 'collection.filtrer' | t }}</h2><button type="button" class="bouton-icone" data-fermer aria-label="{{ 'accessibilite.fermer' | t }}">{% render 'icone', nom: 'fermer' %}</button></div>
+          {%- assign tri = search.sort_by | default: search.default_sort_by -%}
+          {% render 'filtres', filtres: search.filters, tri: tri, tri_options: search.sort_options, action: routes.search_url, terme: search.terms %}
+          <div class="filtres__pied"><button type="button" class="bouton bouton--plein" data-fermer>{{ 'collection.voir_resultats' | t: count: search.results_count }}</button></div>
+        </dialog>
+        <div class="collection__zone" data-zone>
+          {%- capture url_vide -%}{{ routes.search_url }}?q={{ search.terms | url_encode }}{%- endcapture -%}
+          {% render 'grille-resultats', filtres: search.filters, total: search.results_count, url_vide: url_vide %}
+          {%- if search.results.size > 0 -%}
+            <div class="grille-produits">
+              {%- for r in search.results -%}
+                {%- case r.object_type -%}
+                  {%- when 'product' -%}{% render 'carte-produit', produit: r, niveau: 2 %}
+                  {%- when 'article' -%}{% render 'carte-article', article: r %}
+                  {%- else -%}<article class="carte-article"><h2 class="h3"><a href="{{ r.url }}">{{ r.title | escape }}</a></h2><p>{{ r.content | strip_html | truncatewords: 24 }}</p></article>
+                {%- endcase -%}
+              {%- endfor -%}
+            </div>
+            {% render 'pagination', paginate: paginate %}
+          {%- else -%}
+            <div class="vide"><h2>{{ 'recherche.aucun' | t: terme: search.terms | escape }}</h2><p>{{ 'recherche.aucun_aide' | t }}</p><a class="bouton bouton--plein" href="{{ routes.collections_url }}">{{ 'general.toutes_collections' | t }}</a></div>
+          {%- endif -%}
+        </div>
+      </div>
+    </section>
+  {%- endpaginate -%}
+{%- endif -%}
+{% schema %}
+{"name": "Recherche", "settings": []}
+{% endschema %}

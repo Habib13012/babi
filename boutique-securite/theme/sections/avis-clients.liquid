@@ -1,0 +1,51 @@
+{%- comment -%}
+  Avis authentiques uniquement : application d'avis (bloc @app) ou témoignages réels saisis à la main.
+  Sans bloc, la section n'affiche rien sur la boutique publiée.
+{%- endcomment -%}
+{%- if section.blocks.size > 0 -%}
+  <section {% render 'attributs-section', s: section.settings, classe: 'avis' %} data-section-type="avis">
+    <div class="conteneur">
+      <h2 data-anim="titre">{{ section.settings.titre | escape }}</h2>
+      <div class="avis__liste" data-anim="serie">
+        {%- for block in section.blocks -%}
+          {%- if block.type == '@app' -%}
+            <div class="avis__app">{% render block %}</div>
+          {%- elsif block.settings.texte != blank -%}
+            <figure class="avis__carte" data-anim-item {{ block.shopify_attributes }}>
+              <blockquote>{{ block.settings.texte }}</blockquote>
+              <figcaption><strong>{{ block.settings.nom | escape }}</strong>{%- if block.settings.contexte != blank -%}<span>{{ block.settings.contexte | escape }}</span>{%- endif -%}</figcaption>
+            </figure>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+      {%- if section.settings.controle != blank -%}<p class="avis__controle">{{ section.settings.controle | escape }}</p>{%- endif -%}
+    </div>
+  </section>
+{%- elsif request.design_mode -%}
+  <section {% render 'attributs-section', s: section.settings, classe: 'avis' %}>
+    <div class="conteneur"><p class="a-completer">{{ 'general.avis_vide' | t }}</p></div>
+  </section>
+{%- endif -%}
+{% schema %}
+{
+  "name": "Avis clients",
+  "settings": [
+    {"type": "paragraph", "content": "Publier de faux avis est une pratique commerciale trompeuse. Ajoutez le bloc de votre application d’avis, ou des témoignages réels dont vous gardez la preuve."},
+    {"type": "text", "id": "titre", "label": "Titre", "default": "Ce qu’en disent les équipes"},
+    {"type": "textarea", "id": "controle", "label": "Mention sur la collecte des avis", "info": "Obligatoire si vous publiez des avis : précisez s’ils sont contrôlés et comment."},
+    {"type": "header", "content": "Mise en page"},
+    {"type": "select", "id": "fond", "label": "Fond", "default": "blanc", "options": [{"value": "blanc", "label": "Blanc"}, {"value": "gris", "label": "Gris clair"}, {"value": "marine", "label": "Bleu marine"}, {"value": "anthracite", "label": "Anthracite"}, {"value": "noir", "label": "Noir"}]},
+    {"type": "range", "id": "espace_haut", "label": "Espace en haut", "min": 0, "max": 160, "step": 8, "unit": "px", "default": 88},
+    {"type": "range", "id": "espace_bas", "label": "Espace en bas", "min": 0, "max": 160, "step": 8, "unit": "px", "default": 88}
+  ],
+  "blocks": [
+    {"type": "@app"},
+    {"type": "temoignage", "name": "Témoignage réel", "settings": [
+      {"type": "richtext", "id": "texte", "label": "Texte"},
+      {"type": "text", "id": "nom", "label": "Nom"},
+      {"type": "text", "id": "contexte", "label": "Fonction, société, date"}
+    ]}
+  ],
+  "presets": [{"name": "Avis clients"}]
+}
+{% endschema %}

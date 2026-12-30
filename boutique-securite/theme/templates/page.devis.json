@@ -1,0 +1,89 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "settings": {
+        "intro": "<p>Décrivez votre besoin. Nous revenons vers vous par e-mail avec un prix par article, le marquage et la livraison.</p>"
+      }
+    },
+    "formulaire": {
+      "type": "formulaire-devis",
+      "blocks": {
+        "b1": {
+          "type": "besoin",
+          "settings": {
+            "nom": "Polos et tee-shirts"
+          }
+        },
+        "b2": {
+          "type": "besoin",
+          "settings": {
+            "nom": "Pantalons"
+          }
+        },
+        "b3": {
+          "type": "besoin",
+          "settings": {
+            "nom": "Vestes et parkas"
+          }
+        },
+        "b4": {
+          "type": "besoin",
+          "settings": {
+            "nom": "Chaussures et rangers"
+          }
+        },
+        "b5": {
+          "type": "besoin",
+          "settings": {
+            "nom": "Accessoires"
+          }
+        },
+        "b6": {
+          "type": "besoin",
+          "settings": {
+            "nom": "Équipements de surveillance"
+          }
+        },
+        "b7": {
+          "type": "besoin",
+          "settings": {
+            "nom": "Matériel cynophile"
+          }
+        },
+        "b8": {
+          "type": "besoin",
+          "settings": {
+            "nom": "Packs complets"
+          }
+        },
+        "b9": {
+          "type": "besoin",
+          "settings": {
+            "nom": "Ouverture d’un compte professionnel"
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5",
+        "b6",
+        "b7",
+        "b8",
+        "b9"
+      ],
+      "settings": {
+        "fond": "blanc",
+        "espace_haut": 56,
+        "espace_bas": 96
+      }
+    }
+  },
+  "order": [
+    "main",
+    "formulaire"
+  ]
+}

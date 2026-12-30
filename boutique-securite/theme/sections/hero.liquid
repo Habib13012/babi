@@ -1,0 +1,39 @@
+<section class="hero" data-section-type="hero" style="--voile: {{ section.settings.voile | divided_by: 100.0 }}; --hauteur: {{ section.settings.hauteur }}svh;">
+  <div class="hero__media" data-anim="hero-media">
+    {% render 'visuel', image: section.settings.image, secours: 'hero-nuit', alt: section.settings.alt, sizes: '100vw', prioritaire: true, classe: 'hero__img' %}
+  </div>
+  <div class="conteneur hero__contenu">
+    <h1 class="hero__titre" data-anim="hero-titre">{{ section.settings.titre | escape }}</h1>
+    <div class="hero__suite" data-anim="hero-suite">
+      {%- if section.settings.texte != blank -%}<div class="hero__texte riche">{{ section.settings.texte }}</div>{%- endif -%}
+      <div class="boutons">
+        {%- if section.settings.bouton_1 != blank -%}
+          <a class="bouton bouton--accent bouton--large" href="{{ section.settings.lien_1 | default: routes.all_products_collection_url }}">{{ section.settings.bouton_1 | escape }}</a>
+        {%- endif -%}
+        {%- if section.settings.bouton_2 != blank -%}
+          <a class="bouton bouton--contour bouton--large" href="{{ section.settings.lien_2 | default: '/pages/devis' }}">{{ section.settings.bouton_2 | escape }}</a>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</section>
+<div class="bande" aria-hidden="true" data-bande></div>
+{% schema %}
+{
+  "name": "Hero",
+  "settings": [
+    {"type": "image_picker", "id": "image", "label": "Photographie", "info": "2400 × 1600 px conseillés. Sujet à droite, zone calme en bas à gauche."},
+    {"type": "text", "id": "alt", "label": "Texte alternatif du visuel provisoire", "default": "Agent de sécurité en ronde de nuit, lampe torche allumée"},
+    {"type": "textarea", "id": "titre", "label": "Titre (H1)", "default": "Équipement et tenues pour agents de sécurité"},
+    {"type": "richtext", "id": "texte", "label": "Texte", "default": "<p>Polos, pantalons, parkas, chaussures et accessoires pour la sécurité privée, à l’unité ou pour toute une équipe.</p>"},
+    {"type": "text", "id": "bouton_1", "label": "Bouton principal", "default": "Voir la boutique"},
+    {"type": "url", "id": "lien_1", "label": "Lien du bouton principal"},
+    {"type": "text", "id": "bouton_2", "label": "Second bouton", "default": "Demander un devis"},
+    {"type": "url", "id": "lien_2", "label": "Lien du second bouton"},
+    {"type": "range", "id": "hauteur", "label": "Hauteur", "min": 50, "max": 100, "step": 5, "unit": "%", "default": 85},
+    {"type": "range", "id": "voile", "label": "Assombrissement", "min": 0, "max": 80, "step": 5, "unit": "%", "default": 20}
+  ],
+  "presets": [{"name": "Hero"}],
+  "disabled_on": {"groups": ["header", "footer"]}
+}
+{% endschema %}

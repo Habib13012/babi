@@ -1,0 +1,34 @@
+{%- comment -%} Réglages transmis au JavaScript : aucune donnée personnelle. {%- endcomment -%}
+<script id="config-theme" type="application/json">
+  {
+    "racine": {{ routes.root_url | json }},
+    "panier": {{ routes.cart_url | json }},
+    "ajout": {{ routes.cart_add_url | json }},
+    "modif": {{ routes.cart_change_url | json }},
+    "maj": {{ routes.cart_update_url | json }},
+    "recherche": {{ routes.predictive_search_url | json }},
+    "editeur": {{ request.design_mode | json }},
+    "anim": {
+      "actives": {{ settings.anim_actives | json }},
+      "intensite": {{ settings.anim_intensite | divided_by: 100.0 | json }},
+      "titres": {{ settings.anim_titres | json }},
+      "parallaxe": {{ settings.anim_parallaxe | json }},
+      "parallaxeMobile": {{ settings.anim_parallaxe_mobile | json }},
+      "lenis": {{ settings.anim_lenis | json }}
+    },
+    "scripts": {
+      "gsap": {{ 'gsap.min.js' | asset_url | json }},
+      "scroll": {{ 'ScrollTrigger.min.js' | asset_url | json }},
+      "lenis": {{ 'lenis.min.js' | asset_url | json }},
+      "animations": {{ 'animations.js' | asset_url | json }},
+      "lottie": {{ 'lottie_light.min.js' | asset_url | json }}
+    },
+    "textes": {
+      "ajoute": {{ 'produit.ajoute' | t | json }},
+      "ajout_en_cours": {{ 'produit.ajout_en_cours' | t | json }},
+      "erreur": {{ 'general.erreur' | t | json }},
+      "panier_maj": {{ 'panier.mis_a_jour' | t | json }},
+      "indisponible": {{ 'produit.indisponible' | t | json }}
+    }
+  }
+</script>

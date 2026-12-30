@@ -1,0 +1,76 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "b1": {
+          "type": "titre",
+          "settings": {
+            "marque": true
+          }
+        },
+        "b2": {
+          "type": "prix",
+          "settings": {
+            "seuil_stock": 5
+          }
+        },
+        "b3": {
+          "type": "resume",
+          "settings": {}
+        },
+        "b4": {
+          "type": "options",
+          "settings": {}
+        },
+        "b5": {
+          "type": "achat",
+          "settings": {
+            "paiement_rapide": true,
+            "champs_perso": true,
+            "lien_devis": true
+          }
+        },
+        "b6": {
+          "type": "reassurance",
+          "settings": {
+            "livraison": "Livraison calculée avant paiement.",
+            "retours": "14 jours pour vous rétracter, hors articles personnalisés.",
+            "paiement": "Paiement chiffré et sécurisé."
+          }
+        },
+        "b7": {
+          "type": "complementaires",
+          "settings": {}
+        },
+        "b8": {
+          "type": "details",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5",
+        "b6",
+        "b7",
+        "b8"
+      ],
+      "settings": {}
+    },
+    "similaires": {
+      "type": "recommandations",
+      "settings": {
+        "fond": "gris",
+        "espace_haut": 72,
+        "espace_bas": 72
+      }
+    }
+  },
+  "order": [
+    "main",
+    "similaires"
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "settings": {
+        "titre": "Retours et remboursements"
+      }
+    },
+    "texte": {
+      "type": "page-legale",
+      "blocks": {
+        "b1": {
+          "type": "retractation",
+          "settings": {
+            "titre": "14 jours pour vous rétracter",
+            "texte": "<p>Vous êtes un particulier : vous disposez de 14 jours après réception pour renoncer à votre achat, sans vous justifier.</p>"
+          }
+        },
+        "b2": {
+          "type": "texte",
+          "settings": {
+            "titre": "Renvoyer le colis",
+            "texte": "<p>Renvoyez les articles dans les 14 jours suivant votre demande, propres et complets, si possible dans leur emballage. Vous pouvez les essayer comme en magasin.</p>"
+          }
+        },
+        "b3": {
+          "type": "retour",
+          "settings": {
+            "titre": "Adresse et frais",
+            "texte": "<p>Frais de retour : [À compléter : à la charge du client ou gratuits]. Adresse :</p>"
+          }
+        },
+        "b4": {
+          "type": "texte",
+          "settings": {
+            "titre": "Remboursement",
+            "texte": "<p>Le remboursement comprend les frais de livraison standard. Il utilise le moyen de paiement d’origine et intervient au plus tard 14 jours après votre demande, sauf si nous attendons encore le colis ou la preuve de son envoi.</p>"
+          }
+        },
+        "b5": {
+          "type": "texte",
+          "settings": {
+            "titre": "Exceptions",
+            "texte": "<ul><li>Articles personnalisés à votre demande : broderie, nom, numéro.</li><li>Articles descellés qui ne peuvent être repris pour des raisons d’hygiène.</li></ul>"
+          }
+        },
+        "b6": {
+          "type": "texte",
+          "settings": {
+            "titre": "Échange de taille",
+            "texte": "<p>[À compléter : procédure d’échange]</p>"
+          }
+        },
+        "b7": {
+          "type": "texte",
+          "settings": {
+            "titre": "Professionnels",
+            "texte": "<p>Le droit de rétractation ne s’applique en principe pas aux achats professionnels. [À compléter : conditions commerciales de reprise]</p>"
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5",
+        "b6",
+        "b7"
+      ],
+      "settings": {
+        "fond": "blanc",
+        "espace_haut": 56,
+        "espace_bas": 96,
+        "date": "[À compléter : date de mise à jour]"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "texte"
+  ]
+}

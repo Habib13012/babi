@@ -1,0 +1,328 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero",
+      "settings": {}
+    },
+    "marque": {
+      "type": "manifeste",
+      "settings": {
+        "fond": "blanc",
+        "espace_haut": 104,
+        "espace_bas": 72,
+        "lien": "/pages/a-propos"
+      }
+    },
+    "categories": {
+      "type": "categories",
+      "blocks": {
+        "b1": {
+          "type": "categorie",
+          "settings": {
+            "titre": "Vestes et parkas",
+            "lien": "/collections/vestes-parkas",
+            "secours": "vestes",
+            "detail": ""
+          }
+        },
+        "b2": {
+          "type": "categorie",
+          "settings": {
+            "titre": "Polos et tee-shirts",
+            "lien": "/collections/polos-tee-shirts",
+            "secours": "polos",
+            "detail": ""
+          }
+        },
+        "b3": {
+          "type": "categorie",
+          "settings": {
+            "titre": "Pantalons",
+            "lien": "/collections/pantalons",
+            "secours": "pantalons",
+            "detail": ""
+          }
+        },
+        "b4": {
+          "type": "categorie",
+          "settings": {
+            "titre": "Chaussures et rangers",
+            "lien": "/collections/chaussures-rangers",
+            "secours": "chaussures",
+            "detail": ""
+          }
+        },
+        "b5": {
+          "type": "categorie",
+          "settings": {
+            "titre": "Accessoires",
+            "lien": "/collections/accessoires",
+            "secours": "accessoires",
+            "detail": ""
+          }
+        },
+        "b6": {
+          "type": "categorie",
+          "settings": {
+            "titre": "Surveillance",
+            "lien": "/collections/equipements-surveillance",
+            "secours": "surveillance",
+            "detail": ""
+          }
+        },
+        "b7": {
+          "type": "categorie",
+          "settings": {
+            "titre": "Agents cynophiles",
+            "lien": "/collections/agents-cynophiles",
+            "secours": "cynophile",
+            "detail": ""
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5",
+        "b6",
+        "b7"
+      ],
+      "settings": {
+        "fond": "blanc",
+        "espace_haut": 24,
+        "espace_bas": 104
+      }
+    },
+    "selection": {
+      "type": "produits-onglets",
+      "blocks": {
+        "b1": {
+          "type": "onglet",
+          "settings": {
+            "titre": "Meilleures ventes",
+            "collection": "meilleures-ventes"
+          }
+        },
+        "b2": {
+          "type": "onglet",
+          "settings": {
+            "titre": "Nouveautés",
+            "collection": "nouveautes"
+          }
+        },
+        "b3": {
+          "type": "onglet",
+          "settings": {
+            "titre": "Produits populaires",
+            "collection": "produits-populaires"
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3"
+      ],
+      "settings": {
+        "fond": "gris",
+        "espace_haut": 88,
+        "espace_bas": 88
+      }
+    },
+    "personnalisation": {
+      "type": "configurateur-marquage",
+      "settings": {
+        "fond": "marine",
+        "espace_haut": 104,
+        "espace_bas": 104
+      }
+    },
+    "entreprises": {
+      "type": "texte-image",
+      "blocks": {
+        "b1": {
+          "type": "point",
+          "settings": {
+            "icone": "regle",
+            "titre": "Des tailles pour toute l’équipe",
+            "texte": "Répartition par agent, réassort et compléments au fil des embauches."
+          }
+        },
+        "b2": {
+          "type": "point",
+          "settings": {
+            "icone": "broderie",
+            "titre": "Un marquage identique partout",
+            "texte": "Votre fichier logo est conservé pour les commandes suivantes."
+          }
+        },
+        "b3": {
+          "type": "point",
+          "settings": {
+            "icone": "devis",
+            "titre": "Un tarif lié à vos volumes",
+            "texte": "Compte professionnel avec prix dédiés, sur étude de votre demande."
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3"
+      ],
+      "settings": {
+        "fond": "blanc",
+        "espace_haut": 88,
+        "espace_bas": 88,
+        "secours": "gardiennage",
+        "alt": "Agent de sécurité en poste dans le hall d’un bâtiment, radio en main",
+        "titre": "Sociétés de sécurité : un seul interlocuteur pour vos tenues",
+        "texte": "<p>Gardiennage, surveillance humaine, événementiel ou sûreté incendie : vous nous donnez vos effectifs, nous préparons les tenues.</p>",
+        "bouton": "Ouvrir l’espace professionnel",
+        "lien": "/pages/espace-professionnel",
+        "style_bouton": "plein"
+      }
+    },
+    "gros": {
+      "type": "commandes-gros",
+      "blocks": {
+        "b1": {
+          "type": "etape",
+          "settings": {
+            "titre": "Vous décrivez l’équipe",
+            "texte": "Effectif, tailles, postes et date de prise de service. Une estimation suffit pour commencer."
+          }
+        },
+        "b2": {
+          "type": "etape",
+          "settings": {
+            "titre": "Vous recevez un devis",
+            "texte": "Prix par article et par quantité, marquage et livraison compris dans le même document."
+          }
+        },
+        "b3": {
+          "type": "etape",
+          "settings": {
+            "titre": "Vous validez le marquage",
+            "texte": "Un bon à tirer montre le logo, la mention et leur emplacement avant toute production."
+          }
+        },
+        "b4": {
+          "type": "etape",
+          "settings": {
+            "titre": "La commande part",
+            "texte": "Production puis expédition, avec le délai indiqué sur votre devis."
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3",
+        "b4"
+      ],
+      "settings": {
+        "fond": "noir",
+        "espace_haut": 88,
+        "espace_bas": 88
+      }
+    },
+    "phare": {
+      "type": "produit-phare",
+      "settings": {
+        "fond": "blanc",
+        "espace_haut": 88,
+        "espace_bas": 88
+      }
+    },
+    "avantages": {
+      "type": "avantages",
+      "blocks": {
+        "b1": {
+          "type": "avantage",
+          "settings": {
+            "icone": "broderie",
+            "titre": "Marquage à votre nom",
+            "texte": "Logo, mention au dos, numéro individuel : tout se prépare avant la livraison."
+          }
+        },
+        "b2": {
+          "type": "avantage",
+          "settings": {
+            "icone": "devis",
+            "titre": "Devis pour les équipes",
+            "texte": "Un tarif calculé sur vos quantités réelles, de la petite équipe à l’effectif complet."
+          }
+        },
+        "b3": {
+          "type": "avantage",
+          "settings": {
+            "icone": "retour",
+            "titre": "14 jours pour changer d’avis",
+            "texte": "Pour les particuliers, hors articles personnalisés. La démarche se fait en ligne."
+          }
+        },
+        "b4": {
+          "type": "avantage",
+          "settings": {
+            "icone": "cadenas",
+            "titre": "Paiement sécurisé",
+            "texte": "Paiement chiffré, traité par Shopify. Nous ne conservons aucune donnée bancaire."
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3",
+        "b4"
+      ],
+      "settings": {
+        "fond": "gris",
+        "espace_haut": 72,
+        "espace_bas": 72,
+        "titre": "Ce que vous pouvez attendre de nous"
+      }
+    },
+    "avis": {
+      "type": "avis-clients",
+      "settings": {
+        "fond": "blanc",
+        "espace_haut": 88,
+        "espace_bas": 88
+      }
+    },
+    "journal": {
+      "type": "articles-recents",
+      "settings": {
+        "fond": "blanc",
+        "espace_haut": 88,
+        "espace_bas": 88
+      }
+    },
+    "newsletter": {
+      "type": "newsletter",
+      "settings": {
+        "fond": "marine",
+        "espace_haut": 72,
+        "espace_bas": 72
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "marque",
+    "categories",
+    "selection",
+    "personnalisation",
+    "entreprises",
+    "gros",
+    "phare",
+    "avantages",
+    "avis",
+    "journal",
+    "newsletter"
+  ]
+}

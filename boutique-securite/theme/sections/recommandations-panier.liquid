@@ -1,0 +1,26 @@
+{%- if recommendations.performed and recommendations.products_count > 0 -%}
+  <div class="suggestions">
+    <h3 class="suggestions__titre">{{ 'panier.suggestions' | t }}</h3>
+    <ul>
+      {%- for produit in recommendations.products -%}
+        {%- unless produit.metafields.securite.vente_restreinte.value -%}
+          <li class="suggestion">
+            {%- if produit.featured_media -%}{{ produit.featured_media | image_url: width: 160 | image_tag: loading: 'lazy', width: 64, alt: '' }}{%- endif -%}
+            <div><a href="{{ produit.url }}">{{ produit.title | escape }}</a>{% render 'prix', produit: produit %}</div>
+            {%- if produit.has_only_default_variant and produit.available -%}
+              {%- form 'product', produit, data-ajout-panier: '' -%}
+                <input type="hidden" name="id" value="{{ produit.selected_or_first_available_variant.id }}">
+                <button class="bouton-icone bouton-icone--cadre" type="submit" aria-label="{{ 'produit.ajouter_nom' | t: nom: produit.title | escape }}">{% render 'icone', nom: 'plus' %}</button>
+              {%- endform -%}
+            {%- else -%}
+              <a class="bouton-icone bouton-icone--cadre" href="{{ produit.url }}" aria-label="{{ produit.title | escape }}">{% render 'icone', nom: 'fleche' %}</a>
+            {%- endif -%}
+          </li>
+        {%- endunless -%}
+      {%- endfor -%}
+    </ul>
+  </div>
+{%- endif -%}
+{% schema %}
+{"name": "Suggestions du panier", "settings": []}
+{% endschema %}

@@ -1,0 +1,110 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "settings": {
+        "fond": "noir",
+        "titre": "Personnalisation des tenues de sécurité",
+        "intro": "<p>Logo de votre société, mention obligatoire et numéro individuel : voyez le résultat avant de commander.</p>"
+      }
+    },
+    "apercu": {
+      "type": "configurateur-marquage",
+      "settings": {
+        "fond": "marine",
+        "espace_haut": 88,
+        "espace_bas": 88
+      }
+    },
+    "broderie": {
+      "type": "texte-image",
+      "blocks": {
+        "b1": {
+          "type": "point",
+          "settings": {
+            "icone": "devis",
+            "titre": "Un fichier net",
+            "texte": "SVG, PDF ou PNG haute définition, avec les couleurs exactes."
+          }
+        },
+        "b2": {
+          "type": "point",
+          "settings": {
+            "icone": "regle",
+            "titre": "Un emplacement",
+            "texte": "Poitrine, dos ou manche, avec la largeur voulue."
+          }
+        },
+        "b3": {
+          "type": "point",
+          "settings": {
+            "icone": "check",
+            "titre": "Votre accord",
+            "texte": "Rien n’est produit avant la validation du bon à tirer."
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3"
+      ],
+      "settings": {
+        "fond": "blanc",
+        "espace_haut": 88,
+        "espace_bas": 88,
+        "secours": "broderie",
+        "alt": "Machine à broder industrielle avec bobines de fil",
+        "titre": "Votre logo, brodé proprement",
+        "texte": "<p>La broderie tient au lavage et convient aux polos, vestes et casquettes. Voici ce qu’il nous faut pour démarrer.</p>",
+        "bouton": "Envoyer ma demande",
+        "lien": "/pages/devis",
+        "style_bouton": "accent"
+      }
+    },
+    "reglement": {
+      "type": "faq",
+      "blocks": {
+        "b1": {
+          "type": "question",
+          "settings": {
+            "question": "Que doit-on lire au dos ?",
+            "reponse": "<p>La mention « SÉCURITÉ PRIVÉE », sur une seule ligne, centrée, en capitales rétroréfléchissantes blanches sur fond noir.</p>"
+          }
+        },
+        "b2": {
+          "type": "question",
+          "settings": {
+            "question": "Que doit-on lire sur la poitrine ?",
+            "reponse": "<p>Le numéro d’identification individuel, soit les sept derniers chiffres du numéro de la carte professionnelle, et l’insigne de l’entreprise.</p>"
+          }
+        },
+        "b3": {
+          "type": "question",
+          "settings": {
+            "question": "Une tenue peut-elle ressembler à celle de la police ?",
+            "reponse": "<p>Non. Elle ne doit entraîner aucune confusion avec celle d’un agent d’un service public.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3"
+      ],
+      "settings": {
+        "fond": "gris",
+        "espace_haut": 88,
+        "espace_bas": 88,
+        "titre": "Le marquage obligatoire en bref",
+        "texte": "<p>Résumé de l’arrêté du 18 juillet 2023, en vigueur depuis le 1er octobre 2024. Vérifiez toujours le texte à jour sur Légifrance ou auprès du CNAPS.</p>"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "apercu",
+    "broderie",
+    "reglement"
+  ]
+}

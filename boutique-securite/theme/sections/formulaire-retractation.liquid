@@ -1,0 +1,37 @@
+{%- comment -%}
+  Fonctionnalité de rétractation en ligne (contrats conclus depuis le 19 juin 2026).
+  Deux temps : déclaration, puis confirmation. L'accusé de réception sur support durable doit être envoyé
+  au client : voir le guide d'installation (automatisation ou application dédiée).
+{%- endcomment -%}
+<section {% render 'attributs-section', s: section.settings, classe: 'retractation' %} data-section-type="retractation">
+  <div class="conteneur conteneur--texte">
+    {%- form 'contact', id: 'formulaire-retractation', class: 'formulaire', data-retractation: '' -%}
+      {% render 'form-etat', form: form, message_ok: 'retractation.merci' %}
+      <input type="hidden" name="contact[Origine]" value="Rétractation">
+      <div class="formulaire__etape" data-etape="1">
+        <div class="champ"><label for="r-nom">{{ 'contact.nom' | t }} *</label><input id="r-nom" type="text" name="contact[name]" autocomplete="name" required></div>
+        <div class="champ"><label for="r-email">{{ 'retractation.email' | t }} *</label><input id="r-email" type="email" name="contact[email]" autocomplete="email" required></div>
+        <div class="champ"><label for="r-commande">{{ 'retractation.commande' | t }} *</label><input id="r-commande" type="text" name="contact[Commande]" required></div>
+        <div class="champ"><label for="r-date">{{ 'retractation.date' | t }}</label><input id="r-date" type="date" name="contact[Reçue le]"></div>
+        <div class="champ champ--large"><label for="r-articles">{{ 'retractation.articles' | t }}</label><textarea id="r-articles" name="contact[Articles]" rows="3" placeholder="{{ 'retractation.articles_exemple' | t }}"></textarea></div>
+        <input type="hidden" name="contact[body]" value="{{ 'retractation.declaration' | t }}">
+        <button class="bouton bouton--plein bouton--large" type="button" data-suivant hidden>{{ 'retractation.continuer' | t }}</button>
+      </div>
+      <div class="formulaire__etape" data-etape="2">
+        <div class="recapitulatif champ--large" data-recapitulatif hidden aria-live="polite">
+          <h2 class="h3">{{ 'retractation.verifier' | t }}</h2>
+          <p>{{ 'retractation.declaration' | t }}</p>
+          <dl class="specs"></dl>
+          <button type="button" class="lien" data-modifier>{{ 'retractation.modifier' | t }}</button>
+        </div>
+        <button class="bouton bouton--accent bouton--large" type="submit" data-confirmer>{{ 'retractation.confirmer' | t }}</button>
+      </div>
+    {%- endform -%}
+  </div>
+</section>
+{% schema %}
+{"name": "Rétractation en ligne", "limit": 1, "settings": [{"type": "header", "content": "Mise en page"},
+    {"type": "select", "id": "fond", "label": "Fond", "default": "blanc", "options": [{"value": "blanc", "label": "Blanc"}, {"value": "gris", "label": "Gris clair"}, {"value": "marine", "label": "Bleu marine"}, {"value": "anthracite", "label": "Anthracite"}, {"value": "noir", "label": "Noir"}]},
+    {"type": "range", "id": "espace_haut", "label": "Espace en haut", "min": 0, "max": 160, "step": 8, "unit": "px", "default": 88},
+    {"type": "range", "id": "espace_bas", "label": "Espace en bas", "min": 0, "max": 160, "step": 8, "unit": "px", "default": 88}], "presets": [{"name": "Rétractation en ligne"}]}
+{% endschema %}

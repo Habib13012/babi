@@ -1,0 +1,70 @@
+<section {% render 'attributs-section', s: section.settings, classe: 'legale' %}>
+  <div class="conteneur legale__grille">
+    {%- if section.settings.sommaire -%}
+      <nav class="legale__sommaire" aria-label="{{ 'accessibilite.sommaire' | t }}">
+        <ol>{%- for block in section.blocks -%}{%- if block.settings.titre != blank -%}<li><a href="#{{ block.settings.titre | handleize }}">{{ block.settings.titre | escape }}</a></li>{%- endif -%}{%- endfor -%}</ol>
+      </nav>
+    {%- endif -%}
+    <div class="legale__texte riche">
+      {%- if section.settings.avertissement -%}<p class="a-completer">{{ 'general.modele_juridique' | t }}</p>{%- endif -%}
+      {%- for block in section.blocks -%}
+        <div id="{{ block.settings.titre | handleize }}" {{ block.shopify_attributes }}>
+          {%- if block.settings.titre != blank -%}<h2>{{ block.settings.titre | escape }}</h2>{%- endif -%}
+          {%- case block.type -%}
+            {%- when 'texte' -%}{{ block.settings.texte }}
+            {%- when 'identite' -%}
+              <dl class="specs">
+                <div><dt>Dénomination sociale</dt><dd>{% render 'info-entreprise', valeur: settings.ent_nom, nom: 'dénomination sociale' %}</dd></div>
+                <div><dt>Forme et capital</dt><dd>{% render 'info-entreprise', valeur: settings.ent_forme, nom: 'forme juridique et capital' %}</dd></div>
+                <div><dt>Siège social</dt><dd>{% render 'info-entreprise', valeur: settings.ent_adresse, nom: 'adresse du siège' %}</dd></div>
+                <div><dt>SIRET</dt><dd>{% render 'info-entreprise', valeur: settings.ent_siret, nom: 'SIRET' %}</dd></div>
+                <div><dt>RCS</dt><dd>{% render 'info-entreprise', valeur: settings.ent_rcs, nom: 'RCS' %}</dd></div>
+                <div><dt>TVA intracommunautaire</dt><dd>{% render 'info-entreprise', valeur: settings.ent_tva, nom: 'numéro de TVA' %}</dd></div>
+                <div><dt>Directeur de la publication</dt><dd>{% render 'info-entreprise', valeur: settings.ent_directeur, nom: 'directeur de la publication' %}</dd></div>
+                <div><dt>E-mail</dt><dd>{% render 'info-entreprise', valeur: settings.ent_email, nom: 'e-mail' %}</dd></div>
+                <div><dt>Téléphone</dt><dd>{% render 'info-entreprise', valeur: settings.ent_telephone, nom: 'téléphone' %}</dd></div>
+                <div><dt>Identifiants uniques REP</dt><dd>{% render 'info-entreprise', valeur: settings.ent_idu, nom: 'IDU par filière' %}</dd></div>
+              </dl>
+            {%- when 'mediateur' -%}
+              {{ block.settings.texte }}
+              <p>{% render 'info-entreprise', valeur: settings.ent_mediateur, nom: 'nom du médiateur' %}<br>{% render 'info-entreprise', valeur: settings.ent_mediateur_url, nom: 'adresse et site du médiateur' %}</p>
+            {%- when 'retour' -%}
+              {{ block.settings.texte }}
+              <p>{% render 'info-entreprise', valeur: settings.ent_retour_adresse, nom: 'adresse de retour' %}</p>
+            {%- when 'cookies' -%}
+              {{ block.settings.texte }}
+              <button type="button" class="bouton bouton--plein" data-cookies data-repli="">{{ 'general.gerer_cookies' | t }}</button>
+            {%- when 'retractation' -%}
+              {{ block.settings.texte }}
+              <p><a class="bouton bouton--plein" href="{{ pages['retractation'].url | default: '/pages/retractation' }}">{{ 'general.renoncer' | t }}</a></p>
+          {%- endcase -%}
+        </div>
+      {%- endfor -%}
+      {%- if section.settings.date != blank -%}<p class="legale__date">{{ section.settings.date | escape }}</p>{%- endif -%}
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Page légale",
+  "max_blocks": 30,
+  "settings": [
+    {"type": "checkbox", "id": "avertissement", "label": "Afficher « Modèle à faire valider »", "default": true, "info": "À décocher une fois le texte relu et complété."},
+    {"type": "checkbox", "id": "sommaire", "label": "Afficher le sommaire", "default": true},
+    {"type": "text", "id": "date", "label": "Date de mise à jour"},
+    {"type": "header", "content": "Mise en page"},
+    {"type": "select", "id": "fond", "label": "Fond", "default": "blanc", "options": [{"value": "blanc", "label": "Blanc"}, {"value": "gris", "label": "Gris clair"}, {"value": "marine", "label": "Bleu marine"}, {"value": "anthracite", "label": "Anthracite"}, {"value": "noir", "label": "Noir"}]},
+    {"type": "range", "id": "espace_haut", "label": "Espace en haut", "min": 0, "max": 160, "step": 8, "unit": "px", "default": 88},
+    {"type": "range", "id": "espace_bas", "label": "Espace en bas", "min": 0, "max": 160, "step": 8, "unit": "px", "default": 88}
+  ],
+  "blocks": [
+    {"type": "texte", "name": "Texte", "settings": [{"type": "text", "id": "titre", "label": "Titre"}, {"type": "richtext", "id": "texte", "label": "Texte"}]},
+    {"type": "identite", "name": "Identité de l’entreprise", "settings": [{"type": "text", "id": "titre", "label": "Titre"}]},
+    {"type": "mediateur", "name": "Médiateur", "settings": [{"type": "text", "id": "titre", "label": "Titre"}, {"type": "richtext", "id": "texte", "label": "Texte"}]},
+    {"type": "retour", "name": "Adresse de retour", "settings": [{"type": "text", "id": "titre", "label": "Titre"}, {"type": "richtext", "id": "texte", "label": "Texte"}]},
+    {"type": "cookies", "name": "Bouton cookies", "settings": [{"type": "text", "id": "titre", "label": "Titre"}, {"type": "richtext", "id": "texte", "label": "Texte"}]},
+    {"type": "retractation", "name": "Bouton de rétractation", "settings": [{"type": "text", "id": "titre", "label": "Titre"}, {"type": "richtext", "id": "texte", "label": "Texte"}]}
+  ],
+  "presets": [{"name": "Page légale"}]
+}
+{% endschema %}

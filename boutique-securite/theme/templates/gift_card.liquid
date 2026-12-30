@@ -1,0 +1,32 @@
+{% layout none %}
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex">
+    <title>{{ 'cadeau.titre' | t }} – {{ shop.name | escape }}</title>
+    {% render 'variables-css' %}
+    {{ 'theme.css' | asset_url | stylesheet_tag }}
+    <script src="{{ 'vendor/qrcode.js' | shopify_asset_url }}" defer></script>
+  </head>
+  <body>
+    <main class="cadeau">
+      <p class="logo-texte">{{ shop.name | escape }}</p>
+      <h1>{{ 'cadeau.titre' | t }}</h1>
+      <p class="cadeau__solde">{{ gift_card.balance | money_with_currency }}</p>
+      {%- if gift_card.enabled == false or gift_card.expired -%}<p class="message message--erreur">{{ 'cadeau.inactive' | t }}</p>{%- endif -%}
+      <p class="cadeau__code">{{ gift_card.code | format_code }}</p>
+      {%- if gift_card.expires_on -%}{%- assign fin = gift_card.expires_on | date: '%d/%m/%Y' -%}<p>{{ 'cadeau.expire' | t: date: fin }}</p>{%- endif -%}
+      <div id="qr" data-code="{{ gift_card.qr_identifier }}"></div>
+      <a class="bouton bouton--plein" href="{{ shop.url }}">{{ 'panier.voir_boutique' | t }}</a>
+      {%- if gift_card.pass_url -%}<a class="lien" href="{{ gift_card.pass_url }}">{{ 'cadeau.portefeuille' | t }}</a>{%- endif -%}
+    </main>
+    <script>
+      document.addEventListener('DOMContentLoaded', function () {
+        var zone = document.getElementById('qr');
+        if (window.QRCode && zone) { new QRCode(zone, { text: zone.dataset.code, width: 120, height: 120 }); }
+      });
+    </script>
+  </body>
+</html>

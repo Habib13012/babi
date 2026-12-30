@@ -1,0 +1,59 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "settings": {
+        "titre": "Cookies"
+      }
+    },
+    "texte": {
+      "type": "page-legale",
+      "blocks": {
+        "b1": {
+          "type": "texte",
+          "settings": {
+            "titre": "À quoi servent-ils",
+            "texte": "<p>Un cookie est un petit fichier déposé sur votre appareil. Certains font fonctionner le panier et le paiement. Les autres ne sont déposés qu’avec votre accord.</p>"
+          }
+        },
+        "b2": {
+          "type": "texte",
+          "settings": {
+            "titre": "Catégories",
+            "texte": "<ul><li>Nécessaires : panier, connexion, sécurité, choix de consentement.</li><li>Préférences : langue et pays.</li><li>Mesure d’audience : fréquentation des pages.</li><li>Publicité : mesure et ciblage des annonces.</li></ul>"
+          }
+        },
+        "b3": {
+          "type": "cookies",
+          "settings": {
+            "titre": "Modifier vos choix",
+            "texte": "<p>Refuser est aussi simple qu’accepter, et n’empêche pas de commander.</p>"
+          }
+        },
+        "b4": {
+          "type": "texte",
+          "settings": {
+            "titre": "Liste des cookies",
+            "texte": "<p>[À compléter : liste, émetteur et durée de chaque cookie, selon vos applications]</p>"
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3",
+        "b4"
+      ],
+      "settings": {
+        "fond": "blanc",
+        "espace_haut": 56,
+        "espace_bas": 96,
+        "date": "[À compléter : date de mise à jour]"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "texte"
+  ]
+}

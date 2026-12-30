@@ -1,0 +1,38 @@
+<section class="section fond--blanc page-panier" style="--eh: 40px; --eb: 80px;">
+  <div class="conteneur" data-page-panier data-section-panier="{{ section.id }}">
+    <h1 class="titre-page">{{ 'panier.titre' | t }}</h1>
+    {%- if cart.item_count == 0 -%}
+      <div class="panier-vide">
+        <p class="panier-vide__titre">{{ 'panier.vide' | t }}</p>
+        <a class="bouton bouton--plein" href="{{ routes.all_products_collection_url }}">{{ 'panier.voir_boutique' | t }}</a>
+      </div>
+    {%- else -%}
+      <form action="{{ routes.cart_url }}" method="post" class="page-panier__grille">
+        <div>
+          {% render 'panier-jauge' %}
+          {% render 'panier-lignes' %}
+          <noscript><button class="bouton bouton--contour" type="submit" name="update">{{ 'panier.mettre_a_jour' | t }}</button></noscript>
+        </div>
+        <aside class="recap">
+          <h2 class="h3">{{ 'panier.recap' | t }}</h2>
+          {%- for remise in cart.cart_level_discount_applications -%}<div class="total total--remise"><span>{{ remise.title | escape }}</span><span>−{{ remise.total_allocated_amount | money }}</span></div>{%- endfor -%}
+          <div class="total"><span>{{ 'panier.sous_total' | t }}</span><strong>{{ cart.total_price | money_with_currency }}</strong></div>
+          <p class="total__aide">{% if cart.taxes_included %}{{ 'panier.taxes_incluses' | t }}{% else %}{{ 'panier.taxes_exclues' | t }}{% endif %}</p>
+          {%- if settings.panier_note -%}
+            <details class="recap__note"{% if cart.note != blank %} open{% endif %}><summary>{{ 'panier.note' | t }}{% render 'icone', nom: 'chevron' %}</summary>
+              <label class="masque-visuel" for="note-panier">{{ 'panier.note' | t }}</label>
+              <textarea id="note-panier" name="note" rows="3" data-note>{{ cart.note | escape }}</textarea></details>
+          {%- endif -%}
+          <button type="submit" name="checkout" class="bouton bouton--accent bouton--large">{% render 'icone', nom: 'cadenas' %}{{ 'panier.commander' | t }}</button>
+          {%- if additional_checkout_buttons -%}<div class="recap__express">{{ content_for_additional_checkout_buttons }}</div>{%- endif -%}
+          {%- if settings.panier_devis -%}
+            <a class="lien" href="{{ pages['devis'].url | default: '/pages/devis' }}?panier=1">{% render 'icone', nom: 'devis' %}{{ 'panier.vers_devis' | t }}</a>
+          {%- endif -%}
+        </aside>
+      </form>
+    {%- endif -%}
+  </div>
+</section>
+{% schema %}
+{"name": "Panier", "settings": [], "enabled_on": {"templates": ["cart"]}}
+{% endschema %}

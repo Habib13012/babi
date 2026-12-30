@@ -1,0 +1,38 @@
+{%- comment -%} Lignes du panier, communes au panier latéral et à la page panier. {%- endcomment -%}
+<ul class="lignes">
+  {%- for ligne in cart.items -%}
+    <li class="ligne" data-ligne-panier>
+      <a class="ligne__photo" href="{{ ligne.url }}" tabindex="-1" aria-hidden="true">
+        {%- if ligne.image -%}
+          {{ ligne.image | image_url: width: 240 | image_tag: loading: 'lazy', width: 88, alt: ligne.title, widths: '88, 176, 240', sizes: '88px' }}
+        {%- else -%}
+          {{ 'product-1' | placeholder_svg_tag: 'visuel-vide' }}
+        {%- endif -%}
+      </a>
+      <div class="ligne__infos">
+        <a class="ligne__titre" href="{{ ligne.url }}">{{ ligne.product.title | default: ligne.title | escape }}</a>
+        {%- unless ligne.product.has_only_default_variant -%}
+          <p class="ligne__detail">{{ ligne.variant.title | escape }}</p>
+        {%- endunless -%}
+        {%- for prop in ligne.properties -%}
+          {%- assign debut = prop.first | slice: 0 -%}
+          {%- if prop.last != blank and debut != '_' -%}
+            <p class="ligne__detail">{{ prop.first | escape }} : {{ prop.last | escape }}</p>
+          {%- endif -%}
+        {%- endfor -%}
+        {%- for remise in ligne.line_level_discount_allocations -%}
+          <p class="ligne__detail">{{ remise.discount_application.title | escape }} (−{{ remise.amount | money }})</p>
+        {%- endfor -%}
+        <div class="ligne__actions">
+          {%- assign etiquette = 'panier.quantite_de' | t: nom: ligne.product.title -%}
+          {% render 'quantite', valeur: ligne.quantity, regle: ligne.variant.quantity_rule, nom: 'updates[]', cle: ligne.key, etiquette: etiquette, minimum: 0 %}
+          <a class="ligne__retirer" href="{{ ligne.url_to_remove }}" data-retirer="{{ ligne.key }}">{{ 'panier.retirer' | t }}<span class="masque-visuel"> {{ ligne.product.title | escape }}</span></a>
+        </div>
+      </div>
+      <div class="ligne__prix">
+        {%- if ligne.original_line_price != ligne.final_line_price -%}<s>{{ ligne.original_line_price | money }}</s>{%- endif -%}
+        <span>{{ ligne.final_line_price | money }}</span>
+      </div>
+    </li>
+  {%- endfor -%}
+</ul>

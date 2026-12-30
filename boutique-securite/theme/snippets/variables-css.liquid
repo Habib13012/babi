@@ -1,0 +1,41 @@
+{%- liquid
+  assign titre_gras = settings.police_titres | font_modify: 'weight', '700'
+  assign texte_moyen = settings.police_texte | font_modify: 'weight', '500'
+  assign texte_gras = settings.police_texte | font_modify: 'weight', '600'
+-%}
+{%- unless settings.police_titres.system? -%}
+  {{ settings.police_titres | font_url | preload_tag: as: 'font', type: 'font/woff2', crossorigin: 'anonymous' }}
+{%- endunless -%}
+{%- unless settings.police_texte.system? -%}
+  {{ settings.police_texte | font_url | preload_tag: as: 'font', type: 'font/woff2', crossorigin: 'anonymous' }}
+{%- endunless -%}
+{% style %}
+  {{ settings.police_titres | font_face: font_display: 'swap' }}
+  {{ titre_gras | font_face: font_display: 'swap' }}
+  {{ settings.police_texte | font_face: font_display: 'swap' }}
+  {{ texte_moyen | font_face: font_display: 'swap' }}
+  {{ texte_gras | font_face: font_display: 'swap' }}
+  :root {
+    --noir: {{ settings.c_noir }};
+    --marine: {{ settings.c_marine }};
+    --anthracite: {{ settings.c_anthracite }};
+    --gris: {{ settings.c_gris }};
+    --blanc: {{ settings.c_blanc }};
+    --accent: {{ settings.c_accent }};
+    --accent-texte: {{ settings.c_accent_texte }};
+    --promo: {{ settings.c_promo }};
+    --police-titres: {{ settings.police_titres.family }}, {{ settings.police_titres.fallback_families }};
+    --police-texte: {{ settings.police_texte.family }}, {{ settings.police_texte.fallback_families }};
+    --graisse-titres: {{ settings.police_titres.weight }};
+    --echelle: {{ settings.echelle_titres | divided_by: 100.0 }};
+    --corps: {{ settings.taille_texte | divided_by: 16.0 }}rem;
+    --largeur: {{ settings.largeur_max }}px;
+    --rayon: {{ settings.arrondi }}px;
+    --ratio-carte: {{ settings.ratio_carte }};
+  }
+  {% if settings.anim_pages %}
+    @media (prefers-reduced-motion: no-preference) {
+      @view-transition { navigation: auto; }
+    }
+  {% endif %}
+{% endstyle %}

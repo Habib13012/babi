@@ -1,0 +1,27 @@
+<section {% render 'attributs-section', s: section.settings, classe: 'manifeste' %} data-section-type="manifeste">
+  <div class="conteneur manifeste__grille">
+    <h2 class="manifeste__titre">{{ section.settings.titre | escape }}</h2>
+    <div>
+      <p class="manifeste__texte" data-anim="texte-scroll">{{ section.settings.texte | escape }}</p>
+      {%- if section.settings.bouton != blank and section.settings.lien != blank -%}
+        <a class="lien lien--fleche" href="{{ section.settings.lien }}">{{ section.settings.bouton | escape }}{% render 'icone', nom: 'fleche' %}</a>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Présentation de la marque",
+  "settings": [
+    {"type": "text", "id": "titre", "label": "Titre", "default": "Une tenue se juge à la fin de la vacation"},
+    {"type": "textarea", "id": "texte", "label": "Texte", "default": "Douze heures debout, une ronde sous la pluie, un filtrage qui dure. Nous choisissons des vêtements et des équipements pour ce travail-là, et nous les préparons au nom de votre société."},
+    {"type": "text", "id": "bouton", "label": "Texte du lien", "default": "Découvrir notre démarche"},
+    {"type": "url", "id": "lien", "label": "Lien"},
+    {"type": "header", "content": "Mise en page"},
+    {"type": "select", "id": "fond", "label": "Fond", "default": "blanc", "options": [{"value": "blanc", "label": "Blanc"}, {"value": "gris", "label": "Gris clair"}, {"value": "marine", "label": "Bleu marine"}, {"value": "anthracite", "label": "Anthracite"}, {"value": "noir", "label": "Noir"}]},
+    {"type": "range", "id": "espace_haut", "label": "Espace en haut", "min": 0, "max": 160, "step": 8, "unit": "px", "default": 88},
+    {"type": "range", "id": "espace_bas", "label": "Espace en bas", "min": 0, "max": 160, "step": 8, "unit": "px", "default": 88}
+  ],
+  "presets": [{"name": "Présentation de la marque"}]
+}
+{% endschema %}

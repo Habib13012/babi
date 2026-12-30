@@ -1,0 +1,38 @@
+<section {% render 'attributs-section', s: section.settings, classe: 'avantages' %} data-section-type="avantages">
+  <div class="conteneur">
+    {%- if section.settings.titre != blank -%}<h2 class="avantages__titre" data-anim="titre">{{ section.settings.titre | escape }}</h2>{%- endif -%}
+    <ul class="avantages__liste" data-anim="serie">
+      {%- for block in section.blocks -%}
+        <li data-anim-item {{ block.shopify_attributes }}>
+          {% render 'icone', nom: block.settings.icone %}
+          <h3>{{ block.settings.titre | escape }}</h3>
+          <p>{{ block.settings.texte | escape }}</p>
+          {%- if block.settings.lien != blank -%}<a class="lien" href="{{ block.settings.lien }}">{{ block.settings.lien_texte | escape }}</a>{%- endif -%}
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Avantages",
+  "max_blocks": 6,
+  "settings": [
+    {"type": "text", "id": "titre", "label": "Titre"},
+    {"type": "header", "content": "Mise en page"},
+    {"type": "select", "id": "fond", "label": "Fond", "default": "blanc", "options": [{"value": "blanc", "label": "Blanc"}, {"value": "gris", "label": "Gris clair"}, {"value": "marine", "label": "Bleu marine"}, {"value": "anthracite", "label": "Anthracite"}, {"value": "noir", "label": "Noir"}]},
+    {"type": "range", "id": "espace_haut", "label": "Espace en haut", "min": 0, "max": 160, "step": 8, "unit": "px", "default": 88},
+    {"type": "range", "id": "espace_bas", "label": "Espace en bas", "min": 0, "max": 160, "step": 8, "unit": "px", "default": 88}
+  ],
+  "blocks": [
+    {"type": "avantage", "name": "Avantage", "settings": [
+      {"type": "select", "id": "icone", "label": "Icône", "default": "bouclier", "options": [{"value": "bouclier", "label": "Bouclier"}, {"value": "camion", "label": "Camion"}, {"value": "retour", "label": "Retour"}, {"value": "cadenas", "label": "Cadenas"}, {"value": "broderie", "label": "Broderie"}, {"value": "devis", "label": "Devis"}, {"value": "contact", "label": "Contact"}, {"value": "regle", "label": "Mesure"}, {"value": "check", "label": "Validation"}, {"value": "alerte", "label": "Attention"}]},
+      {"type": "text", "id": "titre", "label": "Titre", "default": "Avantage"},
+      {"type": "textarea", "id": "texte", "label": "Texte", "info": "N’annoncez que ce que vous tenez réellement."},
+      {"type": "text", "id": "lien_texte", "label": "Texte du lien"},
+      {"type": "url", "id": "lien", "label": "Lien"}
+    ]}
+  ],
+  "presets": [{"name": "Avantages", "blocks": [{"type": "avantage"}, {"type": "avantage"}, {"type": "avantage"}]}]
+}
+{% endschema %}

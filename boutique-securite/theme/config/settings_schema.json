@@ -1,0 +1,91 @@
+[
+  {"name":"theme_info","theme_name":"Sécurité Premium","theme_version":"1.0.0","theme_author":"Thème sur mesure","theme_documentation_url":"https://help.shopify.com/fr/manual/online-store/themes","theme_support_url":"https://help.shopify.com/fr"},
+  {"name":"Marque","settings":[
+    {"type":"image_picker","id":"logo","label":"Logo","info":"PNG ou SVG à fond transparent, version claire (l’en-tête est sombre). Sans logo, le nom de la boutique est affiché."},
+    {"type":"range","id":"logo_largeur","label":"Largeur du logo","min":60,"max":260,"step":5,"unit":"px","default":150},
+    {"type":"image_picker","id":"favicon","label":"Favicon","info":"Image carrée, 96 × 96 px minimum."},
+    {"type":"image_picker","id":"image_partage","label":"Image de partage","info":"Utilisée sur les réseaux sociaux quand la page n’a pas d’image. 1200 × 630 px."}
+  ]},
+  {"name":"Couleurs","settings":[
+    {"type":"color","id":"c_noir","label":"Noir profond","default":"#0A0D12"},
+    {"type":"color","id":"c_marine","label":"Bleu marine","default":"#12233F"},
+    {"type":"color","id":"c_anthracite","label":"Gris anthracite","default":"#2B313B"},
+    {"type":"color","id":"c_gris","label":"Gris clair (fonds)","default":"#EDEFF2"},
+    {"type":"color","id":"c_blanc","label":"Blanc","default":"#FFFFFF"},
+    {"type":"color","id":"c_accent","label":"Accent (jaune signal)","default":"#F2B705"},
+    {"type":"color","id":"c_accent_texte","label":"Texte sur l’accent","default":"#0A0D12"},
+    {"type":"color","id":"c_promo","label":"Promotions","default":"#C2410C"}
+  ]},
+  {"name":"Typographie","settings":[
+    {"type":"font_picker","id":"police_titres","label":"Titres","default":"barlow_condensed_n6"},
+    {"type":"font_picker","id":"police_texte","label":"Texte","default":"barlow_n4"},
+    {"type":"range","id":"echelle_titres","label":"Taille des titres","min":80,"max":130,"step":5,"unit":"%","default":100},
+    {"type":"range","id":"taille_texte","label":"Taille du texte","min":15,"max":19,"step":1,"unit":"px","default":17}
+  ]},
+  {"name":"Mise en page","settings":[
+    {"type":"range","id":"largeur_max","label":"Largeur maximale","min":1200,"max":1700,"step":20,"unit":"px","default":1440},
+    {"type":"range","id":"arrondi","label":"Arrondi des angles","min":0,"max":16,"step":1,"unit":"px","default":2}
+  ]},
+  {"name":"Animations","settings":[
+    {"type":"paragraph","content":"Le contenu reste toujours visible si une animation ne se lance pas. Les visiteurs qui demandent moins de mouvement sur leur appareil n’en voient aucune."},
+    {"type":"checkbox","id":"anim_actives","label":"Activer les animations au défilement (GSAP)","default":true},
+    {"type":"range","id":"anim_intensite","label":"Amplitude","min":25,"max":150,"step":25,"unit":"%","default":100},
+    {"type":"checkbox","id":"anim_titres","label":"Animer les titres","default":true},
+    {"type":"checkbox","id":"anim_parallaxe","label":"Effet de parallaxe","default":true},
+    {"type":"checkbox","id":"anim_parallaxe_mobile","label":"Parallaxe aussi sur mobile","default":false},
+    {"type":"checkbox","id":"anim_lenis","label":"Défilement fluide (Lenis, ordinateur uniquement)","default":true},
+    {"type":"checkbox","id":"anim_survol","label":"Zoom léger des photos au survol","default":true},
+    {"type":"checkbox","id":"anim_pages","label":"Fondu entre les pages","default":true}
+  ]},
+  {"name":"Fiches et cartes produits","settings":[
+    {"type":"checkbox","id":"carte_deuxieme_image","label":"Afficher la deuxième photo au survol","default":true},
+    {"type":"checkbox","id":"carte_achat_rapide","label":"Bouton d’ajout rapide","default":true},
+    {"type":"range","id":"jours_nouveaute","label":"Durée du badge « Nouveau »","min":0,"max":90,"step":5,"unit":"j","default":30,"info":"0 pour masquer le badge."},
+    {"type":"select","id":"ratio_carte","label":"Format des photos","options":[{"value":"4 / 5","label":"Portrait 4:5"},{"value":"1 / 1","label":"Carré"},{"value":"3 / 4","label":"Portrait 3:4"}],"default":"4 / 5"}
+  ]},
+  {"name":"Panier","settings":[
+    {"type":"range","id":"seuil_livraison","label":"Livraison offerte dès (€)","min":0,"max":500,"step":10,"default":0,"info":"0 pour masquer la jauge. Le tarif de livraison correspondant doit exister dans Paramètres > Expédition."},
+    {"type":"checkbox","id":"panier_note","label":"Afficher le champ « Note de commande »","default":true},
+    {"type":"checkbox","id":"panier_suggestions","label":"Proposer des produits complémentaires","default":true},
+    {"type":"checkbox","id":"panier_devis","label":"Proposer de transformer le panier en devis","default":true}
+  ]},
+  {"name":"Entreprise et mentions légales","settings":[
+    {"type":"paragraph","content":"Ces informations alimentent les mentions légales, les CGV, le pied de page et la page contact. Un champ vide apparaît en jaune « À compléter » sur les pages légales."},
+    {"type":"text","id":"ent_nom","label":"Dénomination sociale"},
+    {"type":"text","id":"ent_forme","label":"Forme juridique et capital","info":"Exemple de format : SAS au capital de … €"},
+    {"type":"textarea","id":"ent_adresse","label":"Adresse du siège"},
+    {"type":"text","id":"ent_siret","label":"SIRET"},
+    {"type":"text","id":"ent_rcs","label":"RCS (ville et numéro)"},
+    {"type":"text","id":"ent_tva","label":"N° de TVA intracommunautaire"},
+    {"type":"text","id":"ent_directeur","label":"Directeur de la publication"},
+    {"type":"text","id":"ent_email","label":"E-mail de contact"},
+    {"type":"text","id":"ent_telephone","label":"Téléphone"},
+    {"type":"text","id":"ent_horaires","label":"Horaires du service client"},
+    {"type":"text","id":"ent_mediateur","label":"Médiateur de la consommation (nom)"},
+    {"type":"text","id":"ent_mediateur_url","label":"Médiateur : adresse et site"},
+    {"type":"text","id":"ent_idu","label":"Identifiants uniques REP (IDU)","info":"Textile, emballages, équipements électriques, piles… selon vos produits."},
+    {"type":"text","id":"ent_retour_adresse","label":"Adresse de retour des colis"}
+  ]},
+  {"name":"Google et données structurées","settings":[
+    {"type":"paragraph","content":"N’activez ces options qu’avec vos conditions réelles : Google les compare à Merchant Center et à vos pages."},
+    {"type":"header","content":"Livraison"},
+    {"type":"checkbox","id":"ds_livraison","label":"Publier les frais de livraison","default":false},
+    {"type":"text","id":"ds_livraison_prix","label":"Tarif TTC","info":"Exemple de format : 6.90"},
+    {"type":"text","id":"ds_livraison_pays","label":"Pays (code ISO)","default":"FR"},
+    {"type":"range","id":"ds_prep_min","label":"Préparation, minimum","min":0,"max":30,"step":1,"unit":"j","default":0},
+    {"type":"range","id":"ds_prep_max","label":"Préparation, maximum","min":0,"max":30,"step":1,"unit":"j","default":0},
+    {"type":"range","id":"ds_transit_min","label":"Transport, minimum","min":0,"max":40,"step":1,"unit":"j","default":0},
+    {"type":"range","id":"ds_transit_max","label":"Transport, maximum","min":0,"max":40,"step":1,"unit":"j","default":0},
+    {"type":"header","content":"Retours"},
+    {"type":"checkbox","id":"ds_retours","label":"Publier la politique de retour","default":false},
+    {"type":"range","id":"ds_retours_jours","label":"Délai de retour","min":14,"max":100,"step":1,"unit":"j","default":14},
+    {"type":"select","id":"ds_retours_frais","label":"Frais de retour","options":[{"value":"ReturnFeesCustomerResponsibility","label":"À la charge du client"},{"value":"FreeReturn","label":"Gratuits"}],"default":"ReturnFeesCustomerResponsibility"}
+  ]},
+  {"name":"Réseaux sociaux","settings":[
+    {"type":"url","id":"social_linkedin","label":"LinkedIn"},
+    {"type":"url","id":"social_facebook","label":"Facebook"},
+    {"type":"url","id":"social_instagram","label":"Instagram"},
+    {"type":"url","id":"social_tiktok","label":"TikTok"},
+    {"type":"url","id":"social_youtube","label":"YouTube"}
+  ]}
+]

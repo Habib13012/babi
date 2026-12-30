@@ -1,0 +1,26 @@
+<div data-recommandations data-produit="{{ product.id }}" data-section="{{ section.id }}" data-limite="{{ section.settings.nombre }}" data-intention="related">
+  {%- if recommendations.performed and recommendations.products_count > 0 -%}
+    <section {% render 'attributs-section', s: section.settings, classe: 'similaires' %}>
+      <div class="conteneur">
+        <h2>{{ section.settings.titre | escape }}</h2>
+        <div class="grille-produits grille-produits--rangee">
+          {%- for produit in recommendations.products -%}{% render 'carte-produit', produit: produit %}{%- endfor -%}
+        </div>
+      </div>
+    </section>
+  {%- endif -%}
+</div>
+{% schema %}
+{
+  "name": "Produits similaires",
+  "settings": [
+    {"type": "text", "id": "titre", "label": "Titre", "default": "Dans le même registre"},
+    {"type": "range", "id": "nombre", "label": "Nombre", "min": 2, "max": 8, "step": 1, "default": 4},
+    {"type": "header", "content": "Mise en page"},
+    {"type": "select", "id": "fond", "label": "Fond", "default": "blanc", "options": [{"value": "blanc", "label": "Blanc"}, {"value": "gris", "label": "Gris clair"}, {"value": "marine", "label": "Bleu marine"}, {"value": "anthracite", "label": "Anthracite"}, {"value": "noir", "label": "Noir"}]},
+    {"type": "range", "id": "espace_haut", "label": "Espace en haut", "min": 0, "max": 160, "step": 8, "unit": "px", "default": 88},
+    {"type": "range", "id": "espace_bas", "label": "Espace en bas", "min": 0, "max": 160, "step": 8, "unit": "px", "default": 88}
+  ],
+  "enabled_on": {"templates": ["product"]}
+}
+{% endschema %}

@@ -1,0 +1,131 @@
+{%- liquid
+  assign menu = section.settings.menu
+  assign page_devis = pages['devis']
+-%}
+<header class="entete" data-entete>
+  <div class="conteneur entete__rangee">
+    <button type="button" class="bouton-icone entete__burger" data-ouvrir="#menu-mobile" aria-haspopup="dialog" aria-label="{{ 'accessibilite.ouvrir_menu' | t }}">{% render 'icone', nom: 'menu' %}</button>
+
+    <a class="entete__logo" href="{{ routes.root_url }}"{% if request.page_type == 'index' %} aria-current="page"{% endif %}>
+      {%- if settings.logo != blank -%}
+        {%- assign logo_2x = settings.logo_largeur | times: 2 -%}
+        {{ settings.logo | image_url: width: logo_2x | image_tag: loading: 'eager', width: settings.logo_largeur, alt: shop.name, style: 'height:auto' }}
+      {%- else -%}
+        <span class="logo-texte">{{ shop.name | escape }}</span>
+      {%- endif -%}
+    </a>
+
+    <nav class="entete__nav" aria-label="{{ 'accessibilite.menu_principal' | t }}">
+      <ul class="nav">
+        {%- for lien in menu.links -%}
+          {%- assign id_panneau = 'sous-menu-' | append: forloop.index -%}
+          <li class="nav__item{% if lien.links.size > 0 %} nav__item--parent{% endif %}">
+            {%- if lien.links.size > 0 -%}
+              <button type="button" class="nav__lien{% if lien.child_active or lien.active %} est-actif{% endif %}" aria-expanded="false" aria-controls="{{ id_panneau }}" data-sous-menu>
+                {{ lien.title | escape }}{% render 'icone', nom: 'chevron' %}
+              </button>
+              <div class="panneau" id="{{ id_panneau }}">
+                <div class="conteneur panneau__grille">
+                  <ul class="panneau__liens">
+                    <li><a class="panneau__tout" href="{{ lien.url }}">{{ 'general.tout_voir' | t }} : {{ lien.title | escape }}</a></li>
+                    {%- for enfant in lien.links -%}
+                      <li>
+                        <a href="{{ enfant.url }}"{% if enfant.active %} aria-current="page"{% endif %}>{{ enfant.title | escape }}</a>
+                        {%- if enfant.links.size > 0 -%}
+                          <ul class="panneau__petits">
+                            {%- for petit in enfant.links -%}<li><a href="{{ petit.url }}">{{ petit.title | escape }}</a></li>{%- endfor -%}
+                          </ul>
+                        {%- endif -%}
+                      </li>
+                    {%- endfor -%}
+                  </ul>
+                  <a class="panneau__promo" href="{{ section.settings.promo_lien | default: page_devis.url | default: '/pages/devis' }}">
+                    {% render 'visuel', image: section.settings.promo_image, secours: 'radio', alt: '', sizes: '420px' %}
+                    <span>{{ section.settings.promo_texte | escape }} {% render 'icone', nom: 'fleche' %}</span>
+                  </a>
+                </div>
+              </div>
+            {%- else -%}
+              <a class="nav__lien{% if lien.active %} est-actif{% endif %}" href="{{ lien.url }}"{% if lien.current %} aria-current="page"{% endif %}>{{ lien.title | escape }}</a>
+            {%- endif -%}
+          </li>
+        {%- endfor -%}
+      </ul>
+    </nav>
+
+    <div class="entete__outils">
+      {%- if section.settings.afficher_devis -%}
+        <a class="entete__devis" href="{{ page_devis.url | default: '/pages/devis' }}">{{ 'general.demander_devis' | t }}</a>
+      {%- endif -%}
+      <a class="bouton-icone" href="{{ routes.search_url }}" data-ouvrir="#recherche" aria-haspopup="dialog" aria-label="{{ 'recherche.titre' | t }}">{% render 'icone', nom: 'recherche' %}</a>
+      {%- if shop.customer_accounts_enabled -%}
+        <div class="entete__compte">
+          <shopify-account menu="{{ section.settings.menu_compte | default: 'customer-account-main-menu' }}">
+            <span slot="signed-out-avatar" class="bouton-icone">{% render 'icone', nom: 'compte' %}</span>
+          </shopify-account>
+          <noscript><a href="{{ routes.account_login_url }}">{{ 'general.compte' | t }}</a></noscript>
+        </div>
+      {%- endif -%}
+      <a class="bouton-icone entete__panier" href="{{ routes.cart_url }}" data-ouvrir="#panier-lateral" aria-haspopup="dialog" aria-label="{{ 'panier.titre' | t }}">
+        {% render 'icone', nom: 'panier' %}
+        <span class="pastille" data-pastille{% if cart.item_count == 0 %} hidden{% endif %}>{{ cart.item_count }}</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<dialog class="tiroir tiroir--gauche" id="menu-mobile" aria-label="{{ 'accessibilite.menu_principal' | t }}" data-lenis-prevent>
+  <div class="tiroir__tete">
+    <span class="logo-texte">{{ shop.name | escape }}</span>
+    <button type="button" class="bouton-icone" data-fermer aria-label="{{ 'accessibilite.fermer' | t }}">{% render 'icone', nom: 'fermer' %}</button>
+  </div>
+  <nav class="menu-mobile" aria-label="{{ 'accessibilite.menu_principal' | t }}">
+    {%- for lien in menu.links -%}
+      {%- if lien.links.size > 0 -%}
+        <details>
+          <summary>{{ lien.title | escape }}{% render 'icone', nom: 'chevron' %}</summary>
+          <ul>
+            <li><a href="{{ lien.url }}">{{ 'general.tout_voir' | t }}</a></li>
+            {%- for enfant in lien.links -%}<li><a href="{{ enfant.url }}">{{ enfant.title | escape }}</a></li>{%- endfor -%}
+          </ul>
+        </details>
+      {%- else -%}
+        <a class="menu-mobile__lien" href="{{ lien.url }}">{{ lien.title | escape }}</a>
+      {%- endif -%}
+    {%- endfor -%}
+  </nav>
+  <div class="tiroir__pied">
+    <a class="bouton bouton--plein" href="{{ page_devis.url | default: '/pages/devis' }}">{{ 'general.demander_devis' | t }}</a>
+    {%- if settings.ent_telephone != blank -%}
+      <a class="bouton bouton--contour" href="tel:{{ settings.ent_telephone | remove: ' ' }}">{{ settings.ent_telephone | escape }}</a>
+    {%- endif -%}
+  </div>
+</dialog>
+
+<dialog class="recherche" id="recherche" aria-label="{{ 'recherche.titre' | t }}" data-lenis-prevent>
+  <div class="conteneur">
+    <form action="{{ routes.search_url }}" method="get" role="search" class="recherche__form" data-recherche>
+      <label class="masque-visuel" for="champ-recherche">{{ 'recherche.etiquette' | t }}</label>
+      {% render 'icone', nom: 'recherche' %}
+      <input id="champ-recherche" type="search" name="q" placeholder="{{ 'recherche.exemple' | t }}" autocomplete="off" aria-controls="resultats-recherche">
+      <input type="hidden" name="options[prefix]" value="last">
+      <button type="button" class="bouton-icone" data-fermer aria-label="{{ 'accessibilite.fermer' | t }}">{% render 'icone', nom: 'fermer' %}</button>
+    </form>
+    <div id="resultats-recherche" class="recherche__resultats" aria-live="polite"></div>
+  </div>
+</dialog>
+{% schema %}
+{
+  "name": "En-tête",
+  "settings": [
+    {"type": "link_list", "id": "menu", "label": "Menu principal", "default": "main-menu", "info": "Deux niveaux de sous-menus sont pris en charge."},
+    {"type": "link_list", "id": "menu_compte", "label": "Menu du compte client"},
+    {"type": "checkbox", "id": "afficher_devis", "label": "Afficher « Demander un devis »", "default": true},
+    {"type": "header", "content": "Encart du menu déroulant"},
+    {"type": "image_picker", "id": "promo_image", "label": "Image"},
+    {"type": "text", "id": "promo_texte", "label": "Texte", "default": "Équiper une équipe complète"},
+    {"type": "url", "id": "promo_lien", "label": "Lien"}
+  ],
+  "enabled_on": {"groups": ["header"]}
+}
+{% endschema %}

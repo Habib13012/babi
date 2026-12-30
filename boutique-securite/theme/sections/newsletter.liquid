@@ -1,0 +1,36 @@
+<section {% render 'attributs-section', s: section.settings, classe: 'newsletter' %} data-section-type="newsletter">
+  <div class="conteneur newsletter__grille">
+    <div>
+      <h2 data-anim="titre">{{ section.settings.titre | escape }}</h2>
+      <div class="riche">{{ section.settings.texte }}</div>
+    </div>
+    {%- form 'customer', class: 'newsletter__form' -%}
+      <input type="hidden" name="contact[tags]" value="newsletter">
+      {%- if form.posted_successfully? -%}
+        <p class="message message--ok" role="status">{{ 'newsletter.merci' | t }}</p>
+      {%- else -%}
+        <label for="email-{{ section.id }}">{{ 'newsletter.email' | t }}</label>
+        <div class="newsletter__ligne">
+          <input id="email-{{ section.id }}" type="email" name="contact[email]" value="{{ form.email }}" autocomplete="email" required placeholder="nom@societe.fr"{% if form.errors %} aria-invalid="true" aria-describedby="erreur-{{ section.id }}"{% endif %}>
+          <button class="bouton bouton--accent" type="submit">{{ 'newsletter.inscription' | t }}</button>
+        </div>
+        {%- if form.errors -%}<p id="erreur-{{ section.id }}" class="message message--erreur">{{ form.errors.messages['email'] | default: 'general.erreur' | t }}</p>{%- endif -%}
+        <p class="newsletter__note">{{ 'newsletter.note' | t }}{%- if pages['confidentialite'].url != blank %} <a href="{{ pages['confidentialite'].url }}">{{ pages['confidentialite'].title }}</a>{%- endif -%}</p>
+      {%- endif -%}
+    {%- endform -%}
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Newsletter",
+  "settings": [
+    {"type": "text", "id": "titre", "label": "Titre", "default": "Nouveautés et réassorts, une fois par mois"},
+    {"type": "richtext", "id": "texte", "label": "Texte", "default": "<p>Les arrivages, les retours en stock et les changements de réglementation sur les tenues.</p>"},
+    {"type": "header", "content": "Mise en page"},
+    {"type": "select", "id": "fond", "label": "Fond", "default": "blanc", "options": [{"value": "blanc", "label": "Blanc"}, {"value": "gris", "label": "Gris clair"}, {"value": "marine", "label": "Bleu marine"}, {"value": "anthracite", "label": "Anthracite"}, {"value": "noir", "label": "Noir"}]},
+    {"type": "range", "id": "espace_haut", "label": "Espace en haut", "min": 0, "max": 160, "step": 8, "unit": "px", "default": 88},
+    {"type": "range", "id": "espace_bas", "label": "Espace en bas", "min": 0, "max": 160, "step": 8, "unit": "px", "default": 88}
+  ],
+  "presets": [{"name": "Newsletter"}]
+}
+{% endschema %}

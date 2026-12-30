@@ -1,0 +1,2 @@
+{%- comment -%} Fond et espacements communs. Usage dans une balise : {% render 'attributs-section', s: section.settings, classe: 'nom' %} {%- endcomment -%}
+class="section fond--{{ s.fond | default: 'blanc' }} {{ classe }}" style="--eh: {{ s.espace_haut | default: 0 }}px; --eb: {{ s.espace_bas | default: 0 }}px;"

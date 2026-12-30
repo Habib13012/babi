@@ -1,0 +1,33 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-article",
+      "settings": {}
+    },
+    "selection": {
+      "type": "produits-onglets",
+      "blocks": {
+        "b1": {
+          "type": "onglet",
+          "settings": {
+            "titre": "Meilleures ventes",
+            "collection": "meilleures-ventes"
+          }
+        }
+      },
+      "block_order": [
+        "b1"
+      ],
+      "settings": {
+        "fond": "gris",
+        "espace_haut": 72,
+        "espace_bas": 72,
+        "titre": "Dans la boutique"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "selection"
+  ]
+}

@@ -1,0 +1,44 @@
+{%- if predictive_search.performed -%}
+  {%- assign r = predictive_search.resources -%}
+  {%- if r.products.size > 0 or r.collections.size > 0 or r.pages.size > 0 or r.articles.size > 0 -%}
+    <div class="resultats">
+      {%- if r.collections.size > 0 or r.pages.size > 0 or r.articles.size > 0 -%}
+        <div class="resultats__liens">
+          {%- if r.collections.size > 0 -%}
+            <h2>{{ 'recherche.collections' | t }}</h2>
+            <ul>{%- for c in r.collections -%}<li><a href="{{ c.url }}">{{ c.title | escape }}</a></li>{%- endfor -%}</ul>
+          {%- endif -%}
+          {%- if r.pages.size > 0 or r.articles.size > 0 -%}
+            <h2>{{ 'recherche.conseils' | t }}</h2>
+            <ul>
+              {%- for p in r.pages -%}<li><a href="{{ p.url }}">{{ p.title | escape }}</a></li>{%- endfor -%}
+              {%- for a in r.articles -%}<li><a href="{{ a.url }}">{{ a.title | escape }}</a></li>{%- endfor -%}
+            </ul>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+      {%- if r.products.size > 0 -%}
+        <div>
+          <h2>{{ 'recherche.produits' | t }}</h2>
+          <ul class="resultats__produits">
+            {%- for produit in r.products -%}
+              <li>
+                <a href="{{ produit.url }}">
+                  {%- if produit.featured_media -%}{{ produit.featured_media | image_url: width: 300 | image_tag: loading: 'lazy', width: 150, alt: '' }}{%- else -%}{{ 'product-1' | placeholder_svg_tag: 'visuel-vide' }}{%- endif -%}
+                  <span>{{ produit.title | escape }}</span>
+                </a>
+                {%- unless produit.metafields.securite.vente_restreinte.value -%}{% render 'prix', produit: produit %}{%- endunless -%}
+              </li>
+            {%- endfor -%}
+          </ul>
+        </div>
+      {%- endif -%}
+    </div>
+    <a class="lien" href="{{ routes.search_url }}?q={{ predictive_search.terms | url_encode }}">{{ 'recherche.tous_resultats' | t: terme: predictive_search.terms | escape }}</a>
+  {%- else -%}
+    <p>{{ 'recherche.aucun' | t: terme: predictive_search.terms | escape }}</p>
+  {%- endif -%}
+{%- endif -%}
+{% schema %}
+{"name": "Recherche prédictive", "settings": []}
+{% endschema %}

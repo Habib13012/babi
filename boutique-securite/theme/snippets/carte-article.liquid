@@ -1,0 +1,8 @@
+<article class="carte-article" data-anim-item>
+  {%- if article.image -%}
+    <div class="carte-article__photo">{{ article.image | image_url: width: 900 | image_tag: loading: 'lazy', sizes: '(min-width: 900px) 33vw, 100vw', widths: '360, 600, 900', alt: article.image.alt }}</div>
+  {%- endif -%}
+  <h3><a href="{{ article.url }}">{{ article.title | escape }}</a></h3>
+  <p class="carte-article__meta">{{ article.published_at | time_tag: format: 'date' }}</p>
+  <p>{{ article.excerpt_or_content | strip_html | truncatewords: 24 }}</p>
+</article>

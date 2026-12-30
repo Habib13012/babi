@@ -1,0 +1,79 @@
+{%- comment -%}
+  Aperçu du marquage d'une tenue. La zone éclairée suit la lampe (curseur), comme un textile rétroréfléchissant.
+  L'aperçu est indicatif : il ne remplace ni le bon à tirer, ni la lecture de l'arrêté du 18 juillet 2023.
+{%- endcomment -%}
+{%- liquid
+  assign uid = section.id
+  assign page_devis = pages['devis']
+-%}
+<section {% render 'attributs-section', s: section.settings, classe: 'marquage' %} data-section-type="marquage" id="marquage">
+  <div class="conteneur marquage__grille">
+    <div class="marquage__scene" data-scene data-vue="dos" data-anim="lampe">
+      {%- for couche in (1..2) -%}
+        <svg class="vetement vetement--{% if couche == 1 %}base{% else %}eclaire{% endif %}" viewBox="0 0 600 620" {% if couche == 1 %}role="img" aria-label="{{ 'marquage.apercu' | t }}"{% else %}aria-hidden="true"{% endif %}>
+          <defs>
+            <linearGradient id="tissu-{{ couche }}-{{ uid }}" x1="0" y1="0" x2="1" y2="1">
+              {%- if couche == 1 -%}<stop offset="0" stop-color="#232a35"/><stop offset="1" stop-color="#0f141c"/>{%- else -%}<stop offset="0" stop-color="#3b4658"/><stop offset="1" stop-color="#1d2634"/>{%- endif -%}
+            </linearGradient>
+          </defs>
+          <g data-vetement="dos">
+            <path fill="url(#tissu-{{ couche }}-{{ uid }})" stroke="#3a4454" stroke-width="2" d="M226 58c22 14 126 14 148 0l84 32c22 9 36 25 43 47l58 176-82 34-35-92 8 325c0 8-6 14-14 14H164c-8 0-14-6-14-14l8-325-35 92-82-34 58-176c7-22 21-38 43-47z"/>
+            <path fill="none" stroke="#3a4454" stroke-width="2" d="M226 58c14 28 134 28 148 0M158 255l10-105M442 255l-10-105M150 556h300"/>
+            <rect class="marque__fond" x="172" y="176" width="256" height="52"/>
+            <text class="marque marque--dos" x="300" y="213" text-anchor="middle" textLength="236" lengthAdjust="spacingAndGlyphs">SÉCURITÉ PRIVÉE</text>
+            <text class="marque marque--societe" data-societe data-max="250" x="300" y="268" text-anchor="middle">{{ section.settings.exemple_nom | escape }}</text>
+            <rect class="retro" x="153" y="430" width="294" height="16"/>
+          </g>
+          <g data-vetement="face">
+            <path fill="url(#tissu-{{ couche }}-{{ uid }})" stroke="#3a4454" stroke-width="2" d="M226 58l74 34 74-34 84 32c22 9 36 25 43 47l58 176-82 34-35-92 8 325c0 8-6 14-14 14H164c-8 0-14-6-14-14l8-325-35 92-82-34 58-176c7-22 21-38 43-47z"/>
+            <path fill="none" stroke="#3a4454" stroke-width="2" d="M226 58l74 34 74-34-14 60-60 26-60-26zM300 144v450M158 255l10-105M442 255l-10-105M150 556h300M186 470h82v70h-82zM332 470h82v70h-82z"/>
+            <rect class="marque__fond marque__fond--clair" x="326" y="190" width="92" height="26"/>
+            <text class="marque marque--numero" data-numero x="372" y="210" text-anchor="middle">1234567</text>
+            <text class="marque marque--insigne" data-societe data-max="96" x="372" y="246" text-anchor="middle">{{ section.settings.exemple_nom | escape }}</text>
+            <rect class="retro" x="153" y="430" width="294" height="16"/>
+          </g>
+        </svg>
+      {%- endfor -%}
+      <div class="marquage__vues" role="group" aria-label="{{ 'marquage.vue' | t }}">
+        <button type="button" data-vue-bouton="dos" aria-pressed="true">{{ 'marquage.dos' | t }}</button>
+        <button type="button" data-vue-bouton="face" aria-pressed="false">{{ 'marquage.face' | t }}</button>
+      </div>
+    </div>
+    <div class="marquage__texte">
+      <h2 data-anim="titre">{{ section.settings.titre | escape }}</h2>
+      <div class="riche">{{ section.settings.texte }}</div>
+      <form class="marquage__form" action="{{ page_devis.url | default: '/pages/devis' }}" method="get" data-marquage>
+        <div class="champ">
+          <label for="societe-{{ uid }}">{{ 'marquage.societe' | t }}</label>
+          <input id="societe-{{ uid }}" name="societe" type="text" maxlength="28" autocomplete="organization" placeholder="{{ section.settings.exemple_nom | escape }}">
+        </div>
+        <div class="champ">
+          <label for="numero-{{ uid }}">{{ 'marquage.numero' | t }}</label>
+          <input id="numero-{{ uid }}" type="text" inputmode="numeric" pattern="[0-9]{7}" maxlength="7" placeholder="1234567" aria-describedby="aide-{{ uid }}">
+          <p class="champ__aide" id="aide-{{ uid }}">{{ 'marquage.numero_aide' | t }}</p>
+        </div>
+        <input type="hidden" name="personnalisation" value="oui">
+        <button class="bouton bouton--accent" type="submit">{{ section.settings.bouton | escape }}</button>
+      </form>
+      <p class="marquage__note">{{ section.settings.note | escape }}</p>
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Personnalisation (aperçu)",
+  "limit": 1,
+  "settings": [
+    {"type": "text", "id": "titre", "label": "Titre", "default": "Votre nom sur la tenue, le bon marquage au bon endroit"},
+    {"type": "richtext", "id": "texte", "label": "Texte", "default": "<p>Depuis le 1er octobre 2024, la tenue des agents porte la mention « SÉCURITÉ PRIVÉE » au dos et un numéro individuel sur la poitrine. Essayez l’aperçu, puis envoyez-nous votre logo.</p>"},
+    {"type": "text", "id": "exemple_nom", "label": "Nom affiché par défaut", "default": "VOTRE SOCIÉTÉ"},
+    {"type": "text", "id": "bouton", "label": "Bouton", "default": "Chiffrer ce marquage"},
+    {"type": "textarea", "id": "note", "label": "Note", "default": "Aperçu indicatif. Dimensions, polices et emplacements exacts : arrêté du 18 juillet 2023 (articles L. 613-4, L. 613-8 et L. 614-3 du code de la sécurité intérieure). Le numéro saisi ici n’est ni envoyé ni enregistré."},
+    {"type": "header", "content": "Mise en page"},
+    {"type": "select", "id": "fond", "label": "Fond", "default": "blanc", "options": [{"value": "blanc", "label": "Blanc"}, {"value": "gris", "label": "Gris clair"}, {"value": "marine", "label": "Bleu marine"}, {"value": "anthracite", "label": "Anthracite"}, {"value": "noir", "label": "Noir"}]},
+    {"type": "range", "id": "espace_haut", "label": "Espace en haut", "min": 0, "max": 160, "step": 8, "unit": "px", "default": 88},
+    {"type": "range", "id": "espace_bas", "label": "Espace en bas", "min": 0, "max": 160, "step": 8, "unit": "px", "default": 88}
+  ],
+  "presets": [{"name": "Personnalisation (aperçu)"}]
+}
+{% endschema %}

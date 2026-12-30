@@ -1,0 +1,9 @@
+{%- comment -%} Emplacement affiché tant que la collection ne contient aucun produit. Aucun prix fictif. {%- endcomment -%}
+{%- assign cle = 'product-' | append: numero -%}
+<article class="carte carte--vide">
+  <div class="carte__photo">{{ cle | placeholder_svg_tag: 'visuel-vide' }}</div>
+  <div class="carte__infos">
+    <p class="carte__titre">{{ 'general.produit_exemple' | t }}</p>
+    <p class="carte__meta">{{ 'general.produit_exemple_aide' | t }}</p>
+  </div>
+</article>

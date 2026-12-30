@@ -1,0 +1,15 @@
+<section class="section fond--noir erreur" style="--eh: 120px; --eb: 120px;">
+  <div class="conteneur">
+    <h1>{{ 'erreur.titre' | t }}</h1>
+    <p>{{ 'erreur.texte' | t }}</p>
+    <form action="{{ routes.search_url }}" method="get" role="search" class="recherche-page">
+      <label class="masque-visuel" for="recherche-404">{{ 'recherche.etiquette' | t }}</label>
+      <input id="recherche-404" type="search" name="q" placeholder="{{ 'recherche.exemple' | t }}">
+      <button class="bouton bouton--accent" type="submit">{{ 'recherche.rechercher' | t }}</button>
+    </form>
+    <a class="lien" href="{{ routes.collections_url }}">{{ 'general.toutes_collections' | t }}</a>
+  </div>
+</section>
+{% schema %}
+{"name": "Page introuvable", "settings": []}
+{% endschema %}

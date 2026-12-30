@@ -1,0 +1,22 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "settings": {
+        "intro": "<p>Une question sur un produit, une commande ou une équipe à équiper : écrivez-nous.</p>"
+      }
+    },
+    "formulaire": {
+      "type": "formulaire-contact",
+      "settings": {
+        "fond": "blanc",
+        "espace_haut": 56,
+        "espace_bas": 96
+      }
+    }
+  },
+  "order": [
+    "main",
+    "formulaire"
+  ]
+}

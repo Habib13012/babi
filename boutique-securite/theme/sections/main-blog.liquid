@@ -1,0 +1,21 @@
+{%- paginate blog.articles by 9 -%}
+  <section class="section fond--blanc" style="--eh: 20px; --eb: 80px;">
+    <div class="conteneur">
+      {% render 'fil-ariane' %}
+      <h1 class="titre-page">{{ blog.title | escape }}</h1>
+      {%- if blog.all_tags.size > 1 -%}
+        <ul class="etiquettes">
+          <li><a href="{{ blog.url }}"{% unless current_tags %} aria-current="page"{% endunless %}>{{ 'blog.tous' | t }}</a></li>
+          {%- for tag in blog.all_tags -%}<li>{% if current_tags contains tag %}<a href="{{ blog.url }}" aria-current="page">{{ tag | escape }}</a>{% else %}{{ tag | link_to_tag: tag }}{% endif %}</li>{%- endfor -%}
+        </ul>
+      {%- endif -%}
+      <div class="grille-articles">
+        {%- for article in blog.articles -%}{% render 'carte-article', article: article %}{%- else -%}<p>{{ 'blog.vide' | t }}</p>{%- endfor -%}
+      </div>
+      {% render 'pagination', paginate: paginate %}
+    </div>
+  </section>
+{%- endpaginate -%}
+{% schema %}
+{"name": "Blog", "settings": []}
+{% endschema %}

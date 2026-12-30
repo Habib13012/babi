@@ -1,0 +1,32 @@
+<article class="section fond--blanc article" style="--eh: 20px; --eb: 64px;">
+  <div class="conteneur conteneur--texte">
+    {% render 'fil-ariane' %}
+    <h1>{{ article.title | escape }}</h1>
+    <p class="article__meta">{{ article.published_at | time_tag: format: 'date' }}{% if section.settings.auteur %} · {{ article.author | escape }}{% endif %}</p>
+  </div>
+  {%- if article.image -%}<div class="conteneur article__photo">{{ article.image | image_url: width: 2000 | image_tag: loading: 'eager', fetchpriority: 'high', sizes: '(min-width: 1400px) 1300px, 100vw', widths: '480, 800, 1200, 1600, 2000', alt: article.image.alt | default: article.title }}</div>{%- endif -%}
+  <div class="conteneur conteneur--texte riche">{{ article.content }}</div>
+  {%- if blog.comments_enabled? -%}
+    <div class="conteneur conteneur--texte commentaires">
+      {%- if article.comments_count > 0 -%}
+        <h2>{{ 'blog.commentaires' | t: count: article.comments_count }}</h2>
+        {%- paginate article.comments by 20 -%}
+          {%- for c in article.comments -%}<div class="commentaire"><p><strong>{{ c.author | escape }}</strong> · {{ c.created_at | time_tag: format: 'date' }}</p>{{ c.content }}</div>{%- endfor -%}
+          {% render 'pagination', paginate: paginate %}
+        {%- endpaginate -%}
+      {%- endif -%}
+      {%- form 'new_comment', article, class: 'formulaire' -%}
+        <h2 class="champ--large h3">{{ 'blog.commenter' | t }}</h2>
+        {% render 'form-etat', form: form, message_ok: 'blog.commentaire_merci' %}
+        <div class="champ"><label for="co-nom">{{ 'contact.nom' | t }} *</label><input id="co-nom" type="text" name="comment[author]" required autocomplete="name"></div>
+        <div class="champ"><label for="co-email">{{ 'contact.email' | t }} *</label><input id="co-email" type="email" name="comment[email]" required autocomplete="email"></div>
+        <div class="champ champ--large"><label for="co-msg">{{ 'contact.message' | t }} *</label><textarea id="co-msg" name="comment[body]" rows="4" required></textarea></div>
+        <button class="bouton bouton--plein" type="submit">{{ 'contact.envoyer' | t }}</button>
+      {%- endform -%}
+    </div>
+  {%- endif -%}
+</article>
+<script type="application/ld+json">{{ article | structured_data }}</script>
+{% schema %}
+{"name": "Article", "settings": [{"type": "checkbox", "id": "auteur", "label": "Afficher l’auteur", "default": true}]}
+{% endschema %}

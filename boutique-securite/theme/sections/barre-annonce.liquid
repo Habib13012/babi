@@ -1,0 +1,29 @@
+{%- if section.blocks.size > 0 -%}
+  <div class="annonce" role="region" aria-label="{{ 'accessibilite.annonces' | t }}">
+    <div class="conteneur annonce__rangee">
+      {%- for block in section.blocks -%}
+        <p class="annonce__texte" {{ block.shopify_attributes }}>
+          {%- if block.settings.lien != blank -%}
+            <a href="{{ block.settings.lien }}">{{ block.settings.texte | escape }}</a>
+          {%- else -%}
+            {{ block.settings.texte | escape }}
+          {%- endif -%}
+        </p>
+      {%- endfor -%}
+    </div>
+  </div>
+{%- endif -%}
+{% schema %}
+{
+  "name": "Barre d’annonce",
+  "max_blocks": 2,
+  "settings": [],
+  "blocks": [
+    {"type": "message", "name": "Message", "settings": [
+      {"type": "text", "id": "texte", "label": "Texte", "default": "Votre annonce"},
+      {"type": "url", "id": "lien", "label": "Lien"}
+    ]}
+  ],
+  "enabled_on": {"groups": ["header"]}
+}
+{% endschema %}

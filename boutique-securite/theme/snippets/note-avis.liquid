@@ -1,0 +1,6 @@
+{%- comment -%} Affiche uniquement une note réelle, fournie par une application d'avis. {%- endcomment -%}
+{%- assign pct = note.rating | divided_by: note.scale_max | times: 100 -%}
+<div class="note" role="img" aria-label="{{ 'produit.note_sur' | t: note: note.rating, max: note.scale_max }}">
+  <span class="note__etoiles" style="--pct: {{ pct }}%;" aria-hidden="true"></span>
+  <span class="note__total" aria-hidden="true">({{ total | default: 0 }})</span>
+</div>

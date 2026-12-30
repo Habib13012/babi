@@ -1,0 +1,29 @@
+{%- comment -%} Maillage interne : les autres rayons de la boutique. {%- endcomment -%}
+<section {% render 'attributs-section', s: section.settings, classe: 'rayons' %}>
+  <div class="conteneur">
+    <h2>{{ section.settings.titre | escape }}</h2>
+    <ul class="rayons__liste">
+      {%- assign affiches = 0 -%}
+      {%- for c in collections -%}
+        {%- if c.handle != collection.handle and c.handle != 'frontpage' and c.handle != 'all' and affiches < section.settings.nombre -%}
+          {%- assign affiches = affiches | plus: 1 -%}
+          <li><a href="{{ c.url }}">{{ c.title | escape }}{% render 'icone', nom: 'fleche' %}</a></li>
+        {%- endif -%}
+      {%- endfor -%}
+    </ul>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Autres rayons",
+  "settings": [
+    {"type": "text", "id": "titre", "label": "Titre", "default": "Les autres rayons"},
+    {"type": "range", "id": "nombre", "label": "Nombre maximum", "min": 4, "max": 20, "step": 1, "default": 12},
+    {"type": "header", "content": "Mise en page"},
+    {"type": "select", "id": "fond", "label": "Fond", "default": "blanc", "options": [{"value": "blanc", "label": "Blanc"}, {"value": "gris", "label": "Gris clair"}, {"value": "marine", "label": "Bleu marine"}, {"value": "anthracite", "label": "Anthracite"}, {"value": "noir", "label": "Noir"}]},
+    {"type": "range", "id": "espace_haut", "label": "Espace en haut", "min": 0, "max": 160, "step": 8, "unit": "px", "default": 88},
+    {"type": "range", "id": "espace_bas", "label": "Espace en bas", "min": 0, "max": 160, "step": 8, "unit": "px", "default": 88}
+  ],
+  "presets": [{"name": "Autres rayons"}]
+}
+{% endschema %}

@@ -1,0 +1,58 @@
+<section {% render 'attributs-section', s: section.settings, classe: 'categories' %} data-section-type="categories">
+  <div class="conteneur">
+    <div class="tete">
+      <h2 data-anim="titre">{{ section.settings.titre | escape }}</h2>
+      <a class="lien lien--fleche" href="{{ routes.collections_url }}">{{ 'general.toutes_collections' | t }}{% render 'icone', nom: 'fleche' %}</a>
+    </div>
+    <ul class="mosaique mosaique--{{ section.blocks.size }}" data-anim="serie">
+      {%- for block in section.blocks -%}
+        {%- liquid
+          assign c = block.settings.collection
+          assign titre = block.settings.titre | default: c.title
+          assign image = block.settings.image | default: c.featured_image
+          assign url = c.url | default: block.settings.lien | default: routes.collections_url
+        -%}
+        <li class="tuile" data-anim-item {{ block.shopify_attributes }}>
+          <a href="{{ url }}">
+            <span class="tuile__photo">
+              {% render 'visuel', image: image, secours: block.settings.secours, alt: '', sizes: '(min-width: 900px) 50vw, 100vw', classe: 'tuile__img' %}
+            </span>
+            <span class="tuile__texte">
+              <span class="tuile__titre">{{ titre | escape }}</span>
+              {%- if block.settings.detail != blank -%}<span class="tuile__detail">{{ block.settings.detail | escape }}</span>{%- endif -%}
+            </span>
+            {% render 'icone', nom: 'fleche' %}
+          </a>
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Catégories",
+  "max_blocks": 12,
+  "settings": [
+    {"type": "text", "id": "titre", "label": "Titre", "default": "De la tête aux pieds, et ce qu’il faut à la ceinture"},
+    {"type": "header", "content": "Mise en page"},
+    {"type": "select", "id": "fond", "label": "Fond", "default": "blanc", "options": [{"value": "blanc", "label": "Blanc"}, {"value": "gris", "label": "Gris clair"}, {"value": "marine", "label": "Bleu marine"}, {"value": "anthracite", "label": "Anthracite"}, {"value": "noir", "label": "Noir"}]},
+    {"type": "range", "id": "espace_haut", "label": "Espace en haut", "min": 0, "max": 160, "step": 8, "unit": "px", "default": 88},
+    {"type": "range", "id": "espace_bas", "label": "Espace en bas", "min": 0, "max": 160, "step": 8, "unit": "px", "default": 88}
+  ],
+  "blocks": [
+    {"type": "categorie", "name": "Catégorie", "settings": [
+      {"type": "collection", "id": "collection", "label": "Collection"},
+      {"type": "text", "id": "titre", "label": "Titre", "info": "Vide : nom de la collection."},
+      {"type": "text", "id": "detail", "label": "Précision"},
+      {"type": "image_picker", "id": "image", "label": "Photo", "info": "Vide : image de la collection, puis visuel provisoire."},
+      {"type": "url", "id": "lien", "label": "Lien de remplacement", "info": "Utilisé tant qu’aucune collection n’est choisie."},
+      {"type": "select", "id": "secours", "label": "Visuel provisoire", "default": "vestes", "options": [
+        {"value": "polos", "label": "Polos"}, {"value": "pantalons", "label": "Pantalons"}, {"value": "vestes", "label": "Vestes"},
+        {"value": "chaussures", "label": "Chaussures"}, {"value": "accessoires", "label": "Accessoires"}, {"value": "cynophile", "label": "Cynophile"},
+        {"value": "surveillance", "label": "Surveillance"}, {"value": "gardiennage", "label": "Gardiennage"}, {"value": "radio", "label": "Radio"}, {"value": "broderie", "label": "Broderie"}
+      ]}
+    ]}
+  ],
+  "presets": [{"name": "Catégories", "blocks": [{"type": "categorie"}, {"type": "categorie"}, {"type": "categorie"}]}]
+}
+{% endschema %}

@@ -1,0 +1,23 @@
+<section class="section fond--{{ section.settings.fond }} page-tete" style="--eh: 20px; --eb: 40px;">
+  <div class="conteneur">
+    {% render 'fil-ariane' %}
+    <h1>{{ section.settings.titre | default: page.title | escape }}</h1>
+    {%- if section.settings.intro != blank -%}<div class="page-tete__intro riche">{{ section.settings.intro }}</div>{%- endif -%}
+  </div>
+</section>
+{%- if page.content != blank -%}
+  <section class="section fond--blanc" style="--eh: 48px; --eb: 48px;">
+    <div class="conteneur conteneur--texte riche">{{ page.content }}</div>
+  </section>
+{%- endif -%}
+{% schema %}
+{
+  "name": "Contenu de page",
+  "settings": [
+    {"type": "text", "id": "titre", "label": "Titre (H1)", "info": "Vide : titre de la page."},
+    {"type": "richtext", "id": "intro", "label": "Introduction"},
+    {"type": "select", "id": "fond", "label": "Fond", "default": "gris", "options": [{"value": "blanc", "label": "Blanc"}, {"value": "gris", "label": "Gris clair"}, {"value": "marine", "label": "Bleu marine"}, {"value": "noir", "label": "Noir"}]}
+  ],
+  "enabled_on": {"templates": ["page"]}
+}
+{% endschema %}

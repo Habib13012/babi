@@ -1,0 +1,56 @@
+{%- comment -%} Meilleures ventes, nouveautés, produits populaires : une collection par onglet. {%- endcomment -%}
+<section {% render 'attributs-section', s: section.settings, classe: 'selection' %} data-section-type="produits">
+  <div class="conteneur">
+    <div class="tete">
+      <h2 data-anim="titre">{{ section.settings.titre | escape }}</h2>
+      {%- if section.blocks.size > 1 -%}
+        <div class="onglets" role="tablist" aria-label="{{ section.settings.titre | escape }}">
+          {%- for block in section.blocks -%}
+            <button type="button" role="tab" id="onglet-{{ block.id }}" aria-controls="panneau-{{ block.id }}" aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"{% unless forloop.first %} tabindex="-1"{% endunless %}>{{ block.settings.titre | escape }}</button>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+    </div>
+    {%- for block in section.blocks -%}
+      {%- liquid
+        assign source = block.settings.collection
+        if source == blank
+          assign source = collections.all
+        endif
+      -%}
+      <div {% if section.blocks.size > 1 %}role="tabpanel" aria-labelledby="onglet-{{ block.id }}"{% endif %} id="panneau-{{ block.id }}"{% unless forloop.first %} hidden{% endunless %} {{ block.shopify_attributes }}>
+        <div class="grille-produits grille-produits--rangee" data-anim="serie">
+          {%- for produit in source.products limit: section.settings.nombre -%}
+            {% render 'carte-produit', produit: produit %}
+          {%- else -%}
+            {%- for i in (1..4) -%}{% render 'carte-produit-vide', numero: i %}{%- endfor -%}
+          {%- endfor -%}
+        </div>
+        {%- if source.products_count > section.settings.nombre -%}
+          <p class="selection__suite"><a class="lien lien--fleche" href="{{ source.url }}">{{ 'general.tout_voir' | t }} : {{ block.settings.titre | escape }}{% render 'icone', nom: 'fleche' %}</a></p>
+        {%- endif -%}
+      </div>
+    {%- endfor -%}
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Sélection de produits",
+  "max_blocks": 4,
+  "settings": [
+    {"type": "text", "id": "titre", "label": "Titre", "default": "En ce moment dans la boutique"},
+    {"type": "range", "id": "nombre", "label": "Produits par onglet", "min": 4, "max": 12, "step": 1, "default": 4},
+    {"type": "header", "content": "Mise en page"},
+    {"type": "select", "id": "fond", "label": "Fond", "default": "blanc", "options": [{"value": "blanc", "label": "Blanc"}, {"value": "gris", "label": "Gris clair"}, {"value": "marine", "label": "Bleu marine"}, {"value": "anthracite", "label": "Anthracite"}, {"value": "noir", "label": "Noir"}]},
+    {"type": "range", "id": "espace_haut", "label": "Espace en haut", "min": 0, "max": 160, "step": 8, "unit": "px", "default": 88},
+    {"type": "range", "id": "espace_bas", "label": "Espace en bas", "min": 0, "max": 160, "step": 8, "unit": "px", "default": 88}
+  ],
+  "blocks": [
+    {"type": "onglet", "name": "Onglet", "settings": [
+      {"type": "text", "id": "titre", "label": "Titre", "default": "Meilleures ventes"},
+      {"type": "collection", "id": "collection", "label": "Collection", "info": "Pour les meilleures ventes, créez une collection triée par « Meilleures ventes »."}
+    ]}
+  ],
+  "presets": [{"name": "Sélection de produits", "blocks": [{"type": "onglet"}]}]
+}
+{% endschema %}

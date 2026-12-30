@@ -1,0 +1,10 @@
+{%- comment -%} Paramètres : valeur, regle (quantity_rule), nom, cle, etiquette, form_id {%- endcomment -%}
+<div class="quantite" data-quantite>
+  <button type="button" data-pas="-1" aria-label="{{ 'accessibilite.diminuer' | t }}">{% render 'icone', nom: 'moins' %}</button>
+  <input type="number" name="{{ nom }}" value="{{ valeur }}" min="{{ minimum | default: regle.min | default: 1 }}" step="{{ regle.increment | default: 1 }}"
+    {%- if regle.max %} max="{{ regle.max }}"{% endif -%}
+    {%- if cle %} data-ligne="{{ cle }}"{% endif -%}
+    {%- if form_id %} form="{{ form_id }}"{% endif %}
+    inputmode="numeric" aria-label="{{ etiquette | default: 'Quantité' | escape }}">
+  <button type="button" data-pas="1" aria-label="{{ 'accessibilite.augmenter' | t }}">{% render 'icone', nom: 'plus' %}</button>
+</div>

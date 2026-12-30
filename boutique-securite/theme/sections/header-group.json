@@ -1,0 +1,17 @@
+{
+  "type": "header",
+  "name": "En-tête",
+  "sections": {
+    "annonce": {
+      "type": "barre-annonce",
+      "blocks": {
+        "a1": {"type": "message", "settings": {"texte": "Commande d’équipe ? Demandez un devis adapté à vos effectifs", "lien": "/pages/devis"}},
+        "a2": {"type": "message", "settings": {"texte": "Marquage « SÉCURITÉ PRIVÉE », numéro individuel et logo sur vos tenues", "lien": "/pages/personnalisation"}}
+      },
+      "block_order": ["a1", "a2"],
+      "settings": {}
+    },
+    "header": {"type": "header", "settings": {"menu": "main-menu"}}
+  },
+  "order": ["annonce", "header"]
+}

@@ -1,0 +1,63 @@
+<section {% render 'attributs-section', s: section.settings, classe: 'devis' %} data-section-type="devis" id="devis">
+  <div class="conteneur devis__grille">
+    {%- form 'contact', id: 'formulaire-devis', class: 'formulaire', data-prerempli: '' -%}
+      {% render 'form-etat', form: form, message_ok: 'devis.merci' %}
+      <input type="hidden" name="contact[Origine]" value="Demande de devis">
+
+      <h2 class="h3 champ--large">{{ 'devis.structure' | t }}</h2>
+      <div class="champ"><label for="d-societe">{{ 'contact.societe' | t }} *</label><input id="d-societe" type="text" name="contact[Société]" autocomplete="organization" required data-param="societe"></div>
+      <div class="champ"><label for="d-siret">{{ 'devis.siret' | t }}</label><input id="d-siret" type="text" inputmode="numeric" name="contact[SIRET]" pattern="[0-9 ]{14,18}"></div>
+      <div class="champ"><label for="d-nom">{{ 'contact.nom' | t }} *</label><input id="d-nom" type="text" name="contact[name]" autocomplete="name" required value="{{ form.name | default: customer.name | escape }}"></div>
+      <div class="champ"><label for="d-effectif">{{ 'devis.effectif' | t }}</label>
+        <select id="d-effectif" name="contact[Effectif à équiper]"><option value="">{{ 'devis.choisir' | t }}</option><option>1 – 5</option><option>6 – 20</option><option>21 – 50</option><option>51 – 200</option><option>200 +</option></select></div>
+      <div class="champ"><label for="d-email">{{ 'contact.email' | t }} *</label><input id="d-email" type="email" name="contact[email]" autocomplete="email" required value="{{ form.email | default: customer.email | escape }}"></div>
+      <div class="champ"><label for="d-tel">{{ 'contact.telephone' | t }}</label><input id="d-tel" type="tel" name="contact[phone]" autocomplete="tel" value="{{ form.phone | escape }}"></div>
+
+      <fieldset class="champ--large cases">
+        <legend class="h3">{{ 'devis.besoins' | t }}</legend>
+        {%- for block in section.blocks -%}
+          <div {{ block.shopify_attributes }}><input type="checkbox" id="d-b{{ forloop.index }}" name="contact[Besoin – {{ block.settings.nom | escape }}]" value="Oui"><label for="d-b{{ forloop.index }}">{{ block.settings.nom | escape }}</label></div>
+        {%- endfor -%}
+      </fieldset>
+
+      <div class="champ champ--large"><label for="d-detail">{{ 'devis.detail' | t }} *</label>
+        <textarea id="d-detail" name="contact[body]" rows="7" required data-message aria-describedby="d-detail-aide">{{ form.body | escape }}</textarea>
+        <p class="champ__aide" id="d-detail-aide">{{ 'devis.detail_aide' | t }}</p></div>
+
+      <fieldset class="champ--large cases">
+        <legend class="h3">{{ 'devis.marquage' | t }}</legend>
+        <div><input type="checkbox" id="d-m1" name="contact[Marquage – Logo brodé]" value="Oui"><label for="d-m1">{{ 'devis.logo_brode' | t }}</label></div>
+        <div><input type="checkbox" id="d-m2" name="contact[Marquage – Mention SÉCURITÉ PRIVÉE]" value="Oui" data-param-case="personnalisation"><label for="d-m2">{{ 'devis.mention' | t }}</label></div>
+        <div><input type="checkbox" id="d-m3" name="contact[Marquage – Numéro individuel]" value="Oui" data-param-case="personnalisation"><label for="d-m3">{{ 'devis.numero' | t }}</label></div>
+      </fieldset>
+      <p class="champ__aide champ--large">{{ 'devis.logo_aide' | t }}</p>
+
+      <div class="champ"><label for="d-date">{{ 'devis.date' | t }}</label><input id="d-date" type="date" name="contact[Date souhaitée]"></div>
+      <div class="champ"><label for="d-cp">{{ 'devis.code_postal' | t }}</label><input id="d-cp" type="text" name="contact[Code postal de livraison]" autocomplete="postal-code"></div>
+      <p class="champ__aide champ--large">{{ 'contact.rgpd' | t }}{%- if pages['confidentialite'].url != blank %} <a href="{{ pages['confidentialite'].url }}">{{ pages['confidentialite'].title }}</a>{%- endif -%}</p>
+      <button class="bouton bouton--accent bouton--large" type="submit">{{ 'devis.envoyer' | t }}</button>
+    {%- endform -%}
+    <aside class="devis__aide">
+      <h2 class="h3">{{ section.settings.aide_titre | escape }}</h2>
+      <div class="riche">{{ section.settings.aide_texte }}</div>
+      {%- if settings.ent_telephone != blank -%}<a class="bouton bouton--contour" href="tel:{{ settings.ent_telephone | remove: ' ' }}">{{ settings.ent_telephone | escape }}</a>{%- endif -%}
+    </aside>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Demande de devis",
+  "limit": 1,
+  "max_blocks": 12,
+  "settings": [
+    {"type": "text", "id": "aide_titre", "label": "Encart : titre", "default": "Pour un devis juste du premier coup"},
+    {"type": "richtext", "id": "aide_texte", "label": "Encart : texte", "default": "<ul><li>La répartition par taille, même approximative.</li><li>Le marquage voulu et son emplacement.</li><li>La date à laquelle les agents doivent être équipés.</li></ul>"},
+    {"type": "header", "content": "Mise en page"},
+    {"type": "select", "id": "fond", "label": "Fond", "default": "blanc", "options": [{"value": "blanc", "label": "Blanc"}, {"value": "gris", "label": "Gris clair"}, {"value": "marine", "label": "Bleu marine"}, {"value": "anthracite", "label": "Anthracite"}, {"value": "noir", "label": "Noir"}]},
+    {"type": "range", "id": "espace_haut", "label": "Espace en haut", "min": 0, "max": 160, "step": 8, "unit": "px", "default": 88},
+    {"type": "range", "id": "espace_bas", "label": "Espace en bas", "min": 0, "max": 160, "step": 8, "unit": "px", "default": 88}
+  ],
+  "blocks": [{"type": "besoin", "name": "Besoin", "settings": [{"type": "text", "id": "nom", "label": "Nom", "default": "Polos"}]}],
+  "presets": [{"name": "Demande de devis"}]
+}
+{% endschema %}

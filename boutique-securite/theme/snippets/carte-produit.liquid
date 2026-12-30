@@ -1,0 +1,67 @@
+{%- comment -%} Carte produit. Paramètres : produit, sizes, niveau (2 ou 3), prioritaire {%- endcomment -%}
+{%- liquid
+  assign n = niveau | default: 3
+  assign restreint = produit.metafields.securite.vente_restreinte.value | default: false
+  assign url = produit.url
+  assign age = 'now' | date: '%s' | minus: 0
+  assign publie = produit.published_at | default: produit.created_at | date: '%s' | plus: 0
+  assign limite = settings.jours_nouveaute | times: 86400
+  assign jeunesse = age | minus: publie
+  assign v = produit.selected_or_first_available_variant
+  assign image_carte = produit.featured_media
+  assign tailles = sizes | default: '(min-width: 1100px) 24vw, (min-width: 700px) 33vw, 50vw'
+  assign chargement = 'lazy'
+  if prioritaire
+    assign chargement = 'eager'
+  endif
+-%}
+<article class="carte" data-anim-item>
+  <div class="carte__photo">
+    {%- if image_carte -%}
+      {{ image_carte | image_url: width: 900 | image_tag: loading: chargement, class: 'carte__img', sizes: tailles, widths: '240, 360, 480, 640, 900', alt: image_carte.alt | default: produit.title }}
+      {%- if settings.carte_deuxieme_image and produit.media[1] and produit.media[1].preview_image -%}
+        {{ produit.media[1].preview_image | image_url: width: 900 | image_tag: loading: 'lazy', class: 'carte__img carte__img--2', sizes: tailles, widths: '240, 360, 480, 640, 900', alt: '' }}
+      {%- endif -%}
+    {%- else -%}
+      {{ 'product-1' | placeholder_svg_tag: 'visuel-vide' }}
+    {%- endif -%}
+    <div class="carte__badges">
+      {%- if restreint -%}
+        <span class="badge badge--restreint">{{ 'produit.badge_restreint' | t }}</span>
+      {%- elsif produit.available == false -%}
+        <span class="badge">{{ 'produit.epuise' | t }}</span>
+      {%- elsif produit.compare_at_price > produit.price -%}
+        <span class="badge badge--promo">{{ 'produit.badge_promo' | t }}</span>
+      {%- elsif settings.jours_nouveaute > 0 and jeunesse < limite -%}
+        <span class="badge badge--accent">{{ 'produit.badge_nouveau' | t }}</span>
+      {%- endif -%}
+    </div>
+  </div>
+  <div class="carte__infos">
+    <h{{ n }} class="carte__titre"><a href="{{ url }}">{{ produit.title | escape }}</a></h{{ n }}>
+    {%- if produit.metafields.reviews.rating.value != blank -%}
+      {% render 'note-avis', note: produit.metafields.reviews.rating.value, total: produit.metafields.reviews.rating_count %}
+    {%- endif -%}
+    {%- unless restreint -%}{% render 'prix', produit: produit %}{%- endunless -%}
+    {%- assign coloris = produit.options_with_values | where: 'name', 'Couleur' | first -%}
+    {%- if coloris and coloris.values.size > 1 -%}
+      <p class="carte__meta">{{ 'produit.coloris' | t: count: coloris.values.size }}</p>
+    {%- elsif produit.metafields.securite.personnalisable.value -%}
+      <p class="carte__meta">{{ 'produit.personnalisable' | t }}</p>
+    {%- endif -%}
+  </div>
+  {%- if settings.carte_achat_rapide and produit.available and restreint == false -%}
+    {%- if produit.has_only_default_variant -%}
+      {%- form 'product', produit, class: 'carte__achat', data-ajout-panier: '' -%}
+        <input type="hidden" name="id" value="{{ v.id }}">
+        <button type="submit" class="carte__bouton" aria-label="{{ 'produit.ajouter_nom' | t: nom: produit.title | escape }}">
+          {% render 'icone', nom: 'plus' %}<span data-libelle>{{ 'produit.ajouter_court' | t }}</span>
+        </button>
+      {%- endform -%}
+    {%- else -%}
+      <div class="carte__achat">
+        <a class="carte__bouton" href="{{ url }}" tabindex="-1" aria-hidden="true">{{ 'produit.choisir' | t }} {% render 'icone', nom: 'fleche' %}</a>
+      </div>
+    {%- endif -%}
+  {%- endif -%}
+</article>

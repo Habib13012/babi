@@ -1,0 +1,60 @@
+{%- liquid
+  assign produit = section.settings.produit
+  if produit == blank
+    assign produit = collections.all.products.first
+  endif
+-%}
+{%- if produit != blank or request.design_mode -%}
+  <section {% render 'attributs-section', s: section.settings, classe: 'phare' %} data-section-type="phare">
+    <div class="conteneur phare__grille">
+      <div class="phare__photo">
+        <div class="phare__collant" data-anim="image">
+          {%- if produit.featured_media -%}
+            {{ produit.featured_media | image_url: width: 1400 | image_tag: loading: 'lazy', sizes: '(min-width: 900px) 50vw, 100vw', widths: '480, 720, 1000, 1400', alt: produit.featured_media.alt | default: produit.title }}
+          {%- else -%}
+            {{ 'product-2' | placeholder_svg_tag: 'visuel-vide' }}
+          {%- endif -%}
+        </div>
+      </div>
+      <div class="phare__texte">
+        <h2 data-anim="titre">{{ section.settings.titre | default: produit.title | default: 'Produit phare' | escape }}</h2>
+        {%- if section.settings.titre != blank and produit != blank -%}<p class="phare__nom">{{ produit.title | escape }}</p>{%- endif -%}
+        {%- if produit != blank -%}
+          {%- unless produit.metafields.securite.vente_restreinte.value -%}{% render 'prix', produit: produit, taille: 'grand' %}{%- endunless -%}
+          <p class="phare__resume">{{ produit.description | strip_html | truncatewords: 40 }}</p>
+        {%- endif -%}
+        <ul class="points" data-anim="serie">
+          {%- for block in section.blocks -%}
+            <li data-anim-item {{ block.shopify_attributes }}>
+              {% render 'icone', nom: block.settings.icone %}
+              <div><h3>{{ block.settings.titre | escape }}</h3>{%- if block.settings.texte != blank -%}<p>{{ block.settings.texte | escape }}</p>{%- endif -%}</div>
+            </li>
+          {%- endfor -%}
+        </ul>
+        {%- if produit != blank -%}<a class="bouton bouton--plein bouton--large" href="{{ produit.url }}">{{ 'produit.voir' | t }}</a>{%- endif -%}
+      </div>
+    </div>
+  </section>
+{%- endif -%}
+{% schema %}
+{
+  "name": "Produit phare",
+  "max_blocks": 5,
+  "settings": [
+    {"type": "product", "id": "produit", "label": "Produit", "info": "Vide : premier produit de la boutique."},
+    {"type": "text", "id": "titre", "label": "Titre", "info": "Vide : nom du produit."},
+    {"type": "header", "content": "Mise en page"},
+    {"type": "select", "id": "fond", "label": "Fond", "default": "blanc", "options": [{"value": "blanc", "label": "Blanc"}, {"value": "gris", "label": "Gris clair"}, {"value": "marine", "label": "Bleu marine"}, {"value": "anthracite", "label": "Anthracite"}, {"value": "noir", "label": "Noir"}]},
+    {"type": "range", "id": "espace_haut", "label": "Espace en haut", "min": 0, "max": 160, "step": 8, "unit": "px", "default": 88},
+    {"type": "range", "id": "espace_bas", "label": "Espace en bas", "min": 0, "max": 160, "step": 8, "unit": "px", "default": 88}
+  ],
+  "blocks": [
+    {"type": "point", "name": "Point fort", "settings": [
+      {"type": "select", "id": "icone", "label": "Icône", "default": "bouclier", "options": [{"value": "bouclier", "label": "Bouclier"}, {"value": "camion", "label": "Camion"}, {"value": "retour", "label": "Retour"}, {"value": "cadenas", "label": "Cadenas"}, {"value": "broderie", "label": "Broderie"}, {"value": "devis", "label": "Devis"}, {"value": "contact", "label": "Contact"}, {"value": "regle", "label": "Mesure"}, {"value": "check", "label": "Validation"}, {"value": "alerte", "label": "Attention"}]},
+      {"type": "text", "id": "titre", "label": "Titre", "default": "Point fort du produit"},
+      {"type": "textarea", "id": "texte", "label": "Texte"}
+    ]}
+  ],
+  "presets": [{"name": "Produit phare"}]
+}
+{% endschema %}

@@ -1,0 +1,138 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "settings": {
+        "titre": "Conditions générales de vente"
+      }
+    },
+    "texte": {
+      "type": "page-legale",
+      "blocks": {
+        "b1": {
+          "type": "texte",
+          "settings": {
+            "titre": "Objet et champ d’application",
+            "texte": "<p>Les présentes conditions s’appliquent aux ventes conclues sur ce site avec des consommateurs et des professionnels. Les clauses propres aux professionnels sont signalées comme telles.</p>"
+          }
+        },
+        "b2": {
+          "type": "identite",
+          "settings": {
+            "titre": "Vendeur"
+          }
+        },
+        "b3": {
+          "type": "texte",
+          "settings": {
+            "titre": "Produits et restrictions de vente",
+            "texte": "<p>Les caractéristiques essentielles de chaque produit figurent sur sa fiche. Les photographies sont les plus fidèles possible mais ne peuvent garantir une similitude parfaite des teintes.</p><p>Certains articles peuvent être réservés aux majeurs, à des titulaires d’une autorisation ou d’un certificat. Le vendeur peut demander un justificatif et refuser la vente en son absence. L’acheteur reste responsable du respect des règles applicables à l’usage et au port des équipements.</p>"
+          }
+        },
+        "b4": {
+          "type": "texte",
+          "settings": {
+            "titre": "Prix",
+            "texte": "<p>Les prix sont indiqués en euros, toutes taxes comprises, hors frais de livraison. Ces frais sont affichés avant la validation de la commande. Les prix professionnels peuvent être affichés hors taxes.</p>"
+          }
+        },
+        "b5": {
+          "type": "texte",
+          "settings": {
+            "titre": "Commande",
+            "texte": "<p>La commande est ferme après vérification du panier, acceptation des présentes conditions et paiement. Un e-mail de confirmation est envoyé.</p>"
+          }
+        },
+        "b6": {
+          "type": "texte",
+          "settings": {
+            "titre": "Paiement",
+            "texte": "<p>Le paiement est exigible à la commande, par les moyens proposés sur le site. [À compléter : conditions de paiement des professionnels, pénalités de retard et indemnité forfaitaire de 40 €]</p>"
+          }
+        },
+        "b7": {
+          "type": "texte",
+          "settings": {
+            "titre": "Livraison",
+            "texte": "<p>Les zones, tarifs et délais figurent sur la page Livraison. À défaut de date indiquée, la livraison intervient au plus tard 30 jours après la commande. En cas de retard, le consommateur peut mettre le vendeur en demeure de livrer dans un délai supplémentaire raisonnable, puis résoudre le contrat.</p>"
+          }
+        },
+        "b8": {
+          "type": "retractation",
+          "settings": {
+            "titre": "Droit de rétractation du consommateur",
+            "texte": "<p>Le consommateur dispose de 14 jours après la réception du bien pour se rétracter, sans motif. Il peut le faire en ligne, ou par toute déclaration dénuée d’ambiguïté.</p><p>Il renvoie le bien dans les 14 jours suivant sa décision. Le vendeur rembourse les sommes versées, frais de livraison standard compris, au plus tard 14 jours après avoir été informé de la rétractation. Il peut différer ce remboursement jusqu’à la récupération du bien ou la preuve de son expédition.</p><p>Ce droit ne s’applique pas aux biens confectionnés selon les spécifications du consommateur ou nettement personnalisés, comme une tenue brodée à son nom.</p>"
+          }
+        },
+        "b9": {
+          "type": "texte",
+          "settings": {
+            "titre": "Garanties légales",
+            "texte": "<p>Le vendeur répond des défauts de conformité dans les conditions des articles L. 217-3 et suivants du code de la consommation, et des vices cachés dans celles des articles 1641 et suivants du code civil. Le détail figure sur la page Garanties.</p>"
+          }
+        },
+        "b10": {
+          "type": "texte",
+          "settings": {
+            "titre": "Personnalisation",
+            "texte": "<p>La production commence après validation écrite du bon à tirer. Le client garantit détenir les droits sur les logos et textes transmis, et que le marquage ne crée aucune confusion avec un service public.</p>"
+          }
+        },
+        "b11": {
+          "type": "texte",
+          "settings": {
+            "titre": "Réserve de propriété",
+            "texte": "<p>Les produits restent la propriété du vendeur jusqu’au paiement complet du prix.</p>"
+          }
+        },
+        "b12": {
+          "type": "texte",
+          "settings": {
+            "titre": "Données personnelles",
+            "texte": "<p>Le traitement des données est décrit dans la politique de confidentialité.</p>"
+          }
+        },
+        "b13": {
+          "type": "mediateur",
+          "settings": {
+            "titre": "Réclamations et médiation",
+            "texte": "<p>Adressez d’abord votre réclamation au service client. À défaut de réponse satisfaisante, le consommateur peut saisir gratuitement :</p>"
+          }
+        },
+        "b14": {
+          "type": "texte",
+          "settings": {
+            "titre": "Droit applicable",
+            "texte": "<p>Les présentes conditions sont soumises au droit français. Le consommateur conserve la protection des règles impératives de son pays de résidence. [À compléter : tribunal compétent pour les litiges entre professionnels]</p>"
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5",
+        "b6",
+        "b7",
+        "b8",
+        "b9",
+        "b10",
+        "b11",
+        "b12",
+        "b13",
+        "b14"
+      ],
+      "settings": {
+        "fond": "blanc",
+        "espace_haut": 56,
+        "espace_bas": 96,
+        "date": "[À compléter : date de mise à jour]"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "texte"
+  ]
+}

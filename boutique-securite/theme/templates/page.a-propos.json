@@ -1,0 +1,88 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "settings": {
+        "fond": "noir",
+        "titre": "Équiper ceux qui veillent",
+        "intro": "<p>Nous fournissons des tenues et des équipements aux agents et aux sociétés de sécurité privée.</p>"
+      }
+    },
+    "histoire": {
+      "type": "manifeste",
+      "settings": {
+        "fond": "blanc",
+        "espace_haut": 96,
+        "espace_bas": 56,
+        "titre": "Pourquoi cette boutique",
+        "texte": "[À compléter : votre histoire en trois ou quatre phrases. Qui êtes-vous, depuis quand, quel lien avec le métier de la sécurité, comment choisissez-vous vos produits.]"
+      }
+    },
+    "choix": {
+      "type": "texte-image",
+      "blocks": {
+        "b1": {
+          "type": "point",
+          "settings": {
+            "icone": "regle",
+            "titre": "Des échantillons contrôlés",
+            "texte": "[À confirmer : décrivez votre contrôle réel des tailles, coutures et matières.]"
+          }
+        },
+        "b2": {
+          "type": "point",
+          "settings": {
+            "icone": "check",
+            "titre": "Des documents demandés au fabricant",
+            "texte": "[À confirmer : fiches techniques, déclarations de conformité, rapports d’essai.]"
+          }
+        },
+        "b3": {
+          "type": "point",
+          "settings": {
+            "icone": "bouclier",
+            "titre": "Une vérification réglementaire",
+            "texte": "Un article soumis à conditions en France n’est pas mis en vente libre."
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3"
+      ],
+      "settings": {
+        "fond": "blanc",
+        "espace_haut": 56,
+        "espace_bas": 96,
+        "secours": "radio",
+        "alt": "Agent de sécurité en communication radio",
+        "titre": "Comment nous choisissons nos produits",
+        "texte": "<p>Chaque référence suit le même parcours avant d’entrer au catalogue.</p>"
+      }
+    },
+    "qualite": {
+      "type": "animation-lottie",
+      "settings": {
+        "fond": "marine",
+        "espace_haut": 72,
+        "espace_bas": 72
+      }
+    },
+    "newsletter": {
+      "type": "newsletter",
+      "settings": {
+        "fond": "gris",
+        "espace_haut": 72,
+        "espace_bas": 72
+      }
+    }
+  },
+  "order": [
+    "main",
+    "histoire",
+    "choix",
+    "qualite",
+    "newsletter"
+  ]
+}

@@ -1,0 +1,198 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "settings": {
+        "fond": "noir",
+        "titre": "Équipements pour sociétés de sécurité privée",
+        "intro": "<p>Tenues, chaussures et accessoires pour vos agents, marqués à votre nom et chiffrés sur vos volumes.</p>"
+      }
+    },
+    "offre": {
+      "type": "texte-image",
+      "blocks": {
+        "b1": {
+          "type": "point",
+          "settings": {
+            "icone": "devis",
+            "titre": "Tarifs par quantité",
+            "texte": "Les paliers s’affichent sur chaque fiche produit une fois connecté."
+          }
+        },
+        "b2": {
+          "type": "point",
+          "settings": {
+            "icone": "contact",
+            "titre": "Un contact direct",
+            "texte": "Une même personne suit le devis, le marquage et les réassorts."
+          }
+        },
+        "b3": {
+          "type": "point",
+          "settings": {
+            "icone": "camion",
+            "titre": "Livraison sur site",
+            "texte": "Siège, agence ou client final : plusieurs adresses par société."
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3"
+      ],
+      "settings": {
+        "fond": "blanc",
+        "espace_haut": 88,
+        "espace_bas": 88,
+        "secours": "surveillance",
+        "alt": "Agent dans un poste central de surveillance",
+        "titre": "Un compte professionnel, des prix à votre nom",
+        "texte": "<p>Après étude de votre demande, votre société accède à ses propres tarifs en se connectant à son compte.</p>",
+        "bouton": "Demander l’ouverture d’un compte",
+        "lien": "/pages/devis",
+        "style_bouton": "accent"
+      }
+    },
+    "personnalisation": {
+      "type": "configurateur-marquage",
+      "settings": {
+        "fond": "marine",
+        "espace_haut": 88,
+        "espace_bas": 88
+      }
+    },
+    "gros": {
+      "type": "commandes-gros",
+      "blocks": {
+        "b1": {
+          "type": "etape",
+          "settings": {
+            "titre": "Vous décrivez l’équipe",
+            "texte": "Effectif, tailles, postes et date de prise de service. Une estimation suffit pour commencer."
+          }
+        },
+        "b2": {
+          "type": "etape",
+          "settings": {
+            "titre": "Vous recevez un devis",
+            "texte": "Prix par article et par quantité, marquage et livraison compris dans le même document."
+          }
+        },
+        "b3": {
+          "type": "etape",
+          "settings": {
+            "titre": "Vous validez le marquage",
+            "texte": "Un bon à tirer montre le logo, la mention et leur emplacement avant toute production."
+          }
+        },
+        "b4": {
+          "type": "etape",
+          "settings": {
+            "titre": "La commande part",
+            "texte": "Production puis expédition, avec le délai indiqué sur votre devis."
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3",
+        "b4"
+      ],
+      "settings": {
+        "fond": "noir",
+        "espace_haut": 88,
+        "espace_bas": 88
+      }
+    },
+    "rayons": {
+      "type": "categories",
+      "blocks": {
+        "b1": {
+          "type": "categorie",
+          "settings": {
+            "titre": "Gardiennage",
+            "lien": "/collections/societes-gardiennage",
+            "secours": "gardiennage",
+            "detail": ""
+          }
+        },
+        "b2": {
+          "type": "categorie",
+          "settings": {
+            "titre": "Agents cynophiles",
+            "lien": "/collections/agents-cynophiles",
+            "secours": "cynophile",
+            "detail": ""
+          }
+        },
+        "b3": {
+          "type": "categorie",
+          "settings": {
+            "titre": "Packs professionnels",
+            "lien": "/collections/packs-professionnels",
+            "secours": "vestes",
+            "detail": ""
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3"
+      ],
+      "settings": {
+        "fond": "blanc",
+        "espace_haut": 88,
+        "espace_bas": 88,
+        "titre": "Par métier et par besoin"
+      }
+    },
+    "faq": {
+      "type": "faq",
+      "blocks": {
+        "b1": {
+          "type": "question",
+          "settings": {
+            "question": "Y a-t-il une quantité minimale ?",
+            "reponse": "<p>[À compléter : quantité minimale, avec et sans marquage]</p>"
+          }
+        },
+        "b2": {
+          "type": "question",
+          "settings": {
+            "question": "Peut-on payer sur facture ?",
+            "reponse": "<p>[À compléter : moyens et délais de paiement proposés aux professionnels]</p>"
+          }
+        },
+        "b3": {
+          "type": "question",
+          "settings": {
+            "question": "Peut-on commander un échantillon ?",
+            "reponse": "<p>Oui, chaque article peut être commandé à l’unité avant une commande groupée.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3"
+      ],
+      "settings": {
+        "fond": "gris",
+        "espace_haut": 88,
+        "espace_bas": 88,
+        "titre": "Commandes professionnelles"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "offre",
+    "personnalisation",
+    "gros",
+    "rayons",
+    "faq"
+  ]
+}

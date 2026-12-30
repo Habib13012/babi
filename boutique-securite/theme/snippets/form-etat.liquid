@@ -1,0 +1,9 @@
+{%- if form.posted_successfully? -%}
+  <p class="message message--ok champ--large" role="status" tabindex="-1" data-etat>{{ message_ok | default: 'contact.merci' | t }}</p>
+{%- endif -%}
+{%- if form.errors -%}
+  <div class="message message--erreur champ--large" role="alert" tabindex="-1" data-etat>
+    <p>{{ 'contact.erreur' | t }}</p>
+    <ul>{%- for champ in form.errors -%}<li>{% if champ != 'form' %}{{ form.errors.translated_fields[champ] | capitalize }} : {% endif %}{{ form.errors.messages[champ] }}</li>{%- endfor -%}</ul>
+  </div>
+{%- endif -%}

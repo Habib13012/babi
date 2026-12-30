@@ -1,0 +1,6 @@
+{%- comment -%} Affiche une information légale, ou un repère visible tant qu'elle manque. {%- endcomment -%}
+{%- if valeur != blank -%}
+  {{- valeur | escape | newline_to_br -}}
+{%- else -%}
+  <mark class="a-completer">[{{ 'general.a_completer' | t }} : {{ nom }}]</mark>
+{%- endif -%}

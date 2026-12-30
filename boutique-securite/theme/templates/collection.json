@@ -1,0 +1,37 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-collection",
+      "settings": {}
+    },
+    "devis": {
+      "type": "texte-image",
+      "settings": {
+        "fond": "marine",
+        "espace_haut": 72,
+        "espace_bas": 72,
+        "secours": "broderie",
+        "alt": "Machine à broder industrielle",
+        "inverser": true,
+        "titre": "Une équipe complète à habiller ?",
+        "texte": "<p>Regroupez vos besoins dans une seule demande : tailles, quantités et marquage.</p>",
+        "bouton": "Demander un devis",
+        "lien": "/pages/devis",
+        "style_bouton": "accent"
+      }
+    },
+    "rayons": {
+      "type": "collections-liees",
+      "settings": {
+        "fond": "blanc",
+        "espace_haut": 64,
+        "espace_bas": 64
+      }
+    }
+  },
+  "order": [
+    "main",
+    "devis",
+    "rayons"
+  ]
+}
