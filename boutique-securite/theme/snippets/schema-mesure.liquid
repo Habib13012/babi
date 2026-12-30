@@ -1,0 +1,23 @@
+{%- comment -%} Schéma des points de mesure. Paramètre : type (haut, bas, pied) {%- endcomment -%}
+{%- case type -%}
+  {%- when 'haut' -%}
+    <svg class="schema" viewBox="0 0 300 250" role="img" aria-label="{{ 'tailles.schema_haut' | t }}">
+      <path class="schema__forme" d="M112 24C97 28 82 33 70 40C58 46 52 56 48 68L24 142L60 154L78 112V228H222V112L240 154L276 142L252 68C248 56 242 46 230 40C218 33 203 28 188 24C180 42 168 50 150 50S120 42 112 24Z"/>
+      <path class="schema__couture" d="M112 24C126 31 174 31 188 24M78 112C79 92 76 70 70 52M222 112C221 92 224 70 230 52"/>
+      <path class="schema__cote" d="M82 122L218 122M82 113V131M218 113V131"/><path class="schema__cote" d="M196 38L196 226M187 38H205M187 226H205"/>
+      <text x="140" y="112" text-anchor="middle">{{ 'tailles.poitrine' | t }}</text><text x="186" y="196" text-anchor="end">{{ 'tailles.longueur' | t }}</text>
+    </svg>
+  {%- when 'bas' -%}
+    <svg class="schema" viewBox="0 0 300 250" role="img" aria-label="{{ 'tailles.schema_bas' | t }}">
+      <path class="schema__forme" d="M98 22H202L218 230H168L150 94L132 230H82Z"/>
+      <path class="schema__couture" d="M96 38H204M150 38V94M104 38C104 56 100 66 93 72M196 38C196 56 200 66 207 72"/>
+      <path class="schema__cote" d="M100 30L200 30M100 21V39M200 21V39"/><path class="schema__cote" d="M150 98L150 230M141 98H159M141 230H159"/>
+      <text x="212" y="35">{{ 'tailles.taille' | t }}</text><text x="226" y="168">{{ 'tailles.entrejambe' | t }}</text><path class="schema__renvoi" d="M222 163H158"/>
+    </svg>
+  {%- when 'pied' -%}
+    <svg class="schema" viewBox="0 0 300 150" role="img" aria-label="{{ 'tailles.schema_pied' | t }}">
+      <path class="schema__forme" d="M30 66C30 46 46 36 68 36C98 36 118 50 146 46C178 41 200 24 228 24C254 24 270 42 270 62C270 88 244 104 212 102C178 100 156 86 126 86C102 86 90 96 68 96C44 96 30 84 30 66Z"/>
+      <path class="schema__cote" d="M30 122L270 122M30 113V131M270 113V131"/>
+      <text x="150" y="144" text-anchor="middle">{{ 'tailles.pied' | t }}</text>
+    </svg>
+{%- endcase -%}

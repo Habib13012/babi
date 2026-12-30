@@ -1,9 +1,8 @@
 {%- if recommendations.performed and recommendations.products_count > 0 -%}
-  <div class="suggestions">
-    <p class="suggestions__titre">{{ 'panier.suggestions' | t }}</p>
-    <ul>
-      {%- for produit in recommendations.products -%}
-        {%- unless produit.metafields.securite.vente_restreinte.value -%}
+  {%- assign deja = cart.items | map: 'product_id' -%}
+  {%- capture suggestions -%}
+    {%- for produit in recommendations.products -%}
+      {%- unless produit.metafields.securite.vente_restreinte.value or deja contains produit.id -%}
           <li class="suggestion">
             {%- if produit.featured_media -%}{{ produit.featured_media | image_url: width: 160 | image_tag: loading: 'lazy', width: 64, alt: '' }}{%- endif -%}
             <div><a href="{{ produit.url }}">{{ produit.title | escape }}</a>{% render 'prix', produit: produit %}</div>
@@ -16,10 +15,15 @@
               <a class="bouton-icone bouton-icone--cadre" href="{{ produit.url }}" aria-label="{{ produit.title | escape }}">{% render 'icone', nom: 'fleche' %}</a>
             {%- endif -%}
           </li>
-        {%- endunless -%}
-      {%- endfor -%}
-    </ul>
-  </div>
+      {%- endunless -%}
+    {%- endfor -%}
+  {%- endcapture -%}
+  {%- if suggestions != blank -%}
+    <div class="suggestions">
+      <p class="suggestions__titre">{{ 'panier.suggestions' | t }}</p>
+      <ul>{{ suggestions }}</ul>
+    </div>
+  {%- endif -%}
 {%- endif -%}
 {% schema %}
 {"name": "Suggestions du panier", "settings": []}

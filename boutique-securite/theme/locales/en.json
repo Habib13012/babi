@@ -136,7 +136,8 @@
       "other": "View {{ count }} products"
     },
     "vide": "No matching products",
-    "vide_aide": "Remove a filter, or browse another collection."
+    "vide_aide": "Remove a filter, or browse another collection.",
+    "selections": "Selections"
   },
   "panier": {
     "titre": "Cart",
@@ -192,7 +193,8 @@
     "envoyer": "Send",
     "merci": "Thank you, your message has been sent. We will reply by email.",
     "erreur": "The form was not sent:",
-    "rgpd": "Your data is only used to handle your request."
+    "rgpd": "Your data is only used to handle your request.",
+    "utiles": "Already answered here"
   },
   "devis": {
     "structure": "Your organisation",
@@ -244,5 +246,15 @@
     "inactive": "This card can no longer be used.",
     "expire": "Valid until {{ date }}",
     "portefeuille": "Add to Apple Wallet"
+  },
+  "tailles": {
+    "poitrine": "Chest",
+    "longueur": "Length",
+    "taille": "Waist",
+    "entrejambe": "Inseam",
+    "pied": "Foot length",
+    "schema_haut": "Diagram: chest measured under the arms, length from collar to hem",
+    "schema_bas": "Diagram: waist measured at the belt, inseam measured to the hem",
+    "schema_pied": "Diagram: length measured from heel to toe"
   }
 }

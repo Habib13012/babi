@@ -1,6 +1,6 @@
 <section {% render 'attributs-section', s: section.settings, classe: 'duo' %} data-section-type="duo">
   <div class="conteneur duo__grille{% if section.settings.inverser %} duo__grille--inverse{% endif %}">
-    <div class="duo__photo" data-anim="image">
+    <div class="duo__photo duo__photo--{{ section.settings.format }}" data-anim="image">
       <div class="duo__cadre" data-parallaxe>
         {% render 'visuel', image: section.settings.image, secours: section.settings.secours, alt: section.settings.alt, sizes: '(min-width: 900px) 55vw, 100vw' %}
       </div>
@@ -37,6 +37,7 @@
       {"value": "gardiennage", "label": "Gardiennage"}, {"value": "radio", "label": "Radio"}, {"value": "surveillance", "label": "Surveillance"}, {"value": "broderie", "label": "Broderie"}, {"value": "cynophile", "label": "Cynophile"}, {"value": "chaussures", "label": "Chaussures"}
     ]},
     {"type": "text", "id": "alt", "label": "Texte alternatif du visuel provisoire"},
+    {"type": "select", "id": "format", "label": "Format de la photo", "default": "portrait", "options": [{"value": "portrait", "label": "Vertical"}, {"value": "paysage", "label": "Paysage"}]},
     {"type": "checkbox", "id": "inverser", "label": "Image à droite", "default": false},
     {"type": "text", "id": "titre", "label": "Titre", "default": "Titre de la section"},
     {"type": "richtext", "id": "texte", "label": "Texte", "default": "<p>Présentez ici votre offre.</p>"},

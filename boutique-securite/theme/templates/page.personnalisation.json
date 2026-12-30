@@ -5,7 +5,8 @@
       "settings": {
         "fond": "noir",
         "titre": "Personnalisation des tenues de sécurité",
-        "intro": "<p>Logo de votre société, mention obligatoire et numéro individuel : voyez le résultat avant de commander.</p>"
+        "intro": "<p>Logo de votre société, mention obligatoire et numéro individuel : voyez le résultat avant de commander.</p>",
+        "secours": "marquage-dos"
       }
     },
     "apercu": {
@@ -68,21 +69,21 @@
         "b1": {
           "type": "question",
           "settings": {
-            "question": "Que doit-on lire au dos ?",
-            "reponse": "<p>La mention « SÉCURITÉ PRIVÉE », sur une seule ligne, centrée, en capitales rétroréfléchissantes blanches sur fond noir.</p>"
+            "question": "Que doit-on lire au dos ?",
+            "reponse": "<p>La mention « SÉCURITÉ PRIVÉE », sur une seule ligne, centrée, en capitales rétroréfléchissantes blanches sur fond noir.</p>"
           }
         },
         "b2": {
           "type": "question",
           "settings": {
-            "question": "Que doit-on lire sur la poitrine ?",
+            "question": "Que doit-on lire sur la poitrine ?",
             "reponse": "<p>Le numéro d’identification individuel, soit les sept derniers chiffres du numéro de la carte professionnelle, et l’insigne de l’entreprise.</p>"
           }
         },
         "b3": {
           "type": "question",
           "settings": {
-            "question": "Une tenue peut-elle ressembler à celle de la police ?",
+            "question": "Une tenue peut-elle ressembler à celle de la police ?",
             "reponse": "<p>Non. Elle ne doit entraîner aucune confusion avec celle d’un agent d’un service public.</p>"
           }
         }

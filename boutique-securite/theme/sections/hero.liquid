@@ -5,7 +5,7 @@
       {% render 'visuel', image: section.settings.image, alt: section.settings.alt, sizes: '100vw', prioritaire: true, classe: 'hero__img' %}
     {%- else -%}
       <picture>
-        <source media="(max-width: 989px)" srcset="{{ 'visuel-hero-marquage-mobile.webp' | asset_url }}" width="900" height="900">
+        <source media="(max-width: 989px)" srcset="{{ 'visuel-marquage-dos.webp' | asset_url }}" width="900" height="900">
         <img src="{{ 'visuel-hero-marquage.webp' | asset_url }}" srcset="{{ 'visuel-hero-marquage-petit.webp' | asset_url }} 900w, {{ 'visuel-hero-marquage.webp' | asset_url }} 1800w" sizes="100vw" width="1800" height="1125" alt="{{ section.settings.alt | escape }}" class="hero__img" loading="eager" fetchpriority="high">
       </picture>
       <img src="{{ 'visuel-hero-eclat.webp' | asset_url }}" width="1800" height="1125" alt="" class="hero__img hero__eclat" loading="eager" fetchpriority="low" decoding="async">
@@ -33,7 +33,7 @@
   "name": "Hero",
   "settings": [
     {"type": "image_picker", "id": "image", "label": "Photographie", "info": "2400 × 1500 px conseillés. Sujet dans la moitié droite, zone sombre et calme à gauche."},
-    {"type": "text", "id": "alt", "label": "Texte alternatif du visuel provisoire", "default": "Agent de sécurité de dos, tee-shirt noir marqué « SÉCURITÉ PRIVÉE »"},
+    {"type": "text", "id": "alt", "label": "Texte alternatif du visuel provisoire", "default": "Agent de sécurité de dos, tee-shirt noir marqué « SÉCURITÉ PRIVÉE »"},
     {"type": "textarea", "id": "titre", "label": "Titre (H1)", "default": "Équipement et tenues pour agents de sécurité"},
     {"type": "richtext", "id": "texte", "label": "Texte", "default": "<p>Polos, pantalons, parkas, chaussures et accessoires pour la sécurité privée, à l’unité ou pour toute une équipe.</p>"},
     {"type": "text", "id": "bouton_1", "label": "Bouton principal", "default": "Voir la boutique"},

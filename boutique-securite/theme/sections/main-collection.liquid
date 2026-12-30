@@ -1,16 +1,24 @@
-<section class="section fond--{{ section.settings.fond }} collection-tete" style="--eh: 20px; --eb: 28px;">
+{%- capture secours -%}{%- render 'secours-rayon', handle: collection.handle -%}{%- endcapture -%}
+{%- liquid
+  assign secours = secours | strip
+  assign avec_photo = false
+  if section.settings.image
+    if collection.image or secours != blank
+      assign avec_photo = true
+    endif
+  endif
+-%}
+<section class="section fond--{{ section.settings.fond }} page-tete page-tete--rayon{% if avec_photo %} page-tete--photo{% endif %}" style="--eh: 20px; --eb: 36px;">
   <div class="conteneur">
     {% render 'fil-ariane' %}
-    <div class="collection-tete__grille{% if section.settings.image and collection.image %} collection-tete__grille--photo{% endif %}">
-      <div>
-        <h1>{{ collection.title | escape }}</h1>
-        {%- if collection.description != blank -%}<div class="riche">{{ collection.description }}</div>{%- endif -%}
-      </div>
-      {%- if section.settings.image and collection.image -%}
-        <div class="collection-tete__photo">{{ collection.image | image_url: width: 1400 | image_tag: loading: 'eager', sizes: '(min-width: 900px) 45vw, 100vw', widths: '480, 720, 1000, 1400', alt: collection.image.alt | default: collection.title }}</div>
-      {%- endif -%}
+    <div class="page-tete__texte">
+      <h1>{{ collection.title | escape }}</h1>
+      {%- if collection.description != blank -%}<div class="page-tete__intro riche">{{ collection.description }}</div>{%- endif -%}
     </div>
   </div>
+  {%- if avec_photo -%}
+    <div class="page-tete__photo">{% render 'visuel', image: collection.image, secours: secours, alt: '', sizes: '(min-width: 900px) 46vw, 100vw', prioritaire: true %}</div>
+  {%- endif -%}
 </section>
 {%- paginate collection.products by section.settings.par_page -%}
   <section class="section fond--blanc" style="--eh: 24px; --eb: 72px;">

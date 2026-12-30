@@ -9,7 +9,7 @@
           {%- for tag in blog.all_tags -%}<li>{% if current_tags contains tag %}<a href="{{ blog.url }}" aria-current="page">{{ tag | escape }}</a>{% else %}{{ tag | link_to_tag: tag }}{% endif %}</li>{%- endfor -%}
         </ul>
       {%- endif -%}
-      <div class="grille-articles">
+      <div class="grille-articles{% if paginate.current_page == 1 and blog.articles.first.image %} grille-articles--une{% endif %}">
         {%- for article in blog.articles -%}{% render 'carte-article', article: article, niveau: 'h2' %}{%- else -%}<p>{{ 'blog.vide' | t }}</p>{%- endfor -%}
       </div>
       {% render 'pagination', paginate: paginate %}

@@ -19,7 +19,7 @@
           "type": "texte",
           "settings": {
             "titre": "Hébergement",
-            "texte": "<p>Le site est hébergé par Shopify International Limited, 2nd Floor, 1-2 Victoria Buildings, Haddington Road, Dublin 4, D04 XN32, Irlande. [À vérifier : entité et adresse indiquées dans votre contrat Shopify.]</p>"
+            "texte": "<p>Le site est hébergé par Shopify International Limited, 2nd Floor, 1-2 Victoria Buildings, Haddington Road, Dublin 4, D04 XN32, Irlande. [À vérifier : entité et adresse indiquées dans votre contrat Shopify.]</p>"
           }
         },
         "b3": {
@@ -33,14 +33,14 @@
           "type": "texte",
           "settings": {
             "titre": "Crédits",
-            "texte": "<p>Photographies d’ambiance provisoires : Pexels. [À remplacer par vos propres photographies.]</p>"
+            "texte": "<p>Photographies d’ambiance provisoires : Pexels. [À remplacer par vos propres photographies.]</p>"
           }
         },
         "b5": {
           "type": "mediateur",
           "settings": {
             "titre": "Médiation de la consommation",
-            "texte": "<p>Un consommateur peut recourir gratuitement au médiateur suivant, après avoir adressé une réclamation écrite à notre service client :</p>"
+            "texte": "<p>Un consommateur peut recourir gratuitement au médiateur suivant, après avoir adressé une réclamation écrite à notre service client :</p>"
           }
         }
       },
@@ -55,7 +55,7 @@
         "fond": "blanc",
         "espace_haut": 56,
         "espace_bas": 96,
-        "date": "[À compléter : date de mise à jour]"
+        "date": "[À compléter : date de mise à jour]"
       }
     }
   },

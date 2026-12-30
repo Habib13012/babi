@@ -1,0 +1,14 @@
+{%- comment -%} Nom du visuel provisoire qui correspond à une collection, ou rien. Paramètre : handle {%- endcomment -%}
+{%- liquid
+  assign noms = 'vestes,polos,pantalons,chaussures,accessoires,surveillance,cynophile,gardiennage' | split: ','
+  assign trouve = ''
+  for n in noms
+    if handle contains n
+      assign trouve = n
+    endif
+  endfor
+  if trouve == '' and handle contains 'vetements'
+    assign trouve = 'radio'
+  endif
+  echo trouve
+-%}

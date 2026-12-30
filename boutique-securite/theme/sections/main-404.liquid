@@ -1,4 +1,4 @@
-<section class="section fond--noir erreur" style="--eh: 120px; --eb: 120px;">
+<section class="section fond--noir page-tete page-tete--photo erreur" style="--eh: 72px; --eb: 72px;">
   <div class="conteneur">
     <h1>{{ 'erreur.titre' | t }}</h1>
     <p>{{ 'erreur.texte' | t }}</p>
@@ -7,9 +7,17 @@
       <input id="recherche-404" type="search" name="q" placeholder="{{ 'recherche.exemple' | t }}">
       <button class="bouton bouton--accent" type="submit">{{ 'recherche.rechercher' | t }}</button>
     </form>
-    <a class="lien" href="{{ routes.collections_url }}">{{ 'general.toutes_collections' | t }}</a>
+  </div>
+  <div class="page-tete__photo">{% render 'visuel', image: section.settings.image, secours: 'hero-nuit', alt: '', sizes: '(min-width: 900px) 46vw, 100vw', prioritaire: true %}</div>
+</section>
+<section class="section fond--blanc rayons" style="--eh: 64px; --eb: 80px;">
+  <div class="conteneur">
+    <h2>{{ 'general.toutes_collections' | t }}</h2>
+    <ul class="rayons__liste">
+      {%- for c in collections limit: 9 -%}{%- unless c.handle == 'frontpage' -%}<li><a href="{{ c.url }}">{{ c.title | escape }}{% render 'icone', nom: 'fleche' %}</a></li>{%- endunless -%}{%- endfor -%}
+    </ul>
   </div>
 </section>
 {% schema %}
-{"name": "Page introuvable", "settings": []}
+{"name": "Page introuvable", "settings": [{"type": "image_picker", "id": "image", "label": "Photographie"}]}
 {% endschema %}

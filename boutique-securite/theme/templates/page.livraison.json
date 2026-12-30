@@ -13,21 +13,21 @@
           "type": "texte",
           "settings": {
             "titre": "Zones, tarifs et délais",
-            "texte": "<ul><li>France métropolitaine : [À compléter : transporteur, tarif, délai]</li><li>Corse et outre-mer : [À compléter : conditions]</li><li>Europe : [À compléter : pays, tarifs, délais]</li></ul>"
+            "texte": "<ul><li>France métropolitaine : [À compléter : transporteur, tarif, délai]</li><li>Corse et outre-mer : [À compléter : conditions]</li><li>Europe : [À compléter : pays, tarifs, délais]</li></ul>"
           }
         },
         "b2": {
           "type": "texte",
           "settings": {
             "titre": "Préparation",
-            "texte": "<p>Délai de préparation : [À compléter : nombre de jours ouvrés]. Les articles marqués à votre nom demandent un délai supplémentaire, indiqué sur le devis.</p>"
+            "texte": "<p>Délai de préparation : [À compléter : nombre de jours ouvrés]. Les articles marqués à votre nom demandent un délai supplémentaire, indiqué sur le devis.</p>"
           }
         },
         "b3": {
           "type": "texte",
           "settings": {
             "titre": "Articles sur commande",
-            "texte": "<p>Un article importé sur commande est signalé sur sa fiche, avec son délai. [À compléter : délai habituel]</p>"
+            "texte": "<p>Un article importé sur commande est signalé sur sa fiche, avec son délai. [À compléter : délai habituel]</p>"
           }
         },
         "b4": {
@@ -56,7 +56,7 @@
         "fond": "blanc",
         "espace_haut": 56,
         "espace_bas": 96,
-        "date": "[À compléter : date de mise à jour]"
+        "date": "[À compléter : date de mise à jour]"
       }
     }
   },

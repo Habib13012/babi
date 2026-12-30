@@ -4,7 +4,7 @@
       "type": "main-page",
       "settings": {
         "titre": "Renoncer à un achat",
-        "intro": "<p>Vous avez commandé en tant que particulier il y a moins de 14 jours, à compter de la réception ? Déclarez votre rétractation ici, sans vous justifier.</p>"
+        "intro": "<p>Vous avez commandé en tant que particulier il y a moins de 14 jours, à compter de la réception ? Déclarez votre rétractation ici, sans vous justifier.</p>"
       }
     },
     "formulaire": {

@@ -27,7 +27,7 @@
           "type": "texte",
           "settings": {
             "titre": "Garantie commerciale",
-            "texte": "<p>[À compléter : garantie commerciale éventuelle : durée, étendue, territoire. Supprimez ce paragraphe si vous n’en proposez pas]</p>"
+            "texte": "<p>[À compléter : garantie commerciale éventuelle : durée, étendue, territoire. Supprimez ce paragraphe si vous n’en proposez pas]</p>"
           }
         },
         "b4": {
@@ -47,7 +47,7 @@
         "fond": "blanc",
         "espace_haut": 56,
         "espace_bas": 96,
-        "date": "[À compléter : date de mise à jour]"
+        "date": "[À compléter : date de mise à jour]"
       }
     }
   },

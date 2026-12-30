@@ -32,7 +32,7 @@
     "produit_exemple": "Emplacement produit",
     "produit_exemple_aide": "Ajoutez vos produits dans Shopify",
     "a_completer": "À compléter",
-    "avis_vide": "Avis clients : section masquée sur la boutique tant qu’aucun avis réel n’est ajouté.",
+    "avis_vide": "Avis clients : section masquée sur la boutique tant qu’aucun avis réel n’est ajouté.",
     "modele_juridique": "Modèle à compléter et à faire valider par un professionnel du droit avant publication.",
     "acces_mdp": "Accès avec mot de passe",
     "mot_de_passe": "Mot de passe",
@@ -47,10 +47,10 @@
     "collections": "Rayons",
     "conseils": "Conseils et pages",
     "produits": "Produits",
-    "tous_resultats": "Voir tous les résultats pour « {{ terme }} »",
-    "aucun": "Aucun résultat pour « {{ terme }} »",
-    "aucun_aide": "Vérifiez l’orthographe ou essayez un mot plus général, comme « veste » ou « lampe ».",
-    "resultats_pour": "Résultats pour « {{ terme }} »"
+    "tous_resultats": "Voir tous les résultats pour « {{ terme }} »",
+    "aucun": "Aucun résultat pour « {{ terme }} »",
+    "aucun_aide": "Vérifiez l’orthographe ou essayez un mot plus général, comme « veste » ou « lampe ».",
+    "resultats_pour": "Résultats pour « {{ terme }} »"
   },
   "produit": {
     "prix_promo": "Prix promotionnel",
@@ -79,7 +79,7 @@
     "photos": "Photos du produit",
     "agrandir": "Agrandir la photo",
     "voir_photo": "Voir la photo {{ numero }}",
-    "note_sur": "Note : {{ note }} sur {{ max }}",
+    "note_sur": "Note : {{ note }} sur {{ max }}",
     "reference": "Réf.",
     "en_stock": "En stock",
     "sur_commande": "Disponible sur commande",
@@ -92,7 +92,7 @@
     "quantite": "Quantité",
     "prix_unite": "Prix unitaire",
     "paliers": "Tarif par quantité",
-    "devis_quantite": "Besoin de plusieurs tenues ? Demander un devis",
+    "devis_quantite": "Besoin de plusieurs tenues ? Demander un devis",
     "restreint_prix": "Vente après vérification",
     "restreint_titre": "Cet article n’est pas en vente libre sur ce site",
     "restreint_contact": "Nous contacter",
@@ -113,8 +113,8 @@
     "normes": "Normes et certifications",
     "poids": "Poids",
     "matiere_entretien": "Matière et entretien",
-    "composition": "Composition :",
-    "entretien": "Entretien :",
+    "composition": "Composition :",
+    "entretien": "Entretien :",
     "securite_produit": "Sécurité et fabricant",
     "fabricant": "Fabricant",
     "responsable": "Personne responsable dans l’UE",
@@ -140,7 +140,8 @@
       "other": "Voir {{ count }} produits"
     },
     "vide": "Aucun produit ne correspond",
-    "vide_aide": "Retirez un filtre, ou parcourez un autre rayon."
+    "vide_aide": "Retirez un filtre, ou parcourez un autre rayon.",
+    "selections": "Sélections"
   },
   "panier": {
     "titre": "Panier",
@@ -195,8 +196,9 @@
     "message": "Message",
     "envoyer": "Envoyer",
     "merci": "Merci, votre message est envoyé. Nous vous répondons par e-mail.",
-    "erreur": "Le formulaire n’a pas été envoyé :",
-    "rgpd": "Vos données servent uniquement à traiter votre demande."
+    "erreur": "Le formulaire n’a pas été envoyé :",
+    "rgpd": "Vos données servent uniquement à traiter votre demande.",
+    "utiles": "Déjà expliqué ici"
   },
   "devis": {
     "structure": "Votre structure",
@@ -205,7 +207,7 @@
     "choisir": "Choisir",
     "besoins": "Vos besoins",
     "detail": "Articles, tailles et quantités",
-    "detail_aide": "Exemple : 12 polos noirs (4 M, 5 L, 3 XL), 12 pantalons, 6 parkas.",
+    "detail_aide": "Exemple : 12 polos noirs (4 M, 5 L, 3 XL), 12 pantalons, 6 parkas.",
     "marquage": "Marquage",
     "logo_brode": "Logo de la société",
     "mention": "Mention SÉCURITÉ PRIVÉE au dos",
@@ -220,8 +222,8 @@
     "email": "E-mail utilisé pour la commande",
     "commande": "Numéro de commande",
     "date": "Reçue le",
-    "articles": "Articles concernés (vide : toute la commande)",
-    "articles_exemple": "Exemple : polo noir, taille L",
+    "articles": "Articles concernés (vide : toute la commande)",
+    "articles_exemple": "Exemple : polo noir, taille L",
     "continuer": "Continuer",
     "verifier": "Vérifiez votre déclaration",
     "declaration": "Je vous notifie ma rétractation du contrat portant sur la commande indiquée.",
@@ -249,5 +251,15 @@
     "inactive": "Cette carte n’est plus utilisable.",
     "expire": "Valable jusqu’au {{ date }}",
     "portefeuille": "Ajouter à Apple Wallet"
+  },
+  "tailles": {
+    "poitrine": "Poitrine",
+    "longueur": "Longueur",
+    "taille": "Taille",
+    "entrejambe": "Entrejambe",
+    "pied": "Longueur du pied",
+    "schema_haut": "Schéma : poitrine mesurée sous les bras, longueur du col au bas du vêtement",
+    "schema_bas": "Schéma : taille mesurée à la ceinture, entrejambe mesuré jusqu’au bas",
+    "schema_pied": "Schéma : longueur mesurée du talon au bout du pied"
   }
 }

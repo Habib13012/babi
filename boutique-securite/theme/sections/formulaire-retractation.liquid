@@ -4,7 +4,7 @@
   au client : voir le guide d'installation (automatisation ou application dédiée).
 {%- endcomment -%}
 <section {% render 'attributs-section', s: section.settings, classe: 'retractation' %} data-section-type="retractation">
-  <div class="conteneur conteneur--texte">
+  <div class="conteneur devis__grille">
     {%- form 'contact', id: 'formulaire-retractation', class: 'formulaire', data-retractation: '' -%}
       {% render 'form-etat', form: form, message_ok: 'retractation.merci' %}
       <input type="hidden" name="contact[Origine]" value="Rétractation">
@@ -27,10 +27,19 @@
         <button class="bouton bouton--accent bouton--large" type="submit" data-confirmer>{{ 'retractation.confirmer' | t }}</button>
       </div>
     {%- endform -%}
+    {%- if section.settings.aide_titre != blank -%}
+      <aside class="devis__aide">
+        <h2 class="h3">{{ section.settings.aide_titre | escape }}</h2>
+        <div class="riche">{{ section.settings.aide_texte }}</div>
+        {%- if pages['retours'].url != blank -%}<a class="lien" href="{{ pages['retours'].url }}">{{ pages['retours'].title | escape }}</a>{%- endif -%}
+      </aside>
+    {%- endif -%}
   </div>
 </section>
 {% schema %}
-{"name": "Rétractation en ligne", "limit": 1, "settings": [{"type": "header", "content": "Mise en page"},
+{"name": "Rétractation en ligne", "limit": 1, "settings": [{"type": "text", "id": "aide_titre", "label": "Titre de l’encadré", "default": "Après votre demande"},
+    {"type": "richtext", "id": "aide_texte", "label": "Texte de l’encadré", "default": "<ul><li>Renvoyez les articles dans les 14 jours suivant votre demande.</li><li>Le remboursement intervient au plus tard 14 jours après votre demande, sauf si nous attendons encore le colis ou la preuve de son envoi.</li><li>Les articles personnalisés, brodés ou marqués à votre nom, ne sont pas repris.</li></ul>"},
+    {"type": "header", "content": "Mise en page"},
     {"type": "select", "id": "fond", "label": "Fond", "default": "blanc", "options": [{"value": "blanc", "label": "Blanc"}, {"value": "gris", "label": "Gris clair"}, {"value": "marine", "label": "Bleu marine"}, {"value": "anthracite", "label": "Anthracite"}, {"value": "noir", "label": "Noir"}]},
     {"type": "range", "id": "espace_haut", "label": "Espace en haut", "min": 0, "max": 160, "step": 8, "unit": "px", "default": 88},
     {"type": "range", "id": "espace_bas", "label": "Espace en bas", "min": 0, "max": 160, "step": 8, "unit": "px", "default": 88}], "presets": [{"name": "Rétractation en ligne"}]}

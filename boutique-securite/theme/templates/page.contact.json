@@ -3,7 +3,7 @@
     "main": {
       "type": "main-page",
       "settings": {
-        "intro": "<p>Une question sur un produit, une commande ou une équipe à équiper : écrivez-nous.</p>"
+        "intro": "<p>Une question sur un produit, une commande ou une équipe à équiper : écrivez-nous.</p>"
       }
     },
     "formulaire": {

@@ -20,7 +20,7 @@
           "type": "texte",
           "settings": {
             "titre": "Catégories",
-            "texte": "<ul><li>Nécessaires : panier, connexion, sécurité, choix de consentement.</li><li>Préférences : langue et pays.</li><li>Mesure d’audience : fréquentation des pages.</li><li>Publicité : mesure et ciblage des annonces.</li></ul>"
+            "texte": "<ul><li>Nécessaires : panier, connexion, sécurité, choix de consentement.</li><li>Préférences : langue et pays.</li><li>Mesure d’audience : fréquentation des pages.</li><li>Publicité : mesure et ciblage des annonces.</li></ul>"
           }
         },
         "b3": {
@@ -34,7 +34,7 @@
           "type": "texte",
           "settings": {
             "titre": "Liste des cookies",
-            "texte": "<p>[À compléter : liste, émetteur et durée de chaque cookie, selon vos applications]</p>"
+            "texte": "<p>[À compléter : liste, émetteur et durée de chaque cookie, selon vos applications]</p>"
           }
         }
       },
@@ -48,7 +48,7 @@
         "fond": "blanc",
         "espace_haut": 56,
         "espace_bas": 96,
-        "date": "[À compléter : date de mise à jour]"
+        "date": "[À compléter : date de mise à jour]"
       }
     }
   },

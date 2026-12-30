@@ -1,9 +1,20 @@
-<section class="section fond--{{ section.settings.fond }} page-tete" style="--eh: 20px; --eb: 40px;">
+{%- liquid
+  assign avec_photo = false
+  if section.settings.image != blank or section.settings.secours != 'aucun'
+    assign avec_photo = true
+  endif
+-%}
+<section class="section fond--{{ section.settings.fond }} page-tete{% if avec_photo %} page-tete--photo{% endif %}" style="--eh: 20px; --eb: 40px;">
   <div class="conteneur">
     {% render 'fil-ariane' %}
-    <h1>{{ section.settings.titre | default: page.title | escape }}</h1>
-    {%- if section.settings.intro != blank -%}<div class="page-tete__intro riche">{{ section.settings.intro }}</div>{%- endif -%}
+    <div class="page-tete__texte">
+      <h1>{{ section.settings.titre | default: page.title | escape }}</h1>
+      {%- if section.settings.intro != blank -%}<div class="page-tete__intro riche">{{ section.settings.intro }}</div>{%- endif -%}
+    </div>
   </div>
+  {%- if avec_photo -%}
+    <div class="page-tete__photo">{% render 'visuel', image: section.settings.image, secours: section.settings.secours, alt: '', sizes: '(min-width: 900px) 46vw, 100vw', prioritaire: true %}</div>
+  {%- endif -%}
 </section>
 {%- if page.content != blank -%}
   <section class="section fond--blanc" style="--eh: 48px; --eb: 48px;">
@@ -16,6 +27,8 @@
   "settings": [
     {"type": "text", "id": "titre", "label": "Titre (H1)", "info": "Vide : titre de la page."},
     {"type": "richtext", "id": "intro", "label": "Introduction"},
+    {"type": "image_picker", "id": "image", "label": "Photographie", "info": "Facultative. Paysage, 1600 × 1000 px conseillés."},
+    {"type": "select", "id": "secours", "label": "Visuel provisoire", "info": "Affiché tant qu’aucune photographie n’est choisie.", "default": "aucun", "options": [{"value": "aucun", "label": "Aucun"}, {"value": "hero-nuit", "label": "Lampe torche de nuit"}, {"value": "marquage-dos", "label": "Marquage au dos"}, {"value": "gardiennage", "label": "Gardiennage"}, {"value": "surveillance", "label": "Surveillance"}, {"value": "radio", "label": "Radio"}, {"value": "broderie", "label": "Broderie"}]},
     {"type": "select", "id": "fond", "label": "Fond", "default": "gris", "options": [{"value": "blanc", "label": "Blanc"}, {"value": "gris", "label": "Gris clair"}, {"value": "marine", "label": "Bleu marine"}, {"value": "noir", "label": "Noir"}]}
   ],
   "enabled_on": {"templates": ["page"]}

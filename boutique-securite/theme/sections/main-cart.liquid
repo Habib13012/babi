@@ -4,8 +4,9 @@
     {%- if cart.item_count == 0 -%}
       <div class="panier-vide">
         <p class="panier-vide__titre">{{ 'panier.vide' | t }}</p>
-        <a class="bouton bouton--plein" href="{{ routes.all_products_collection_url }}">{{ 'panier.voir_boutique' | t }}</a>
+        <a class="bouton bouton--accent bouton--large" href="{{ routes.all_products_collection_url }}">{{ 'panier.voir_boutique' | t }}</a>
       </div>
+      <div class="rayons rayons--suite"><h2>{{ 'general.toutes_collections' | t }}</h2><ul class="rayons__liste">{%- for c in collections limit: 9 -%}{%- unless c.handle == 'frontpage' -%}<li><a href="{{ c.url }}">{{ c.title | escape }}{% render 'icone', nom: 'fleche' %}</a></li>{%- endunless -%}{%- endfor -%}</ul></div>
     {%- else -%}
       <form action="{{ routes.cart_url }}" method="post" class="page-panier__grille">
         <div>
@@ -32,6 +33,9 @@
       </form>
     {%- endif -%}
   </div>
+  {%- if cart.item_count > 0 -%}
+    <div class="conteneur page-panier__suggestions" data-recommandations data-produit="{{ cart.items.first.product_id }}" data-section="recommandations-panier" data-limite="4" data-intention="complementary"></div>
+  {%- endif -%}
 </section>
 {% schema %}
 {"name": "Panier", "settings": [], "enabled_on": {"templates": ["cart"]}}

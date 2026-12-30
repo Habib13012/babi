@@ -1,10 +1,13 @@
 <section {% render 'attributs-section', s: section.settings, classe: 'tailles' %}>
-  <div class="conteneur conteneur--texte">
+  <div class="conteneur">
     {%- for block in section.blocks -%}
       {%- assign lignes = block.settings.lignes | newline_to_br | split: '<br />' -%}
-      <div class="tailles__bloc" {{ block.shopify_attributes }}>
-        <h2>{{ block.settings.titre | escape }}</h2>
-        {%- if block.settings.aide != blank -%}<div class="riche">{{ block.settings.aide }}</div>{%- endif -%}
+      <div class="tailles__bloc" id="{{ block.settings.titre | handleize }}" {{ block.shopify_attributes }}>
+        <div class="tailles__aide">
+          <h2>{{ block.settings.titre | escape }}</h2>
+          {%- if block.settings.aide != blank -%}<div class="riche">{{ block.settings.aide }}</div>{%- endif -%}
+          {%- if block.settings.schema != 'aucun' -%}{% render 'schema-mesure', type: block.settings.schema %}{%- endif -%}
+        </div>
         <div class="tableau-defilant" tabindex="0" role="region" aria-label="{{ block.settings.titre | escape }}">
           <table>
             {%- for ligne in lignes -%}
@@ -33,6 +36,7 @@
   "blocks": [{"type": "tableau", "name": "Tableau", "settings": [
     {"type": "text", "id": "titre", "label": "Titre", "default": "Hauts"},
     {"type": "richtext", "id": "aide", "label": "Comment mesurer"},
+    {"type": "select", "id": "schema", "label": "Schéma de mesure", "default": "aucun", "options": [{"value": "aucun", "label": "Aucun"}, {"value": "haut", "label": "Haut : poitrine et longueur"}, {"value": "bas", "label": "Pantalon : taille et entrejambe"}, {"value": "pied", "label": "Pied : longueur"}]},
     {"type": "textarea", "id": "lignes", "label": "Lignes", "info": "Une ligne par taille, colonnes séparées par |. La première ligne sert d’en-tête.", "default": "Taille | Tour de poitrine (cm)\nM | À compléter"}
   ]}],
   "presets": [{"name": "Tableau des tailles", "blocks": [{"type": "tableau"}]}]

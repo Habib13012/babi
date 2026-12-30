@@ -9,6 +9,9 @@
         <div><dt>{{ 'contact.email' | t }}</dt><dd>{% render 'info-entreprise', valeur: settings.ent_email, nom: 'e-mail' %}</dd></div>
         <div><dt>{{ 'contact.horaires' | t }}</dt><dd>{% render 'info-entreprise', valeur: settings.ent_horaires, nom: 'horaires' %}</dd></div>
       </dl>
+      {%- assign utiles = 'faq,livraison,retours,devis' | split: ',' -%}
+      {%- capture liens -%}{%- for u in utiles -%}{%- if pages[u].url != blank -%}<li><a href="{{ pages[u].url }}">{{ pages[u].title | escape }}{% render 'icone', nom: 'fleche' %}</a></li>{%- endif -%}{%- endfor -%}{%- endcapture -%}
+      {%- if liens != blank -%}<h2 class="h3 contact__utiles">{{ 'contact.utiles' | t }}</h2><ul class="rayons__liste">{{ liens }}</ul>{%- endif -%}
     </div>
     {%- form 'contact', id: 'formulaire-contact', class: 'formulaire', data-prerempli: '' -%}
       {% render 'form-etat', form: form %}

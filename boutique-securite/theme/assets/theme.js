@@ -190,6 +190,14 @@
     }), { root: $('.galerie__piste', g), threshold: .6 });
     $$('.galerie__vue', g).forEach((v) => io.observe(v));
   });
+  const suivreSommaire = (r = document) => $$('.legale__sommaire', r).forEach((s) => {
+    const liens = new Map($$('a', s).map((a) => [document.getElementById(decodeURIComponent(a.hash.slice(1))), a])); liens.delete(null);
+    const io = new IntersectionObserver((es) => es.forEach((e) => {
+      if (!e.isIntersecting) return;
+      liens.forEach((a, bloc) => (bloc === e.target ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
+    }), { rootMargin: '-20% 0px -70%' });
+    liens.forEach((a, bloc) => io.observe(bloc));
+  });
   const suivreAchat = (r = document) => {
     const barre = $('[data-achat-fixe]', r); const cible = $('[data-maj=achat]', r);
     if (!barre || !cible) return;
@@ -398,7 +406,7 @@
     io.observe(z);
   });
 
-  const initialiser = (r = document) => { guetter(r); suivreGalerie(r); suivreAchat(r); preparerRetractation(); lottie(r); };
+  const initialiser = (r = document) => { guetter(r); suivreGalerie(r); suivreSommaire(r); suivreAchat(r); preparerRetractation(); lottie(r); };
   initialiser(); preremplir();
   if (document.readyState === 'complete') chargerAnimations(); else addEventListener('load', () => (window.requestIdleCallback || setTimeout)(chargerAnimations, { timeout: 1500 }));
 

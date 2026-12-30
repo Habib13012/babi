@@ -19,35 +19,35 @@
           "type": "texte",
           "settings": {
             "titre": "Données collectées",
-            "texte": "<ul><li>Commande : nom, coordonnées, adresse, articles achetés.</li><li>Compte professionnel et devis : société, SIRET, effectif, contact.</li><li>Navigation : pages vues et mesures d’audience, selon vos choix de cookies.</li></ul>"
+            "texte": "<ul><li>Commande : nom, coordonnées, adresse, articles achetés.</li><li>Compte professionnel et devis : société, SIRET, effectif, contact.</li><li>Navigation : pages vues et mesures d’audience, selon vos choix de cookies.</li></ul>"
           }
         },
         "b3": {
           "type": "texte",
           "settings": {
             "titre": "Finalités et bases légales",
-            "texte": "<ul><li>Traiter et livrer les commandes : exécution du contrat.</li><li>Répondre aux demandes et aux devis : mesures précontractuelles.</li><li>Tenir la comptabilité : obligation légale.</li><li>Envoyer la newsletter : consentement, retirable à tout moment.</li><li>Mesurer l’audience et la publicité : consentement.</li></ul>"
+            "texte": "<ul><li>Traiter et livrer les commandes : exécution du contrat.</li><li>Répondre aux demandes et aux devis : mesures précontractuelles.</li><li>Tenir la comptabilité : obligation légale.</li><li>Envoyer la newsletter : consentement, retirable à tout moment.</li><li>Mesurer l’audience et la publicité : consentement.</li></ul>"
           }
         },
         "b4": {
           "type": "texte",
           "settings": {
             "titre": "Destinataires",
-            "texte": "<p>Nos équipes, Shopify (hébergement et paiement), le transporteur, l’atelier de marquage et les outils que vous acceptez. [À compléter : liste de vos prestataires et de vos applications]</p>"
+            "texte": "<p>Nos équipes, Shopify (hébergement et paiement), le transporteur, l’atelier de marquage et les outils que vous acceptez. [À compléter : liste de vos prestataires et de vos applications]</p>"
           }
         },
         "b5": {
           "type": "texte",
           "settings": {
             "titre": "Durées de conservation",
-            "texte": "<ul><li>Compte client : [À compléter : durée]</li><li>Commandes et factures : 10 ans, au titre des obligations comptables.</li><li>Prospection : 3 ans après le dernier contact.</li></ul>"
+            "texte": "<ul><li>Compte client : [À compléter : durée]</li><li>Commandes et factures : 10 ans, au titre des obligations comptables.</li><li>Prospection : 3 ans après le dernier contact.</li></ul>"
           }
         },
         "b6": {
           "type": "texte",
           "settings": {
             "titre": "Transferts hors de l’Union européenne",
-            "texte": "<p>Certains prestataires peuvent traiter des données hors de l’Union européenne, avec les garanties prévues par le RGPD. [À compléter : pays et garanties]</p>"
+            "texte": "<p>Certains prestataires peuvent traiter des données hors de l’Union européenne, avec les garanties prévues par le RGPD. [À compléter : pays et garanties]</p>"
           }
         },
         "b7": {
@@ -79,7 +79,7 @@
         "fond": "blanc",
         "espace_haut": 56,
         "espace_bas": 96,
-        "date": "[À compléter : date de mise à jour]"
+        "date": "[À compléter : date de mise à jour]"
       }
     }
   },

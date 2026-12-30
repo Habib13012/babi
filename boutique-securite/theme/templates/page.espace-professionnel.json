@@ -5,7 +5,8 @@
       "settings": {
         "fond": "noir",
         "titre": "Équipements pour sociétés de sécurité privée",
-        "intro": "<p>Tenues, chaussures et accessoires pour vos agents, marqués à votre nom et chiffrés sur vos volumes.</p>"
+        "intro": "<p>Tenues, chaussures et accessoires pour vos agents, marqués à votre nom et chiffrés sur vos volumes.</p>",
+        "secours": "gardiennage"
       }
     },
     "offre": {
@@ -32,7 +33,7 @@
           "settings": {
             "icone": "camion",
             "titre": "Livraison sur site",
-            "texte": "Siège, agence ou client final : plusieurs adresses par société."
+            "texte": "Siège, agence ou client final : plusieurs adresses par société."
           }
         }
       },
@@ -155,21 +156,21 @@
         "b1": {
           "type": "question",
           "settings": {
-            "question": "Y a-t-il une quantité minimale ?",
-            "reponse": "<p>[À compléter : quantité minimale, avec et sans marquage]</p>"
+            "question": "Y a-t-il une quantité minimale ?",
+            "reponse": "<p>[À compléter : quantité minimale, avec et sans marquage]</p>"
           }
         },
         "b2": {
           "type": "question",
           "settings": {
-            "question": "Peut-on payer sur facture ?",
-            "reponse": "<p>[À compléter : moyens et délais de paiement proposés aux professionnels]</p>"
+            "question": "Peut-on payer sur facture ?",
+            "reponse": "<p>[À compléter : moyens et délais de paiement proposés aux professionnels]</p>"
           }
         },
         "b3": {
           "type": "question",
           "settings": {
-            "question": "Peut-on commander un échantillon ?",
+            "question": "Peut-on commander un échantillon ?",
             "reponse": "<p>Oui, chaque article peut être commandé à l’unité avant une commande groupée.</p>"
           }
         }

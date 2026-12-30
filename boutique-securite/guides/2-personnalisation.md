@@ -24,6 +24,11 @@ Le noir et le jaune sont choisis pour rester lisibles ensemble. Si vous changez 
 Cliquez sur une section pour changer textes, photos, couleur de fond, espacements et animation. **Ajouter une section** propose notamment : hero, présentation, catégories, sélection de produits, aperçu du marquage, texte et image, commandes en gros, avantages, produit phare, avis, newsletter, articles, FAQ, tableau des tailles, animation Lottie.
 
 - **Photo d'accueil** : 2400 × 1500 px, sujet à droite, zone sombre à gauche pour le titre. Le reflet qui passe sur le marquage à l'arrivée est propre à la photo fournie : il disparaît avec la vôtre.
+- **En-tête des pages** : dans « Contenu de page », ajoutez une photo ou choisissez un visuel provisoire. Sans photo, le bandeau reste compact.
+- **En-tête des rayons** : l'image de la collection s'affiche à droite du titre. Sans image, un visuel provisoire apparaît pour les rayons reconnus.
+- **Tous les rayons** : une collection avec image devient une grande tuile ; les autres sont en liste. Ajoutez une image pour mettre une collection en avant.
+- **Guide des tailles** : chaque tableau peut afficher un schéma de mesure (haut, pantalon ou pied).
+- **Rétractation** : l'encadré « Après votre demande » reprend la page Retours. Faites relire les deux ensemble.
 - **Avis clients** : la section reste vide tant que vous n'avez rien saisi. N'y mettez que des avis réels, avec l'accord de leurs auteurs.
 - **Produit phare** : sans choix de votre part, le premier produit en vente libre s'affiche.
 - **Animation Lottie** : collez l'adresse d'un fichier `.json` envoyé dans Contenu → Fichiers.

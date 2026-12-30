@@ -47,7 +47,7 @@
           "type": "texte",
           "settings": {
             "titre": "Paiement",
-            "texte": "<p>Le paiement est exigible à la commande, par les moyens proposés sur le site. [À compléter : conditions de paiement des professionnels, pénalités de retard et indemnité forfaitaire de 40 €]</p>"
+            "texte": "<p>Le paiement est exigible à la commande, par les moyens proposés sur le site. [À compléter : conditions de paiement des professionnels, pénalités de retard et indemnité forfaitaire de 40 €]</p>"
           }
         },
         "b7": {
@@ -96,14 +96,14 @@
           "type": "mediateur",
           "settings": {
             "titre": "Réclamations et médiation",
-            "texte": "<p>Adressez d’abord votre réclamation au service client. À défaut de réponse satisfaisante, le consommateur peut saisir gratuitement :</p>"
+            "texte": "<p>Adressez d’abord votre réclamation au service client. À défaut de réponse satisfaisante, le consommateur peut saisir gratuitement :</p>"
           }
         },
         "b14": {
           "type": "texte",
           "settings": {
             "titre": "Droit applicable",
-            "texte": "<p>Les présentes conditions sont soumises au droit français. Le consommateur conserve la protection des règles impératives de son pays de résidence. [À compléter : tribunal compétent pour les litiges entre professionnels]</p>"
+            "texte": "<p>Les présentes conditions sont soumises au droit français. Le consommateur conserve la protection des règles impératives de son pays de résidence. [À compléter : tribunal compétent pour les litiges entre professionnels]</p>"
           }
         }
       },
@@ -127,7 +127,7 @@
         "fond": "blanc",
         "espace_haut": 56,
         "espace_bas": 96,
-        "date": "[À compléter : date de mise à jour]"
+        "date": "[À compléter : date de mise à jour]"
       }
     }
   },

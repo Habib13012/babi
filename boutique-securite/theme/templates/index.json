@@ -178,8 +178,8 @@
         "espace_bas": 88,
         "secours": "gardiennage",
         "alt": "Agent de sécurité en poste dans le hall d’un bâtiment, radio en main",
-        "titre": "Sociétés de sécurité : un seul interlocuteur pour vos tenues",
-        "texte": "<p>Gardiennage, surveillance humaine, événementiel ou sûreté incendie : vous nous donnez vos effectifs, nous préparons les tenues.</p>",
+        "titre": "Sociétés de sécurité : un seul interlocuteur pour vos tenues",
+        "texte": "<p>Gardiennage, surveillance humaine, événementiel ou sûreté incendie : vous nous donnez vos effectifs, nous préparons les tenues.</p>",
         "bouton": "Ouvrir l’espace professionnel",
         "lien": "/pages/espace-professionnel",
         "style_bouton": "plein"
@@ -245,7 +245,7 @@
           "settings": {
             "icone": "broderie",
             "titre": "Marquage à votre nom",
-            "texte": "Logo, mention au dos, numéro individuel : tout se prépare avant la livraison."
+            "texte": "Logo, mention au dos, numéro individuel : tout se prépare avant la livraison."
           }
         },
         "b2": {

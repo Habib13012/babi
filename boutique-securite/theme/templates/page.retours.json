@@ -13,7 +13,7 @@
           "type": "retractation",
           "settings": {
             "titre": "14 jours pour vous rétracter",
-            "texte": "<p>Vous êtes un particulier : vous disposez de 14 jours après réception pour renoncer à votre achat, sans vous justifier.</p>"
+            "texte": "<p>Vous êtes un particulier : vous disposez de 14 jours après réception pour renoncer à votre achat, sans vous justifier.</p>"
           }
         },
         "b2": {
@@ -27,7 +27,7 @@
           "type": "retour",
           "settings": {
             "titre": "Adresse et frais",
-            "texte": "<p>Frais de retour : [À compléter : à la charge du client ou gratuits]. Adresse :</p>"
+            "texte": "<p>Frais de retour : [À compléter : à la charge du client ou gratuits]. Adresse :</p>"
           }
         },
         "b4": {
@@ -41,21 +41,21 @@
           "type": "texte",
           "settings": {
             "titre": "Exceptions",
-            "texte": "<ul><li>Articles personnalisés à votre demande : broderie, nom, numéro.</li><li>Articles descellés qui ne peuvent être repris pour des raisons d’hygiène.</li></ul>"
+            "texte": "<ul><li>Articles personnalisés à votre demande : broderie, nom, numéro.</li><li>Articles descellés qui ne peuvent être repris pour des raisons d’hygiène.</li></ul>"
           }
         },
         "b6": {
           "type": "texte",
           "settings": {
             "titre": "Échange de taille",
-            "texte": "<p>[À compléter : procédure d’échange]</p>"
+            "texte": "<p>[À compléter : procédure d’échange]</p>"
           }
         },
         "b7": {
           "type": "texte",
           "settings": {
             "titre": "Professionnels",
-            "texte": "<p>Le droit de rétractation ne s’applique en principe pas aux achats professionnels. [À compléter : conditions commerciales de reprise]</p>"
+            "texte": "<p>Le droit de rétractation ne s’applique en principe pas aux achats professionnels. [À compléter : conditions commerciales de reprise]</p>"
           }
         }
       },
@@ -72,7 +72,7 @@
         "fond": "blanc",
         "espace_haut": 56,
         "espace_bas": 96,
-        "date": "[À compléter : date de mise à jour]"
+        "date": "[À compléter : date de mise à jour]"
       }
     }
   },

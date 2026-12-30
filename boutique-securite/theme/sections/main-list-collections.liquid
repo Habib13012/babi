@@ -1,30 +1,38 @@
+{%- comment -%} Une tuile par rayon qui a sa propre photo ; les autres collections suivent en liste, sans photo répétée. {%- endcomment -%}
+{%- assign vus = ',' -%}
+{%- assign liste = '' -%}
+{%- capture tuiles -%}
+  {%- for c in collections -%}
+    {%- unless c.handle == 'frontpage' -%}
+      {%- capture secours -%}{%- render 'secours-rayon', handle: c.handle -%}{%- endcapture -%}
+      {%- assign secours = secours | strip -%}
+      {%- capture cle -%},{{ secours }},{%- endcapture -%}
+      {%- assign en_tuile = false -%}
+      {%- if c.featured_image != blank -%}{%- assign en_tuile = true -%}
+      {%- elsif secours != blank -%}{%- unless vus contains cle -%}{%- assign en_tuile = true -%}{%- assign vus = vus | append: secours | append: ',' -%}{%- endunless -%}{%- endif -%}
+      {%- if en_tuile -%}
+        <li class="tuile"><a href="{{ c.url }}">
+          <span class="tuile__photo">{% render 'visuel', image: c.featured_image, secours: secours, alt: '', sizes: '(min-width: 900px) 50vw, 100vw', classe: 'tuile__img' %}</span>
+          <span class="tuile__texte"><span class="tuile__titre">{{ c.title | escape }}</span><span class="tuile__detail">{{ 'collection.nombre' | t: count: c.products_count }}</span></span>
+          {% render 'icone', nom: 'fleche' %}
+        </a></li>
+      {%- else -%}
+        {%- capture liste -%}{{ liste }}<li><a href="{{ c.url }}">{{ c.title | escape }}{% render 'icone', nom: 'fleche' %}</a></li>{%- endcapture -%}
+      {%- endif -%}
+    {%- endunless -%}
+  {%- endfor -%}
+{%- endcapture -%}
 <section class="section fond--blanc" style="--eh: 20px; --eb: 80px;">
   <div class="conteneur">
     {% render 'fil-ariane' %}
     <h1 class="titre-page">{{ 'general.toutes_collections' | t }}</h1>
-    {%- assign noms = 'vestes,polos,pantalons,chaussures,accessoires,surveillance,cynophile,gardiennage,radio,broderie' | split: ',' -%}
-    <ul class="mosaique mosaique--liste">
-      {%- for c in collections -%}
-        {%- if c.handle != 'frontpage' -%}
-          {%- liquid
-            assign secours = 'radio'
-            for n in noms
-              if c.handle contains n
-                assign secours = n
-              endif
-            endfor
-            if c.handle contains 'packs'
-              assign secours = 'gardiennage'
-            endif
-          -%}
-          <li class="tuile"><a href="{{ c.url }}">
-            <span class="tuile__photo">{% render 'visuel', image: c.featured_image, secours: secours, alt: '', sizes: '(min-width: 900px) 33vw, 100vw', classe: 'tuile__img' %}</span>
-            <span class="tuile__texte"><span class="tuile__titre">{{ c.title | escape }}</span><span class="tuile__detail">{{ 'collection.nombre' | t: count: c.products_count }}</span></span>
-            {% render 'icone', nom: 'fleche' %}
-          </a></li>
-        {%- endif -%}
-      {%- endfor -%}
-    </ul>
+    {%- if tuiles != blank -%}<ul class="mosaique mosaique--liste">{{ tuiles }}</ul>{%- endif -%}
+    {%- if liste != blank -%}
+      <div class="rayons rayons--suite">
+        <h2>{{ 'collection.selections' | t }}</h2>
+        <ul class="rayons__liste">{{ liste }}</ul>
+      </div>
+    {%- endif -%}
   </div>
 </section>
 {% schema %}
