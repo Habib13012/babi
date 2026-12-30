@@ -24,6 +24,7 @@ Le noir et le jaune sont choisis pour rester lisibles ensemble. Si vous changez 
 Cliquez sur une section pour changer textes, photos, couleur de fond, espacements et animation. **Ajouter une section** propose notamment : hero, présentation, catégories, sélection de produits, aperçu du marquage, texte et image, commandes en gros, avantages, produit phare, avis, newsletter, articles, FAQ, tableau des tailles, animation Lottie.
 
 - **Photo d'accueil** : 2400 × 1500 px, sujet à droite, zone sombre à gauche pour le titre. Le reflet qui passe sur le marquage à l'arrivée est propre à la photo fournie : il disparaît avec la vôtre.
+- **Lampe éclatée** (accueil) : la lampe s'ouvre pièce par pièce au défilement, puis l'équipement se pose autour. Textes, noms des pièces, photos détourées et liens se règlent dans la section. La lampe et la radio sont des images de synthèse, les rangers et le tee-shirt des photos libres retouchées : gardez la mention « Images d'illustration » tant que ce ne sont pas vos articles. Pour retirer l'effet, masquez la section.
 - **En-tête des pages** : dans « Contenu de page », ajoutez une photo ou choisissez un visuel provisoire. Sans photo, le bandeau reste compact.
 - **En-tête des rayons** : l'image de la collection s'affiche à droite du titre. Sans image, un visuel provisoire apparaît pour les rayons reconnus.
 - **Tous les rayons** : une collection avec image devient une grande tuile ; les autres sont en liste. Ajoutez une image pour mettre une collection en avant.

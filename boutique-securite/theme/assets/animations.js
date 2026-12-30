@@ -59,6 +59,31 @@
     // Bande réfléchissante
     $$('[data-bande]', racine).forEach((b) => g.fromTo(b, { '--p': '-15%' }, { '--p': '115%', ease: 'none', scrollTrigger: { trigger: b, start: 'top bottom', end: 'bottom top', scrub: .3 } }));
 
+    // Lampe éclatée : elle s'ouvre, chaque pièce se nomme, elle se referme, l'équipement se pose autour
+    $$('[data-anim=eclate]', racine).forEach((s) => {
+      if (innerHeight < 520 || (s.getBoundingClientRect().top < innerHeight * .5 && !cfg.editeur)) return; // écran trop bas ou section déjà visible : la version ouverte reste en place
+      s.classList.add('is-anime');
+      const q = (n) => s.querySelector(`[data-${n}]`); const vue = q('lampe').parentElement; const lampe = q('lampe'); const cible = q('cible');
+      const u = () => lampe.offsetHeight / 11; const pieces = $$('[data-piece]', s); const noms = $$('[data-nom]', s); const objets = $$('[data-objet]', s);
+      const cote = () => (mobile ? -vue.offsetWidth * .23 : 0);
+      const vers = (axe) => () => { const v = vue.getBoundingClientRect(); const c = cible.getBoundingClientRect(); return axe === 'x' ? c.left - v.left - lampe.offsetLeft - lampe.offsetWidth / 2 : c.top - v.top - lampe.offsetTop - lampe.offsetHeight / 2; };
+      const t = g.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: s, start: 'top top', end: 'bottom bottom', scrub: .5, invalidateOnRefresh: true, onUpdate: (x) => s.classList.toggle('est-posee', x.progress > .86) } });
+      t.fromTo(lampe, { x: () => (mobile ? 0 : vue.offsetWidth * .2), y: () => u() * (mobile ? 4.6 : 3.4), scale: mobile ? 1.25 : 1.85, rotation: mobile ? -8 : -14 }, { x: cote, y: 0, scale: 1, rotation: 0, duration: 22, ease: 'power1.inOut' }, 8)
+        .to(q('intro'), { opacity: 0, y: -40, duration: 7 }, 8)
+        .to(q('faisceau'), { opacity: 0, duration: 6 }, 9)
+        .fromTo(q('clair'), { clipPath: 'inset(0% 0% 0% 100%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 11, ease: 'power1.inOut' }, 15);
+      pieces.forEach((p) => t.fromTo(p, { y: 0 }, { y: () => -p.dataset.piece * u() * .9136, duration: 18, ease: 'power2.inOut' }, 17));
+      noms.forEach((n, i) => t.fromTo(n, { opacity: 0, x: 24, '--trait-x': 0 }, { opacity: 1, x: 0, '--trait-x': 1, duration: 4, ease: 'power2.out' }, 31 + i * 1.6));
+      if (q('milieu')) t.fromTo(q('milieu'), { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 6, ease: 'power2.out' }, 30).to(q('milieu'), { opacity: 0, duration: 4 }, 57);
+      t.to(noms, { opacity: 0, x: 16, duration: 4, stagger: .4 }, 57)
+        .to(pieces, { y: 0, duration: 13, ease: 'power2.inOut' }, 60)
+        .to(lampe, { x: vers('x'), y: vers('y'), rotation: 16, scale: () => cible.parentElement.offsetHeight * .66 / lampe.offsetHeight, duration: 14, ease: 'power2.inOut' }, 68);
+      objets.forEach((o, i) => t.fromTo(o, { y: () => -innerHeight * 1.15, rotation: [-28, 22, -16][i] }, { y: 0, rotation: 0, duration: 13, ease: 'power3.out' }, 72 + i * 4));
+      t.fromTo(q('fin-texte'), { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 8, ease: 'power2.out' }, 80).to({}, { duration: 5 }, 95);
+      // Au clavier : un lien de la fin amène la scène à la fin
+      const fin = q('fin'); if (!fin.dataset.suivi) { fin.dataset.suivi = '1'; fin.addEventListener('focusin', () => { if (s.classList.contains('is-anime') && !s.classList.contains('est-posee')) scrollTo({ top: s.offsetTop + s.offsetHeight - innerHeight, behavior: 'instant' }); }); }
+    });
+
     // La lampe balaie la veste, jusqu'à ce que le visiteur prenne la main
     $$('[data-anim=lampe]', racine).forEach((s) => {
       const o = { x: 12, y: 24 };
@@ -67,7 +92,7 @@
   };
 
   const entrer = (el) => { if (!g || contextes.has(el)) return; contextes.set(el, g.context(() => animer(el), el)); ST.refresh(); };
-  const sortir = (el) => { contextes.get(el)?.revert(); contextes.delete(el); };
+  const sortir = (el) => { contextes.get(el)?.revert(); contextes.delete(el); $$('.is-anime', el).forEach((s) => s.classList.remove('is-anime', 'est-posee')); };
   const arreter = () => { [...contextes.keys()].forEach(sortir); if (lenis) { g.ticker.remove(tick); lenis.destroy(); lenis = null; window.SecuAnim.lenis = null; } };
 
   const demarrer = (config) => {

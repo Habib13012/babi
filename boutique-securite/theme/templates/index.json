@@ -309,10 +309,104 @@
         "espace_haut": 72,
         "espace_bas": 72
       }
+    },
+    "lampe": {
+      "type": "lampe-eclatee",
+      "blocks": {
+        "b1": {
+          "type": "piece",
+          "settings": {
+            "titre": "Bague",
+            "texte": "Protège la lentille."
+          }
+        },
+        "b2": {
+          "type": "piece",
+          "settings": {
+            "titre": "Lentille",
+            "texte": "Couvre le réflecteur."
+          }
+        },
+        "b3": {
+          "type": "piece",
+          "settings": {
+            "titre": "Réflecteur",
+            "texte": "Concentre la lumière."
+          }
+        },
+        "b4": {
+          "type": "piece",
+          "settings": {
+            "titre": "Module LED",
+            "texte": "Produit la lumière."
+          }
+        },
+        "b5": {
+          "type": "piece",
+          "settings": {
+            "titre": "Corps",
+            "texte": "Loge la batterie et tient en main."
+          }
+        },
+        "b6": {
+          "type": "piece",
+          "settings": {
+            "titre": "Batterie",
+            "texte": "À recharger ou à remplacer, selon le modèle."
+          }
+        },
+        "b7": {
+          "type": "piece",
+          "settings": {
+            "titre": "Culot",
+            "texte": "Ferme la lampe."
+          }
+        },
+        "b8": {
+          "type": "objet",
+          "settings": {
+            "titre": "Tee-shirt noir",
+            "secours": "tee-shirt",
+            "lien": "/collections/polos-tee-shirts"
+          }
+        },
+        "b9": {
+          "type": "objet",
+          "settings": {
+            "titre": "Radio portative",
+            "secours": "radio",
+            "lien": "/collections/accessoires"
+          }
+        },
+        "b10": {
+          "type": "objet",
+          "settings": {
+            "titre": "Rangers",
+            "secours": "rangers",
+            "lien": "/collections/chaussures-rangers"
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5",
+        "b6",
+        "b7",
+        "b8",
+        "b9",
+        "b10"
+      ],
+      "settings": {
+        "lien": "/collections/all"
+      }
     }
   },
   "order": [
     "hero",
+    "lampe",
     "marque",
     "categories",
     "selection",

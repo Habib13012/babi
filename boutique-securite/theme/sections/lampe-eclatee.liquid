@@ -1,0 +1,117 @@
+{%- comment -%}
+  Lampe qui s'ouvre au défilement. Sans JavaScript ou en mouvement réduit, la lampe reste ouverte et tout est lisible.
+  y = centre de la pièce, d = distance d'ouverture (en cm du modèle)
+{%- endcomment -%}
+{%- assign noms = 'culot,pile,corps,led,bague,reflecteur,lentille,corps-avant,bague-avant' | split: ',' -%}
+{%- assign distances = '-4.9,-3.6,0,2.9,6.4,3.5,4.3,0,6.4' | split: ',' -%}
+{%- assign hauteurs = '-9.2,-5.7,-0.4,4.7,6.5,8.25,10.1' | split: ',' -%}
+{%- assign pieces = section.blocks | where: 'type', 'piece' -%}
+{%- assign objets = section.blocks | where: 'type', 'objet' -%}
+<section class="eclate" data-section-type="eclate" data-anim="eclate">
+  <div class="eclate__scene">
+    <div class="eclate__clair" data-clair></div>
+    <div class="conteneur eclate__intro" data-intro>
+      <h2>{{ section.settings.titre | escape }}</h2>
+      <p>{{ section.settings.texte | escape }}</p>
+    </div>
+    {%- if section.settings.titre_milieu != blank -%}<div class="conteneur eclate__milieu"><p class="h2" data-milieu>{{ section.settings.titre_milieu | escape }}</p></div>{%- endif -%}
+    <div class="eclate__vue">
+      <div class="eclate__lampe" data-lampe>
+        <div class="eclate__faisceau" data-faisceau aria-hidden="true"></div>
+        {%- for nom in noms -%}
+          {%- assign fichier = 'eclate-' | append: nom | append: '.webp' -%}
+          <img src="{{ fichier | asset_url }}" width="700" height="1400" alt="" loading="lazy" decoding="async" style="--d: {{ distances[forloop.index0] }};" data-piece="{{ distances[forloop.index0] }}">
+        {%- endfor -%}
+      </div>
+      <ol class="eclate__noms" role="list">
+        {%- for block in pieces limit: 7 -%}
+          {%- assign rang = 6 | minus: forloop.index0 -%}
+          <li style="--y: {{ hauteurs[rang] }};" data-nom {{ block.shopify_attributes }}>
+            <h3>{{ block.settings.titre | escape }}</h3>
+            {%- if block.settings.texte != blank -%}<p>{{ block.settings.texte | escape }}</p>{%- endif -%}
+          </li>
+        {%- endfor -%}
+      </ol>
+    </div>
+    <div class="conteneur eclate__fin" data-fin>
+      <div class="eclate__texte" data-fin-texte>
+        <h2>{{ section.settings.titre_fin | escape }}</h2>
+        <p>{{ section.settings.texte_fin | escape }}</p>
+        {%- if section.settings.bouton != blank -%}
+          <a class="bouton bouton--accent bouton--large" href="{{ section.settings.lien | default: routes.all_products_collection_url }}">{{ section.settings.bouton | escape }}</a>
+        {%- endif -%}
+        {%- if section.settings.note != blank -%}<p class="eclate__note">{{ section.settings.note | escape }}</p>{%- endif -%}
+      </div>
+      <div class="eclate__kit">
+        <span class="eclate__cible" data-cible></span>
+        {%- for block in objets limit: 3 -%}
+          {%- liquid
+            assign fichier = 'eclate-' | append: block.settings.secours | append: '.webp'
+            case block.settings.secours
+              when 'radio'
+                assign l = 293
+                assign h = 1100
+              when 'rangers'
+                assign l = 900
+                assign h = 751
+              else
+                assign l = 702
+                assign h = 664
+            endcase
+          -%}
+          <a class="eclate__objet eclate__objet--{{ forloop.index }}" href="{{ block.settings.lien | default: routes.all_products_collection_url }}" data-objet {{ block.shopify_attributes }}>
+            {%- if block.settings.image != blank -%}
+              {{ block.settings.image | image_url: width: 900 | image_tag: loading: 'lazy', widths: '360, 600, 900', sizes: '(min-width: 900px) 28vw, 50vw', alt: block.settings.titre }}
+            {%- else -%}
+              <img src="{{ fichier | asset_url }}" width="{{ l }}" height="{{ h }}" alt="{{ block.settings.titre | escape }}" loading="lazy" decoding="async">
+            {%- endif -%}
+          </a>
+        {%- endfor -%}
+      </div>
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Lampe éclatée",
+  "class": "section-eclate",
+  "settings": [
+    {"type": "paragraph", "content": "La lampe s'ouvre pièce par pièce au défilement, puis l'équipement vient se poser autour. Visuels provisoires : remplacez-les par vos produits détourés."},
+    {"type": "header", "content": "Ouverture"},
+    {"type": "text", "id": "titre", "label": "Titre", "default": "Regardez à l’intérieur"},
+    {"type": "textarea", "id": "texte", "label": "Texte", "default": "Une lampe d’agent, ouverte pièce par pièce."},
+    {"type": "text", "id": "titre_milieu", "label": "Phrase à côté de la lampe ouverte", "info": "Grand écran seulement.", "default": "Sept pièces, un seul faisceau"},
+    {"type": "header", "content": "Fin"},
+    {"type": "text", "id": "titre_fin", "label": "Titre", "default": "Et tout ce qui va avec"},
+    {"type": "textarea", "id": "texte_fin", "label": "Texte", "default": "Radio, rangers, tee-shirt : composez l’équipement complet de l’agent."},
+    {"type": "text", "id": "bouton", "label": "Bouton", "default": "Voir l’équipement"},
+    {"type": "url", "id": "lien", "label": "Lien du bouton"},
+    {"type": "text", "id": "note", "label": "Mention sous le bouton", "info": "Gardez cette mention tant que les visuels ne montrent pas vos vrais articles.", "default": "Images d’illustration : ces modèles ne sont pas des articles en vente."}
+  ],
+  "blocks": [
+    {"type": "piece", "name": "Pièce de la lampe", "limit": 7, "settings": [
+      {"type": "text", "id": "titre", "label": "Nom", "default": "Pièce", "info": "De haut en bas."},
+      {"type": "text", "id": "texte", "label": "Rôle"}
+    ]},
+    {"type": "objet", "name": "Équipement", "limit": 3, "settings": [
+      {"type": "text", "id": "titre", "label": "Nom", "default": "Équipement"},
+      {"type": "image_picker", "id": "image", "label": "Photo détourée", "info": "PNG ou WebP à fond transparent."},
+      {"type": "select", "id": "secours", "label": "Visuel provisoire", "default": "radio", "options": [{"value": "radio", "label": "Radio"}, {"value": "rangers", "label": "Rangers"}, {"value": "tee-shirt", "label": "Tee-shirt"}]},
+      {"type": "url", "id": "lien", "label": "Lien"}
+    ]}
+  ],
+  "presets": [{"name": "Lampe éclatée", "blocks": [
+    {"type": "piece", "settings": {"titre": "Bague", "texte": "Protège la lentille."}},
+    {"type": "piece", "settings": {"titre": "Lentille", "texte": "Couvre le réflecteur."}},
+    {"type": "piece", "settings": {"titre": "Réflecteur", "texte": "Concentre la lumière."}},
+    {"type": "piece", "settings": {"titre": "Module LED", "texte": "Produit la lumière."}},
+    {"type": "piece", "settings": {"titre": "Corps", "texte": "Loge la batterie et tient en main."}},
+    {"type": "piece", "settings": {"titre": "Batterie", "texte": "À recharger ou à remplacer, selon le modèle."}},
+    {"type": "piece", "settings": {"titre": "Culot", "texte": "Ferme la lampe."}},
+    {"type": "objet", "settings": {"titre": "Tee-shirt noir", "secours": "tee-shirt"}},
+    {"type": "objet", "settings": {"titre": "Radio portative", "secours": "radio"}},
+    {"type": "objet", "settings": {"titre": "Rangers", "secours": "rangers"}}
+  ]}],
+  "disabled_on": {"groups": ["header", "footer"]}
+}
+{% endschema %}

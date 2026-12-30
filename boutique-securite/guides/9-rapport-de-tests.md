@@ -23,6 +23,8 @@
 
 **Après la refonte visuelle de toutes les pages**, en local : Theme Check sans erreur ni alerte ; parcours ci-dessus relancés ; aucun débordement sur 21 pages en 320, 390, 820 et 1100 px ; axe-core sur 25 pages, aucune anomalie ; contrastes mesurés sur 10 pages, tous au moins à 4,5:1 (textes posés sur une photo : contrôlés à l'œil) ; réglages des gabarits conformes aux schémas. Cette version n'a **pas** été réimportée sur Shopify : les contrôles « Sur Shopify » ci-dessus portent sur la version précédente.
 
+**Section « Lampe éclatée »**, en local sous Chromium, en 1440 et 390 px : ouverture, noms des pièces, fermeture et arrivée de l'équipement contrôlés à l'image ; fluidité médiane de 60 images par seconde sur ordinateur ; accès au clavier ; version fixe et lisible en mouvement réduit et sans JavaScript.
+
 ## Non réalisés
 
 - Paiement réel, e-mails, calcul des taxes et de la livraison.

@@ -415,3 +415,43 @@ details > summary .icone--chevron { transition: transform .25s; } details[open] 
 
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; scroll-behavior: auto !important; } .duo__cadre { inset: 0; } }
 @media print { .entete, .annonce, .pied, .achat-fixe, dialog { display: none !important; } }
+
+/* Lampe éclatée. --u : 1 cm du modèle à l'écran. État de base : lampe ouverte, tout lisible sans JavaScript */
+.eclate { --u: 1.9rem; --s: calc(var(--u) * .7); background: var(--gris); color: var(--noir); }
+.eclate__scene { position: relative; padding-block: 5rem; }
+.eclate__milieu, .eclate__clair, .eclate__faisceau, .eclate__cible { display: none; }
+.eclate__intro p, .eclate__texte > p { margin-top: 1rem; font-size: 1.15rem; line-height: 1.5; max-width: 34ch; }
+.eclate__vue { position: relative; height: calc(var(--u) * 23); max-width: 60rem; margin-inline: auto; }
+.eclate__lampe { position: absolute; left: 28%; top: calc(50% + var(--s)); width: calc(var(--u) * 5.5); height: calc(var(--u) * 11); margin: calc(var(--u) * -5.5) 0 0 calc(var(--u) * -2.75); }
+.eclate__lampe img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; transform: translateY(calc(var(--d) * var(--u) * -.9136)); }
+.eclate__noms { list-style: none; }
+.eclate__noms li { position: absolute; left: calc(28% + var(--u) * 2.6); right: var(--marge); top: calc(50% + var(--s) - (var(--y) + .25) * var(--u) * .9136); padding-left: calc(var(--u) * 1.6); transform: translateY(-.7rem); }
+.eclate__noms li::before { content: ""; position: absolute; left: 0; top: .7rem; width: calc(var(--u) * 1.25); height: 1px; background: currentColor; transform-origin: left; transform: scaleX(var(--trait-x, 1)); }
+.eclate__noms h3 { font: 600 1.05rem/1.35 var(--police-texte); letter-spacing: 0; } .eclate__noms p { font-size: .92rem; line-height: 1.35; color: var(--doux); }
+.eclate__fin { display: grid; gap: 2rem; align-items: center; margin-top: 4rem; }
+.eclate__texte .bouton { margin-top: 1.6rem; } .eclate__texte > .eclate__note { font-size: .85rem; color: var(--doux); }
+.eclate__kit { position: relative; width: 100%; max-width: 44rem; aspect-ratio: 1 / 1; margin-inline: auto; }
+.eclate__objet { position: absolute; } .eclate__objet img { width: 100%; height: auto; display: block; }
+.eclate__objet--1 { left: 26%; top: 6%; width: 62%; } .eclate__objet--2 { left: 6%; top: 0; width: 24%; } .eclate__objet--3 { left: 33%; top: 50%; width: 60%; }
+@media (min-width: 900px) { .eclate__fin { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); } }
+/* Version animée : la scène reste à l'écran pendant que la section défile */
+.eclate.is-anime { --u: 3.95svh; --s: calc(4svh + var(--u) * .8); height: 480svh; background: var(--noir); }
+.is-anime .eclate__scene { position: sticky; top: 0; height: 100svh; padding: 0; overflow: hidden; overflow: clip; }
+.is-anime .eclate__clair { display: block; position: absolute; inset: 0; background: var(--gris); }
+.is-anime .eclate__intro { position: absolute; inset: 0; margin-inline: auto; display: flex; flex-direction: column; justify-content: center; color: #fff; }
+.is-anime .eclate__intro h2 { font-size: calc(clamp(2.6rem, 1.4rem + 5vw, 6rem) * var(--echelle)); max-width: 10ch; }
+.is-anime .eclate__vue { position: absolute; inset: 0; height: auto; max-width: none; pointer-events: none; }
+.is-anime .eclate__lampe { left: 50%; z-index: 1; will-change: transform; } .is-anime .eclate__lampe img { transform: none; }
+.is-anime .eclate__faisceau { display: block; position: absolute; left: 50%; bottom: 88%; width: calc(var(--u) * 13); height: calc(var(--u) * 11); margin-left: calc(var(--u) * -6.5); clip-path: polygon(38.5% 100%, 61.5% 100%, 100% 0, 0 0); background: linear-gradient(0deg, rgb(226 236 255 / .85), rgb(190 212 255 / .28) 45%, transparent 95%); }
+.is-anime .eclate__noms li { left: calc(50% + var(--u) * 2.6); max-width: 24rem; right: auto; }
+.is-anime .eclate__fin { position: absolute; inset: 4.5rem 0 0; margin: 0 auto; }
+.is-anime .eclate__kit { width: min(100%, 78svh); } .is-anime .eclate__cible { display: block; position: absolute; left: 88%; top: 27%; }
+.is-anime:not(.est-posee) .eclate__fin { pointer-events: none; }
+@media (min-width: 900px) { .is-anime .eclate__milieu { display: flex; align-items: center; position: absolute; inset: 0; margin-inline: auto; } .eclate__milieu p { max-width: 9ch; } }
+@media (max-width: 899px) {
+  .eclate { --u: 1.75rem; } .eclate__noms p { font-size: .84rem; } .eclate__noms li { padding-left: 1.6rem; } .eclate__noms li::before { width: 1.1rem; } .eclate__scene { padding-block: 3.5rem; }
+  .eclate.is-anime { --u: 3.8svh; height: 400svh; }
+  .is-anime .eclate__intro { justify-content: flex-start; padding-top: 6.5rem; }
+  .is-anime .eclate__noms li { left: calc(27% + var(--u) * 2.4); right: .5rem; padding-left: 1.6rem; } .is-anime .eclate__noms li::before { width: 1.1rem; } .is-anime .eclate__cible { left: 83%; }
+  .is-anime .eclate__fin { align-content: center; gap: 1rem; } .is-anime .eclate__kit { width: min(100%, 46svh); }
+}
