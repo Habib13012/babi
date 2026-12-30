@@ -84,6 +84,27 @@
       const fin = q('fin'); if (!fin.dataset.suivi) { fin.dataset.suivi = '1'; fin.addEventListener('focusin', () => { if (s.classList.contains('is-anime') && !s.classList.contains('est-posee')) scrollTo({ top: s.offsetTop + s.offsetHeight - innerHeight, behavior: 'instant' }); }); }
     });
 
+    // Ronde de nuit : cent images calculées, dessinées selon le défilement ; les textes grossissent comme si l'on passait devant
+    $$('[data-anim=ronde]', racine).forEach((s) => {
+      if (innerHeight < 520 || navigator.connection?.saveData || (s.getBoundingClientRect().top < innerHeight * .5 && !cfg.editeur)) return;
+      s.classList.add('is-anime');
+      const N = 100; const pas = mobile ? 2 : 1; const toile = s.querySelector('[data-toile]'); const x = toile.getContext('2d', { alpha: false }); const vues = []; let voulue = 0; let peinte = -1;
+      const peindre = () => { let d = 0; while (d < N && !vues[voulue - d]?.pret && !vues[voulue + d]?.pret) d++; const i = vues[voulue - d]?.pret ? voulue - d : voulue + d; if (i !== peinte && vues[i]?.pret) { x.drawImage(vues[i], 0, 0, 1280, 720); peinte = i; } };
+      const charger = (i) => new Promise((ok) => { if (vues[i]) return ok(); const m = vues[i] = new Image(); m.onload = () => { (m.decode?.() || Promise.resolve()).catch(() => {}).then(() => { m.pret = true; if (Math.abs(i - voulue) < 9) { if (Math.abs(i - voulue) < Math.abs(peinte - voulue) || peinte < 0) peindre(); } ok(); }); }; m.onerror = ok; m.src = s.dataset.images.replace('ronde-000', `ronde-${String(i).padStart(3, '0')}`); });
+      // D'abord une image sur huit, puis les intermédiaires : la scène répond avant la fin du chargement
+      const file = []; [8, 4, 2, 1].filter((p) => p >= pas).forEach((p) => { for (let i = 0; i < N; i += p) if (!file.includes(i)) file.push(i); });
+      let lance = false; const lancer = () => { if (lance) return; lance = true; const suivant = () => { const i = file.shift(); if (i !== undefined) charger(i).then(suivant); }; for (let k = 0; k < 6; k++) suivant(); };
+      ST.create({ trigger: s, start: 'top bottom+=1400', onEnter: lancer, onEnterBack: lancer, onRefresh: (t) => { if (t.progress > 0) lancer(); } });
+      const etapes = $$('[data-etape]', s); const points = $$('[data-point]', s); const avance = s.querySelector('.ronde__avance');
+      points.forEach((p) => { p.style.left = `${p.dataset.point * 100}%`; });
+      const etat = { t: 0 };
+      const t = g.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: s, start: 'top top', end: 'bottom bottom', scrub: .4 } });
+      t.to(etat, { t: 1, duration: 1, onUpdate: () => { voulue = Math.round(etat.t * (N - 1) / pas) * pas; if (voulue > N - 1) voulue = N - pas; peindre(); avance.style.setProperty('--p', etat.t); points.forEach((p) => p.classList.toggle('est-passe', etat.t >= p.dataset.point - .03)); etapes.forEach((e) => e.classList.toggle('est-active', Math.abs(etat.t - e.dataset.etape) < .09)); } }, 0);
+      t.to(s.querySelector('[data-ronde-intro]'), { opacity: 0, scale: 1.4, duration: .07, ease: 'power1.in' }, .06);
+      etapes.forEach((e, i) => { const c = +e.dataset.etape; t.fromTo(e, { opacity: 0, scale: .8 }, { opacity: 1, scale: 1, duration: .055, ease: 'power2.out' }, c - .105); if (i < etapes.length - 1) t.to(e, { opacity: 0, scale: 1.4, duration: .055, ease: 'power1.in' }, c + .05);
+        if (!e.dataset.suivi) { e.dataset.suivi = '1'; e.addEventListener('focusin', () => { if (s.classList.contains('is-anime') && !e.classList.contains('est-active')) scrollTo({ top: s.getBoundingClientRect().top + scrollY + (s.offsetHeight - innerHeight) * c, behavior: 'instant' }); }); } });
+    });
+
     // La lampe balaie la veste, jusqu'à ce que le visiteur prenne la main
     $$('[data-anim=lampe]', racine).forEach((s) => {
       const o = { x: 12, y: 24 };

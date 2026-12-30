@@ -25,4 +25,4 @@ cd theme && zip -r ../theme-securite-premium.zip assets config layout locales se
 
 ## Licences
 
-GSAP et ScrollTrigger 3.15 (licence standard GSAP, gratuite), Lenis 1.3 (MIT), lottie-web (MIT). Lampe et radio de l'accueil : images de synthèse créées pour ce thème. Photos provisoires : Pexels, à remplacer par vos propres photos. Celle du haut de l'accueil a été retouchée : la mention anglaise « SECURITY » y est remplacée par « SÉCURITÉ PRIVÉE » ; elle ne montre pas un article réel. Les photos de vos rayons ne doivent pas laisser croire qu'un article visible est en vente s'il ne l'est pas.
+GSAP et ScrollTrigger 3.15 (licence standard GSAP, gratuite), Lenis 1.3 (MIT), lottie-web (MIT). Lampe, radio et décor de la ronde de nuit : images de synthèse créées pour ce thème. Photos provisoires : Pexels, à remplacer par vos propres photos. Celle du haut de l'accueil a été retouchée : la mention anglaise « SECURITY » y est remplacée par « SÉCURITÉ PRIVÉE » ; elle ne montre pas un article réel. Les photos de vos rayons ne doivent pas laisser croire qu'un article visible est en vente s'il ne l'est pas.

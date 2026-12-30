@@ -455,3 +455,38 @@ details > summary .icone--chevron { transition: transform .25s; } details[open] 
   .is-anime .eclate__noms li { left: calc(27% + var(--u) * 2.4); right: .5rem; padding-left: 1.6rem; } .is-anime .eclate__noms li::before { width: 1.1rem; } .is-anime .eclate__cible { left: 83%; }
   .is-anime .eclate__fin { align-content: center; gap: 1rem; } .is-anime .eclate__kit { width: min(100%, 46svh); }
 }
+
+/* Ronde de nuit. État de base : une image et quatre étapes lisibles */
+.ronde { background: var(--noir); color: #fff; color-scheme: dark; }
+.ronde__scene { position: relative; }
+.ronde__fixe { display: block; width: 100%; height: clamp(16rem, 46vw, 36rem); object-fit: cover; }
+.ronde__toile, .ronde__voile, .ronde__pied { display: none; }
+.ronde__contenu { padding-block: 3rem 5rem; }
+.ronde__intro p { margin-top: 1rem; font-size: 1.2rem; line-height: 1.5; max-width: 34ch; }
+.ronde__etapes { list-style: none; display: grid; gap: 2.5rem; margin-top: 3rem; } @media (min-width: 900px) { .ronde__etapes { grid-template-columns: repeat(4, 1fr); } }
+.ronde__etapes h3 { font-size: 1.7rem; line-height: 1.1; } .ronde__heure { display: block; color: var(--accent); font-variant-numeric: tabular-nums; }
+.ronde__etapes p { margin: .8rem 0 1rem; line-height: 1.5; color: rgb(255 255 255 / .86); max-width: 32ch; }
+.ronde.is-anime { height: 520svh; }
+.ronde.is-anime .ronde__scene { position: sticky; top: 0; height: 100svh; overflow: hidden; overflow: clip; }
+.ronde.is-anime .ronde__fixe { display: none; }
+.ronde.is-anime .ronde__toile { display: block; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.ronde.is-anime .ronde__voile { display: block; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(8 11 15 / .82), rgb(8 11 15 / .55) 34%, transparent 62%), linear-gradient(0deg, rgb(8 11 15 / .7), transparent 24%); }
+.ronde.is-anime .ronde__contenu { position: absolute; inset: 0; margin-inline: auto; padding: 0; }
+.ronde.is-anime :is(.ronde__intro, .ronde__etapes li) { position: absolute; left: var(--marge); top: 50%; width: min(30rem, 100% - 2 * var(--marge)); translate: 0 -50%; transform-origin: 0 50%; }
+.ronde.is-anime .ronde__intro h2 { font-size: calc(clamp(2.8rem, 1.4rem + 5vw, 6rem) * var(--echelle)); }
+.ronde.is-anime .ronde__etapes { display: block; margin: 0; } .ronde.is-anime .ronde__etapes h3 { font-size: calc(clamp(2.4rem, 1.4rem + 3.4vw, 4.4rem) * var(--echelle)); line-height: 1; }
+.ronde.is-anime .ronde__etapes p { font-size: 1.2rem; } .ronde.is-anime .ronde__etapes li:not(.est-active) { pointer-events: none; }
+.ronde.is-anime .ronde__pied { display: flex; align-items: center; justify-content: space-between; gap: 2rem; position: absolute; left: var(--marge); right: var(--marge); bottom: 1.6rem; }
+.ronde__avance { position: relative; flex: 0 1 34rem; height: 2.6rem; font-weight: 600; font-size: .95rem; font-variant-numeric: tabular-nums; }
+.ronde__avance::before, .ronde__avance::after { content: ""; position: absolute; left: 0; right: 0; bottom: 5px; height: 2px; background: rgb(255 255 255 / .28); } .ronde__avance::after { background: var(--accent); transform: scaleX(var(--p, 0)); transform-origin: 0 50%; }
+.ronde__avance span { position: absolute; bottom: 0; transform: translateX(-50%); padding-bottom: 1.15rem; white-space: nowrap; color: rgb(255 255 255 / .78); transition: color .2s var(--ease-out); }
+.ronde__avance span::after { content: ""; position: absolute; z-index: 1; left: 50%; bottom: 0; width: 12px; height: 12px; margin-left: -6px; border-radius: 50%; background: var(--noir); box-shadow: inset 0 0 0 2px rgb(255 255 255 / .6); transition: background-color .2s var(--ease-out), box-shadow .2s var(--ease-out); }
+.ronde__avance .est-passe { color: #fff; } .ronde__avance .est-passe::after { background: var(--accent); box-shadow: inset 0 0 0 2px var(--accent); }
+.ronde__passer { color: #fff; padding: .7rem 0; text-underline-offset: .3em; white-space: nowrap; }
+@media (max-width: 899px) {
+  .ronde.is-anime { height: 440svh; }
+  .ronde.is-anime .ronde__voile { background: linear-gradient(0deg, rgb(8 11 15 / .94) 8rem, rgb(8 11 15 / .76) 22rem, transparent 33rem); }
+  .ronde.is-anime :is(.ronde__intro, .ronde__etapes li) { top: auto; bottom: 7.5rem; translate: none; transform-origin: 0 100%; }
+  .ronde.is-anime .ronde__pied { bottom: 1rem; gap: 1.5rem; } .ronde__passer { font-size: .9rem; } .ronde__avance { flex: 1; }
+}
+.ronde__fin { scroll-margin-top: -7.5rem; outline: 0; }

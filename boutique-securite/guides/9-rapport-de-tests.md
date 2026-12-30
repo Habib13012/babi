@@ -25,6 +25,8 @@
 
 **Section « Lampe éclatée »**, en local sous Chromium, en 1440 et 390 px : ouverture, noms des pièces, fermeture et arrivée de l'équipement contrôlés à l'image ; fluidité médiane de 60 images par seconde sur ordinateur ; accès au clavier ; version fixe et lisible en mouvement réduit et sans JavaScript.
 
+**Section « Ronde de nuit »**, en local sous Chromium : textes contrôlés en 320, 390, 768 et 1440 px (contraste mesuré sur le décor, au moins 5:1, aucun texte hors écran) ; défilement à 60 images par seconde sur ordinateur ; aucune image chargée en haut de page ; liens au clavier et lien « Passer la ronde » ; version fixe et lisible en mouvement réduit et sans JavaScript. Tous les parcours ci-dessus ont été relancés sans échec.
+
 ## Non réalisés
 
 - Paiement réel, e-mails, calcul des taxes et de la livraison.

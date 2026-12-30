@@ -402,6 +402,58 @@
       "settings": {
         "lien": "/collections/all"
       }
+    },
+    "ronde": {
+      "type": "ronde-nuit",
+      "blocks": {
+        "e1": {
+          "type": "etape",
+          "settings": {
+            "heure": "22 h",
+            "titre": "Prise de poste",
+            "texte": "Polo propre, marquage lisible : la tenue s’ajuste avant de sortir.",
+            "bouton": "Voir les tenues",
+            "lien": "/collections/vetements-professionnels"
+          }
+        },
+        "e2": {
+          "type": "etape",
+          "settings": {
+            "heure": "1 h",
+            "titre": "Tour de la clôture",
+            "texte": "Il pleut, le sol brille. La parka et les rangers prennent le relais.",
+            "bouton": "Voir les parkas",
+            "lien": "/collections/vestes-parkas"
+          }
+        },
+        "e3": {
+          "type": "etape",
+          "settings": {
+            "heure": "4 h",
+            "titre": "Une porte à vérifier",
+            "texte": "La lampe dans une main, la radio dans l’autre.",
+            "bouton": "Voir les accessoires",
+            "lien": "/collections/accessoires"
+          }
+        },
+        "e4": {
+          "type": "etape",
+          "settings": {
+            "heure": "6 h",
+            "titre": "La relève arrive",
+            "texte": "Le jour se lève. L’équipe suivante porte la même tenue, à sa taille.",
+            "bouton": "Équiper une équipe",
+            "lien": "/pages/espace-professionnel"
+          }
+        }
+      },
+      "block_order": [
+        "e1",
+        "e2",
+        "e3",
+        "e4"
+      ],
+      "settings": {}
     }
   },
   "order": [
@@ -410,6 +462,7 @@
     "marque",
     "categories",
     "selection",
+    "ronde",
     "personnalisation",
     "entreprises",
     "gros",

@@ -1,0 +1,64 @@
+{%- comment -%}
+  Ronde de nuit : la caméra avance au défilement (100 images calculées, ronde-000 à ronde-099).
+  Sans JavaScript, en mouvement réduit ou en économie de données : une image fixe et les quatre étapes en clair.
+{%- endcomment -%}
+{%- assign seuils = '0.25,0.5,0.73,0.96' | split: ',' -%}
+<section class="ronde" data-section-type="ronde" data-anim="ronde" data-images="{{ 'ronde-000.webp' | asset_url }}">
+  <div class="ronde__scene">
+    <img class="ronde__fixe" src="{{ 'ronde-072.webp' | asset_url }}" width="1280" height="720" alt="" loading="lazy" decoding="async">
+    <canvas class="ronde__toile" width="1280" height="720" aria-hidden="true" data-toile></canvas>
+    <div class="ronde__voile"></div>
+    <div class="conteneur ronde__contenu">
+      <div class="ronde__intro" data-ronde-intro>
+        <h2>{{ section.settings.titre | escape }}</h2>
+        {%- if section.settings.texte != blank -%}<p>{{ section.settings.texte | escape }}</p>{%- endif -%}
+      </div>
+      <ol class="ronde__etapes" role="list">
+        {%- for block in section.blocks limit: 4 -%}
+          <li data-etape="{{ seuils[forloop.index0] }}" {{ block.shopify_attributes }}>
+            <h3><span class="ronde__heure">{{ block.settings.heure | escape }}</span> {{ block.settings.titre | escape }}</h3>
+            <p>{{ block.settings.texte | escape }}</p>
+            {%- if block.settings.bouton != blank -%}
+              <a class="lien lien--fleche" href="{{ block.settings.lien | default: routes.all_products_collection_url }}">{{ block.settings.bouton | escape }}{% render 'icone', nom: 'fleche' %}</a>
+            {%- endif -%}
+          </li>
+        {%- endfor -%}
+      </ol>
+      <div class="ronde__pied">
+        <div class="ronde__avance" aria-hidden="true">
+          {%- for block in section.blocks limit: 4 -%}<span data-point="{{ seuils[forloop.index0] }}">{{ block.settings.heure | escape }}</span>{%- endfor -%}
+        </div>
+        <a class="ronde__passer" href="#fin-{{ section.id }}">{{ section.settings.passer | escape }}</a>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="ronde__fin" id="fin-{{ section.id }}" tabindex="-1"></div>
+{% schema %}
+{
+  "name": "Ronde de nuit",
+  "class": "section-ronde",
+  "settings": [
+    {"type": "paragraph", "content": "Le visiteur marche dans un site industriel en faisant défiler la page. Décor en images de synthèse. Environ 2 Mo sur ordinateur et 1 Mo sur mobile, chargés seulement à l'approche de la section."},
+    {"type": "text", "id": "titre", "label": "Titre", "default": "Faites la ronde avec nous"},
+    {"type": "textarea", "id": "texte", "label": "Texte", "default": "De la prise de poste au lever du jour, chaque étape a son équipement."},
+    {"type": "text", "id": "passer", "label": "Lien pour passer la scène", "default": "Passer la ronde"}
+  ],
+  "blocks": [
+    {"type": "etape", "name": "Étape", "limit": 4, "settings": [
+      {"type": "text", "id": "heure", "label": "Heure", "default": "22 h"},
+      {"type": "text", "id": "titre", "label": "Titre", "default": "Prise de poste"},
+      {"type": "textarea", "id": "texte", "label": "Texte"},
+      {"type": "text", "id": "bouton", "label": "Texte du lien"},
+      {"type": "url", "id": "lien", "label": "Lien"}
+    ]}
+  ],
+  "presets": [{"name": "Ronde de nuit", "blocks": [
+    {"type": "etape", "settings": {"heure": "22 h", "titre": "Prise de poste", "texte": "Polo propre, marquage lisible : la tenue s’ajuste avant de sortir.", "bouton": "Voir les tenues"}},
+    {"type": "etape", "settings": {"heure": "1 h", "titre": "Tour de la clôture", "texte": "Il pleut, le sol brille. La parka et les rangers prennent le relais.", "bouton": "Voir les parkas"}},
+    {"type": "etape", "settings": {"heure": "4 h", "titre": "Une porte à vérifier", "texte": "La lampe dans une main, la radio dans l’autre.", "bouton": "Voir les accessoires"}},
+    {"type": "etape", "settings": {"heure": "6 h", "titre": "La relève arrive", "texte": "Le jour se lève. L’équipe suivante porte la même tenue, à sa taille.", "bouton": "Équiper une équipe"}}
+  ]}],
+  "disabled_on": {"groups": ["header", "footer"]}
+}
+{% endschema %}
